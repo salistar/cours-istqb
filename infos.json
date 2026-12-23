@@ -1,0 +1,95 @@
+{
+  "cle": "istqb",
+  "titre": "Certification ISTQB Foundation (CTFL v4.0)",
+  "sousTitre": "Les six chapitres du programme, avec calculs détaillés, TP et examen blanc",
+  "niveau": "Débutant à professionnel",
+  "prerequis": [
+    "Savoir utiliser un ordinateur et un tableur",
+    "Quelques notions d'informatique ; aucune expérience du test n'est nécessaire",
+    "Python 3.9 ou plus pour les TP"
+  ],
+  "acquis": [
+    "Employer le vocabulaire du test sans confusion, de l'erreur à la défaillance",
+    "Ranger chaque tâche dans la bonne activité de test et tenir une traçabilité utile",
+    "Placer les niveaux et les types de test dans un cycle en V, agile ou DevOps",
+    "Mener une revue et choisir son degré de formalité",
+    "Concevoir des tests par partitions, valeurs limites, tables de décision et transitions d'état, et calculer leur couverture",
+    "Calculer et interpréter la couverture des instructions et des branches",
+    "Estimer un effort, ordonner des tests, évaluer un risque et écrire un rapport de défaut",
+    "Aborder l'examen CTFL v4.0 avec une méthode et un plan de révision"
+  ],
+  "modules": [
+    {
+      "n": 1,
+      "slug": "01-fondamentaux",
+      "titre": "Pourquoi tester : l'examen et les fondamentaux",
+      "objectif": "Comprendre l'examen CTFL v4.0, définir le test et maîtriser la chaîne erreur, défaut, défaillance ainsi que les sept principes."
+    },
+    {
+      "n": 2,
+      "slug": "02-processus",
+      "titre": "Le processus de test, ses produits et ses rôles",
+      "objectif": "Savoir nommer chaque activité de test, ce qu'elle produit, qui la porte et à quoi sert la traçabilité."
+    },
+    {
+      "n": 3,
+      "slug": "03-cycle-de-vie",
+      "titre": "Tester dans le cycle de vie du logiciel",
+      "objectif": "Placer les tests dans un cycle en V, agile ou DevOps, et distinguer niveaux de test, types de test, confirmation, régression et maintenance."
+    },
+    {
+      "n": 4,
+      "slug": "04-test-statique",
+      "titre": "Le test statique et les revues",
+      "objectif": "Trouver des défauts sans exécuter le logiciel, choisir le bon type de revue et connaître chaque rôle."
+    },
+    {
+      "n": 5,
+      "slug": "05-partitions-limites",
+      "titre": "Partitions d'équivalence et valeurs limites",
+      "objectif": "Concevoir peu de tests mais les bons, et calculer une couverture par partitions puis par valeurs limites à deux et trois valeurs."
+    },
+    {
+      "n": 6,
+      "slug": "06-tables-transitions",
+      "titre": "Tables de décision et transitions d'état",
+      "objectif": "Construire et réduire une table de décision, lire un diagramme d'états et calculer trois couvertures différentes."
+    },
+    {
+      "n": 7,
+      "slug": "07-boite-blanche",
+      "titre": "Boîte blanche : instructions et branches",
+      "objectif": "Calculer la couverture des instructions et des branches, et savoir ce que cent pour cent garantit vraiment."
+    },
+    {
+      "n": 8,
+      "slug": "08-experience-atdd",
+      "titre": "Expérience, exploration et ATDD",
+      "objectif": "Utiliser l'estimation d'erreurs, le test exploratoire et les listes de contrôle, puis écrire des tests d'acceptation à partir d'une story."
+    },
+    {
+      "n": 9,
+      "slug": "09-planifier-estimer",
+      "titre": "Planifier, estimer et ordonner les tests",
+      "objectif": "Lire un plan de test, estimer un effort avec quatre méthodes et choisir l'ordre d'exécution, calculs à l'appui."
+    },
+    {
+      "n": 10,
+      "slug": "10-risques-defauts",
+      "titre": "Risques, suivi et gestion des défauts",
+      "objectif": "Évaluer un risque, choisir une réponse, lire des métriques sans se tromper et écrire un rapport de défaut utile."
+    },
+    {
+      "n": 11,
+      "slug": "11-configuration-outils",
+      "titre": "Gestion de configuration, outils et automatisation",
+      "objectif": "Savoir reproduire un résultat ancien, choisir une famille d'outils et calculer quand l'automatisation devient rentable."
+    },
+    {
+      "n": 12,
+      "slug": "12-examen-blanc",
+      "titre": "Examen blanc et méthode",
+      "objectif": "S'entraîner sur des questions inventées, gérer ses soixante minutes et bâtir un plan de révision réaliste."
+    }
+  ]
+}
