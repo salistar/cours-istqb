@@ -1,0 +1,550 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.320
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.320 --> 00:00:06.820
+Tu connais maintenant les activités de test.
+
+00:00:06.820 --> 00:00:11.780
+Mais quand les fait-on ? La réponse dépend de la façon dont l'équipe construit le logiciel.
+
+00:00:11.780 --> 00:00:15.893
+C'est le chapitre deux du programme, et il apporte six questions à l'examen.
+
+00:00:16.893 --> 00:00:20.000
+On parle de cycle de vie du développement logiciel,
+
+00:00:20.000 --> 00:00:22.900
+avec le sigle anglais SDLC.
+
+00:00:22.900 --> 00:00:26.964
+C'est la carte des activités, de la première idée jusqu'à la livraison.
+
+00:00:27.564 --> 00:00:32.300
+Dans un modèle séquentiel, chaque phase commence quand la précédente est finie.
+
+00:00:32.300 --> 00:00:35.108
+La cascade et le cycle en V en font partie.
+
+00:00:35.708 --> 00:00:39.680
+Dans un modèle itératif, on construit une version simple,
+
+00:00:39.680 --> 00:00:41.440
+puis on la refait en mieux.
+
+00:00:41.440 --> 00:00:46.180
+Dans un modèle incrémental, on ajoute un morceau utilisable après l'autre.
+
+00:00:46.180 --> 00:00:48.470
+Les équipes agiles combinent souvent les deux.
+
+00:00:49.470 --> 00:00:52.800
+Le cycle en V associe chaque phase de développement,
+
+00:00:52.800 --> 00:00:55.320
+à gauche, à un niveau de test, à droite.
+
+00:00:55.320 --> 00:00:59.876
+Les besoins des utilisateurs servent de base aux tests d'acceptation.
+
+00:01:00.475 --> 00:01:04.700
+Les exigences du système servent de base au test système.
+
+00:01:04.700 --> 00:01:07.920
+L'architecture sert de base au test d'intégration.
+
+00:01:07.920 --> 00:01:11.611
+Et la conception détaillée sert de base aux tests de composants.
+
+00:01:12.211 --> 00:01:14.340
+Le point important est le moment.
+
+00:01:14.340 --> 00:01:17.600
+On n'attend pas que le code soit prêt pour écrire les tests.
+
+00:01:17.600 --> 00:01:22.180
+Dès que les exigences existent, on les relit et on conçoit les tests système.
+
+00:01:22.180 --> 00:01:24.528
+L'exécution, elle, vient plus tard.
+
+00:01:25.528 --> 00:01:29.560
+Comparons deux équipes. La première livre après dix-huit mois.
+
+00:01:29.560 --> 00:01:32.020
+La seconde livre toutes les deux semaines.
+
+00:01:32.020 --> 00:01:35.820
+La première exécute ses tests tard, car le code arrive tard.
+
+00:01:35.820 --> 00:01:39.478
+La seconde teste une petite partie du produit à chaque itération.
+
+00:01:40.078 --> 00:01:42.660
+La première écrit des documents détaillés,
+
+00:01:42.660 --> 00:01:44.660
+souvent exigés par contrat.
+
+00:01:44.660 --> 00:01:48.559
+La seconde préfère des documents courts et des échanges directs.
+
+00:01:49.159 --> 00:01:52.060
+La seconde change le code sans arrêt.
+
+00:01:52.060 --> 00:01:54.460
+Elle doit donc rejouer la régression très souvent,
+
+00:01:54.460 --> 00:01:57.800
+et seule l'automatisation rend cela possible.
+
+00:01:57.800 --> 00:02:01.889
+C'est pour cette raison qu'agilité et automatisation vont ensemble.
+
+00:02:02.889 --> 00:02:05.540
+Un cas d'école pour rendre cela concret.
+
+00:02:05.540 --> 00:02:07.600
+Deux équipes démarrent le même jour.
+
+00:02:07.600 --> 00:02:10.046
+Que font leurs testeurs pendant le premier mois ?
+
+00:02:10.646 --> 00:02:13.720
+Dans le projet long, il n'y a rien à exécuter.
+
+00:02:13.720 --> 00:02:16.320
+Pourtant les testeurs ne sont pas inactifs :
+
+00:02:16.320 --> 00:02:21.415
+ils relisent les exigences, écrivent le plan de test et conçoivent les tests système.
+
+00:02:22.015 --> 00:02:26.000
+Dans l'équipe agile, ils ont déjà terminé deux itérations.
+
+00:02:26.000 --> 00:02:29.320
+Ils ont précisé les critères d'acceptation avec le métier,
+
+00:02:29.320 --> 00:02:33.740
+testé de petites fonctions, et mis en route les premiers tests automatisés.
+
+00:02:33.740 --> 00:02:37.420
+Dans les deux cas, le travail de test commence dès le premier jour.
+
+00:02:37.420 --> 00:02:39.367
+C'est seulement sa forme qui change.
+
+00:02:40.367 --> 00:02:43.680
+Quel que soit le modèle, quatre pratiques restent vraies.
+
+00:02:43.680 --> 00:02:47.920
+Une question d'examen peut te demander laquelle s'applique à tous les cycles.
+
+00:02:47.920 --> 00:02:50.300
+Un. Pour chaque activité de développement,
+
+00:02:50.300 --> 00:02:53.160
+il existe une activité de test correspondante.
+
+00:02:53.160 --> 00:02:54.733
+Ainsi, tout est contrôlé.
+
+00:02:55.333 --> 00:02:58.080
+Deux. Chaque niveau de test a un but différent.
+
+00:02:58.080 --> 00:03:01.863
+Sinon, on teste trois fois la même chose et on oublie le reste.
+
+00:03:02.463 --> 00:03:07.440
+Trois. L'analyse et la conception des tests d'un niveau commencent pendant la phase de
+
+00:03:07.440 --> 00:03:09.019
+développement correspondante.
+
+00:03:09.619 --> 00:03:14.000
+Quatre. Les testeurs participent aux revues dès qu'une première version existe,
+
+00:03:14.000 --> 00:03:15.753
+pas après la signature.
+
+00:03:16.753 --> 00:03:20.000
+Trois approches écrivent le test avant le code.
+
+00:03:20.000 --> 00:03:24.040
+Leurs sigles se ressemblent, alors regarde bien le point de départ.
+
+00:03:24.040 --> 00:03:26.980
+Le TDD est le développement guidé par les tests.
+
+00:03:26.980 --> 00:03:29.840
+Le développeur écrit un petit test qui échoue,
+
+00:03:29.840 --> 00:03:32.611
+puis le code qui le fait passer, puis il nettoie.
+
+00:03:33.211 --> 00:03:36.400
+L'ATDD part des critères d'acceptation.
+
+00:03:36.400 --> 00:03:40.680
+L'équipe écrit ensemble les tests qui diront que la fonction convient.
+
+00:03:40.680 --> 00:03:42.723
+Nous le pratiquerons dans le module huit.
+
+00:03:43.323 --> 00:03:46.940
+Le BDD décrit un comportement en langage simple,
+
+00:03:46.940 --> 00:03:49.020
+souvent sous la forme étant donné, quand,
+
+00:03:49.020 --> 00:03:52.889
+alors. Ces phrases deviennent ensuite des tests exécutables.
+
+00:03:53.889 --> 00:03:57.420
+DevOps rapproche le développement, le test et l'exploitation.
+
+00:03:57.420 --> 00:04:01.980
+Au centre, il y a l'intégration continue et la livraison continue,
+
+00:04:01.980 --> 00:04:03.634
+que l'on note CI et CD.
+
+00:04:04.234 --> 00:04:08.660
+À chaque envoi de code, une machine construit l'application toute seule.
+
+00:04:08.660 --> 00:04:11.020
+Elle lance ensuite l'analyse statique,
+
+00:04:11.020 --> 00:04:12.900
+puis les tests de composants.
+
+00:04:12.900 --> 00:04:16.738
+En quelques minutes, le développeur sait s'il a cassé quelque chose.
+
+00:04:17.338 --> 00:04:22.000
+Puis viennent les tests plus larges, sur un environnement recréé à l'identique.
+
+00:04:22.000 --> 00:04:25.160
+Le gain est un retour rapide et moins de répétition manuelle.
+
+00:04:25.160 --> 00:04:28.720
+Le prix est une chaîne à construire et à entretenir.
+
+00:04:28.720 --> 00:04:33.512
+Et le test manuel reste nécessaire, surtout du point de vue de l'utilisateur.
+
+00:04:34.512 --> 00:04:37.480
+Shift left veut dire décaler vers la gauche.
+
+00:04:37.480 --> 00:04:40.720
+Sur un calendrier, la gauche, c'est le début du projet.
+
+00:04:40.720 --> 00:04:43.820
+Relire une spécification avec un œil de testeur,
+
+00:04:43.820 --> 00:04:48.260
+écrire les tests avant le code, lancer l'analyse statique dès l'envoi du code,
+
+00:04:48.260 --> 00:04:50.880
+mesurer la performance d'un seul composant :
+
+00:04:50.880 --> 00:04:52.547
+tout cela est du shift left.
+
+00:04:53.147 --> 00:04:58.320
+Attention au piège. Tester plus tôt ne veut pas dire arrêter de tester à la fin.
+
+00:04:58.320 --> 00:05:01.120
+Et cela demande un effort supplémentaire au début,
+
+00:05:01.120 --> 00:05:03.995
+en échange d'une économie attendue ensuite.
+
+00:05:04.995 --> 00:05:07.300
+Voici les cinq niveaux de test.
+
+00:05:07.300 --> 00:05:12.020
+Un niveau, c'est un groupe d'activités organisé autour d'un objet testé.
+
+00:05:12.020 --> 00:05:15.140
+Le test de composants vérifie une pièce isolée.
+
+00:05:15.140 --> 00:05:17.254
+Il est souvent écrit par le développeur.
+
+00:05:17.854 --> 00:05:23.200
+L'intégration de composants vérifie les échanges entre les pièces d'un même système.
+
+00:05:23.200 --> 00:05:25.940
+Le test système regarde le produit complet,
+
+00:05:25.940 --> 00:05:29.255
+avec ses parcours et ses qualités comme la rapidité.
+
+00:05:29.855 --> 00:05:33.440
+L'intégration de systèmes vérifie les liens avec l'extérieur :
+
+00:05:33.440 --> 00:05:37.080
+une banque, un transporteur, un service d'une autre équipe.
+
+00:05:37.080 --> 00:05:41.300
+L'acceptation répond à la question : peut-on l'utiliser et le déployer ?
+
+00:05:41.300 --> 00:05:44.240
+Elle prend plusieurs formes : par les utilisateurs,
+
+00:05:44.240 --> 00:05:46.540
+par les exploitants, par contrat, par règlement,
+
+00:05:46.540 --> 00:05:48.250
+ou encore alpha et bêta.
+
+00:05:49.250 --> 00:05:52.640
+Le type de test est une autre question que le niveau.
+
+00:05:52.640 --> 00:05:54.780
+Il décrit ce que l'on veut évaluer.
+
+00:05:54.780 --> 00:05:58.320
+Le test fonctionnel vérifie ce que le système doit faire.
+
+00:05:58.320 --> 00:06:01.220
+Calculer un total, enregistrer une commande,
+
+00:06:01.220 --> 00:06:02.486
+envoyer un message.
+
+00:06:03.086 --> 00:06:06.840
+Le test non fonctionnel vérifie comment il se comporte.
+
+00:06:06.840 --> 00:06:11.920
+Performance, sécurité, compatibilité, facilité d'usage, fiabilité.
+
+00:06:12.520 --> 00:06:16.780
+Il existe aussi la boîte noire, où les tests viennent de la spécification,
+
+00:06:16.780 --> 00:06:20.760
+et la boîte blanche, où ils viennent de la structure interne.
+
+00:06:20.760 --> 00:06:23.380
+Ces quatre types s'appliquent à tous les niveaux.
+
+00:06:23.380 --> 00:06:25.660
+Mesurer la vitesse d'une seule fonction,
+
+00:06:25.660 --> 00:06:28.207
+c'est un test non fonctionnel de composant.
+
+00:06:29.207 --> 00:06:31.860
+Entraînons-nous à croiser les deux axes.
+
+00:06:31.860 --> 00:06:35.620
+Pour chaque situation, demande-toi d'abord quel objet on teste,
+
+00:06:35.620 --> 00:06:37.305
+puis quelle qualité on évalue.
+
+00:06:37.905 --> 00:06:40.800
+On chronomètre une fonction de tri toute seule.
+
+00:06:40.800 --> 00:06:44.360
+L'objet est une pièce isolée, la qualité est la vitesse.
+
+00:06:44.360 --> 00:06:46.100
+On couvre les branches d'une méthode.
+
+00:06:46.100 --> 00:06:49.420
+C'est encore un composant, mais les tests viennent du code :
+
+00:06:49.420 --> 00:06:50.606
+boîte blanche.
+
+00:06:51.206 --> 00:06:55.560
+Un comptable vérifie que la clôture du mois convient à son travail.
+
+00:06:55.560 --> 00:06:59.140
+C'est un futur utilisateur, donc l'acceptation,
+
+00:06:59.140 --> 00:07:01.267
+et il regarde ce que fait le système.
+
+00:07:01.867 --> 00:07:05.940
+Un administrateur restaure une sauvegarde avant l'ouverture.
+
+00:07:05.940 --> 00:07:11.171
+C'est l'acceptation opérationnelle, et il évalue la capacité à se relever d'une panne.
+
+00:07:12.171 --> 00:07:16.880
+Question. On vérifie que ton site échange correctement avec le service de paiement de
+
+00:07:16.880 --> 00:07:19.640
+la banque. Est-ce un test de composants,
+
+00:07:19.640 --> 00:07:23.987
+d'intégration de composants, d'intégration de systèmes ou d'acceptation ?
+
+00:07:24.587 --> 00:07:27.793
+Réfléchis : la banque fait-elle partie de ton système ?
+
+00:07:34.393 --> 00:07:39.280
+Réponse C, l'intégration de systèmes, car la banque est un système externe.
+
+00:07:39.280 --> 00:07:43.300
+Si ton panier échangeait avec ton propre service de facturation,
+
+00:07:43.300 --> 00:07:46.280
+dans le même produit, ce serait l'intégration de composants.
+
+00:07:46.280 --> 00:07:49.280
+Et personne ici ne juge l'aptitude à l'usage,
+
+00:07:49.280 --> 00:07:51.226
+donc ce n'est pas de l'acceptation.
+
+00:07:52.226 --> 00:07:55.192
+Un développeur t'annonce qu'un défaut est corrigé.
+
+00:07:55.192 --> 00:07:57.240
+Deux tests différents t'attendent.
+
+00:07:57.240 --> 00:08:00.640
+D'abord la confirmation. Tu rejoues ce qui avait échoué.
+
+00:08:00.640 --> 00:08:02.930
+Si l'échec revient, tu rouvres le défaut.
+
+00:08:03.529 --> 00:08:08.140
+Ensuite la régression. Tu vérifies que la correction n'a rien abîmé ailleurs,
+
+00:08:08.140 --> 00:08:10.560
+dans le même composant, dans un autre,
+
+00:08:10.560 --> 00:08:12.440
+ou dans un système connecté.
+
+00:08:13.040 --> 00:08:16.180
+Si quelque chose d'autre casse, c'est un nouveau défaut.
+
+00:08:16.180 --> 00:08:19.480
+Sinon, tu peux fermer. Jusqu'où aller en régression ?
+
+00:08:19.480 --> 00:08:21.740
+C'est l'analyse d'impact qui le dit.
+
+00:08:21.740 --> 00:08:24.060
+Et comme ces suites se répètent et grandissent,
+
+00:08:24.060 --> 00:08:26.311
+ce sont les premières que l'on automatise.
+
+00:08:27.311 --> 00:08:30.660
+Le logiciel est livré, mais le test continue.
+
+00:08:30.660 --> 00:08:33.820
+Trois événements déclenchent un test de maintenance.
+
+00:08:33.820 --> 00:08:35.920
+Le premier est une modification.
+
+00:08:35.920 --> 00:08:38.760
+Plus elle est risquée et large, plus on teste.
+
+00:08:38.760 --> 00:08:41.320
+Un correctif urgent n'échappe pas à la règle,
+
+00:08:41.320 --> 00:08:42.361
+même s'il est petit.
+
+00:08:42.961 --> 00:08:46.461
+Le deuxième est une migration : nouvelle base de données,
+
+00:08:46.461 --> 00:08:49.600
+nouveau serveur, nouvelle version du système.
+
+00:08:49.600 --> 00:08:52.857
+On teste le nouvel environnement et les données transférées.
+
+00:08:53.457 --> 00:08:56.500
+Le troisième est le retrait d'une application.
+
+00:08:56.500 --> 00:09:01.240
+Imagine une paie que l'on arrête, avec des bulletins à garder plusieurs années.
+
+00:09:01.240 --> 00:09:04.520
+On teste l'archivage, et surtout la restauration,
+
+00:09:04.520 --> 00:09:06.777
+car une archive illisible ne sert à rien.
+
+00:09:07.777 --> 00:09:10.460
+À la fin d'une itération ou d'un projet,
+
+00:09:10.460 --> 00:09:12.620
+l'équipe se réunit pour progresser.
+
+00:09:12.620 --> 00:09:15.740
+C'est la rétrospective. On commence par ce qui a réussi,
+
+00:09:15.740 --> 00:09:20.271
+pour le garder. Par exemple, les données de test créées automatiquement.
+
+00:09:20.871 --> 00:09:24.860
+On parle ensuite de ce qui a bloqué, sans chercher un coupable.
+
+00:09:24.860 --> 00:09:27.767
+Par exemple, un environnement en panne deux jours.
+
+00:09:28.367 --> 00:09:31.800
+Enfin, on décide d'une action, avec un nom et une date.
+
+00:09:31.800 --> 00:09:34.842
+Sans suivi, la même plainte revient à chaque réunion.
+
+00:09:35.842 --> 00:09:40.040
+À toi. Le défaut était : la remise ne s'applique pas à mille dirhams.
+
+00:09:40.040 --> 00:09:41.401
+Il vient d'être corrigé.
+
+00:09:42.001 --> 00:09:45.538
+Classe trois tests. Un : rejouer la commande à mille dirhams.
+
+00:09:45.538 --> 00:09:48.334
+Deux : passer une commande à deux cents dirhams.
+
+00:09:48.334 --> 00:09:50.502
+Trois : imprimer une ancienne facture.
+
+00:09:51.102 --> 00:09:55.179
+Mets la vidéo en pause et écris confirmation ou régression pour chacun.
+
+00:10:00.179 --> 00:10:04.100
+Le premier test rejoue l'échec, c'est la confirmation.
+
+00:10:04.100 --> 00:10:07.360
+Les deux autres surveillent des comportements qui marchaient déjà,
+
+00:10:07.360 --> 00:10:08.382
+c'est la régression.
+
+00:10:08.982 --> 00:10:11.400
+Garde aussi ces deux axes séparés.
+
+00:10:11.400 --> 00:10:13.660
+Le niveau dit quel objet on teste.
+
+00:10:13.660 --> 00:10:15.818
+Le type dit quelle qualité on évalue.
+
+00:10:16.418 --> 00:10:19.040
+Et retiens l'idée centrale du chapitre :
+
+00:10:19.040 --> 00:10:21.560
+le test commence dès les premiers documents.
+
+00:10:21.560 --> 00:10:24.580
+Justement, comment trouver des défauts dans un document ?
+
+00:10:24.580 --> 00:10:28.572
+C'est le sujet du prochain module, le test statique et les revues.

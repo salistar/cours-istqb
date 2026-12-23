@@ -1,0 +1,547 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.160
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.160 --> 00:00:07.980
+Les techniques des trois derniers modules partent d'un texte ou d'un code.
+
+00:00:07.980 --> 00:00:11.160
+Mais que fais-tu quand la spécification tient en trois lignes ?
+
+00:00:11.160 --> 00:00:14.420
+Tu utilises ton expérience, et tu parles aux autres.
+
+00:00:14.420 --> 00:00:18.712
+C'est la fin du chapitre quatre, avec une question de niveau trois sur l'ATDD.
+
+00:00:19.712 --> 00:00:23.540
+Le programme cite trois techniques fondées sur l'expérience.
+
+00:00:23.540 --> 00:00:26.020
+La différence est dans le point de départ.
+
+00:00:26.020 --> 00:00:27.880
+Tu connais des défauts probables ?
+
+00:00:27.880 --> 00:00:29.573
+Tu fais de l'estimation d'erreurs.
+
+00:00:30.173 --> 00:00:33.880
+Tu as une question ouverte et tu veux apprendre en testant ?
+
+00:00:33.880 --> 00:00:35.960
+Tu fais du test exploratoire.
+
+00:00:35.960 --> 00:00:38.320
+Tu as des points à vérifier à chaque fois ?
+
+00:00:38.320 --> 00:00:40.356
+Tu utilises une liste de contrôle.
+
+00:00:40.956 --> 00:00:43.840
+Elles dépendent beaucoup de la personne qui teste.
+
+00:00:43.840 --> 00:00:47.420
+C'est leur force, car elles trouvent ce que les autres techniques oublient.
+
+00:00:47.420 --> 00:00:48.813
+C'est aussi leur limite.
+
+00:00:49.813 --> 00:00:52.320
+L'estimation d'erreurs consiste à deviner,
+
+00:00:52.320 --> 00:00:54.820
+intelligemment, où ça va casser.
+
+00:00:54.820 --> 00:00:56.340
+On s'appuie sur trois sources.
+
+00:00:56.340 --> 00:00:58.280
+L'histoire de l'application.
+
+00:00:58.280 --> 00:01:02.421
+Si l'export a déjà cassé trois fois, il mérite une nouvelle visite.
+
+00:01:03.021 --> 00:01:05.380
+Les erreurs classiques des développeurs :
+
+00:01:05.380 --> 00:01:08.340
+une limite décalée, une valeur vide non prévue,
+
+00:01:08.340 --> 00:01:09.769
+une addition qui déborde.
+
+00:01:10.369 --> 00:01:12.800
+Et les applications du même genre.
+
+00:01:12.800 --> 00:01:16.295
+Tous les sites de vente ont connu le double clic sur le bouton payer.
+
+00:01:16.895 --> 00:01:20.500
+Quand on fait cela avec méthode, on parle d'attaque par fautes.
+
+00:01:20.500 --> 00:01:23.420
+On écrit d'abord une liste de défauts possibles,
+
+00:01:23.420 --> 00:01:26.114
+puis un test pour provoquer chacun d'eux.
+
+00:01:27.114 --> 00:01:31.840
+Exemple travaillé. Tu dois tester l'import d'une liste de clients par fichier.
+
+00:01:31.840 --> 00:01:35.460
+Voici six attaques, et pour chacune le défaut que l'on cherche.
+
+00:01:35.460 --> 00:01:39.320
+Un fichier vide : le programme annonce-t-il un succès avec zéro ligne,
+
+00:01:39.320 --> 00:01:40.517
+ou un problème ?
+
+00:01:41.117 --> 00:01:44.908
+Une colonne absente : met-il le téléphone dans la case de la ville ?
+
+00:01:45.508 --> 00:01:48.160
+Un nom avec un accent ou un point-virgule :
+
+00:01:48.160 --> 00:01:50.454
+le texte est-il abîmé ou coupé en deux ?
+
+00:01:51.053 --> 00:01:55.268
+Un doublon : crée-t-il deux clients, ou remplace-t-il le premier sans prévenir ?
+
+00:01:55.868 --> 00:01:59.500
+Cent mille lignes : l'écran reste-t-il bloqué sans explication,
+
+00:01:59.500 --> 00:02:02.536
+ou montre-t-il une progression et un moyen d'annuler ?
+
+00:02:03.136 --> 00:02:06.120
+Et une image renommée en fichier texte :
+
+00:02:06.120 --> 00:02:09.022
+le message d'erreur est-il compréhensible pour un humain ?
+
+00:02:10.022 --> 00:02:13.340
+Le test exploratoire n'est pas du clic au hasard.
+
+00:02:13.340 --> 00:02:15.760
+Tu observes, tu te poses une question,
+
+00:02:15.760 --> 00:02:19.005
+tu fais un essai, et le résultat te donne l'essai suivant.
+
+00:02:19.605 --> 00:02:24.540
+Il est très utile quand la spécification est pauvre ou quand le temps manque.
+
+00:02:24.540 --> 00:02:29.520
+Il complète les techniques formelles, et rien n'interdit de les utiliser en route.
+
+00:02:29.520 --> 00:02:33.836
+Un explorateur qui voit un champ numérique pense tout de suite aux limites.
+
+00:02:34.436 --> 00:02:39.940
+En revanche, il n'est pas adapté quand un auditeur exige une preuve de couverture complète,
+
+00:02:39.940 --> 00:02:43.747
+ou quand il faut rejouer exactement la même chose chaque nuit.
+
+00:02:44.747 --> 00:02:47.180
+Comment garder une trace et un cap ?
+
+00:02:47.180 --> 00:02:49.780
+On travaille par sessions, avec une charte.
+
+00:02:49.780 --> 00:02:52.240
+La charte est l'objectif de la session.
+
+00:02:52.240 --> 00:02:54.380
+Elle dit d'abord ce que l'on explore.
+
+00:02:54.380 --> 00:02:56.759
+Ici, le paiement quand la carte est refusée.
+
+00:02:57.359 --> 00:03:00.552
+Elle précise ensuite les moyens : des cartes de test,
+
+00:03:00.552 --> 00:03:02.208
+un navigateur, deux onglets.
+
+00:03:02.808 --> 00:03:05.860
+Elle indique enfin l'information recherchée.
+
+00:03:05.860 --> 00:03:08.454
+Nous cherchons des situations où le panier disparaît.
+
+00:03:09.054 --> 00:03:12.540
+La durée est fixée, par exemple soixante minutes.
+
+00:03:12.540 --> 00:03:14.860
+On note les essais et les surprises.
+
+00:03:14.860 --> 00:03:17.860
+À la fin, on raconte ce que l'on a vu à une autre personne,
+
+00:03:17.860 --> 00:03:20.402
+et on décide de la session suivante.
+
+00:03:21.402 --> 00:03:24.300
+Troisième technique, la liste de contrôle.
+
+00:03:24.300 --> 00:03:27.180
+Elle a l'air simple, et elle est souvent mal faite.
+
+00:03:27.180 --> 00:03:30.660
+Chaque ligne est une question à laquelle on répond par oui ou par non.
+
+00:03:30.660 --> 00:03:34.161
+Par exemple : le message d'erreur dit-il comment corriger ?
+
+00:03:34.761 --> 00:03:37.040
+Une question comme : le site est-il bon,
+
+00:03:37.040 --> 00:03:40.175
+ne sert à rien. Deux testeurs donneraient deux réponses.
+
+00:03:40.775 --> 00:03:45.680
+Le respect des règles de nommage dans le code n'a rien à y faire non plus.
+
+00:03:45.680 --> 00:03:48.426
+Un outil d'analyse statique le vérifie mieux que nous.
+
+00:03:49.026 --> 00:03:52.280
+Et la liste vit. On retire les points qui ne trouvent plus rien,
+
+00:03:52.280 --> 00:03:54.340
+et on ajoute les défauts récents.
+
+00:03:54.340 --> 00:03:56.710
+Sinon, comme tous les tests, elle s'use.
+
+00:03:57.710 --> 00:04:01.240
+Question. Une testeuse note les défauts déjà vus sur des formulaires,
+
+00:04:01.240 --> 00:04:04.400
+puis elle crée un test pour provoquer chacun.
+
+00:04:04.400 --> 00:04:07.440
+Fait-elle des valeurs limites, une attaque par fautes,
+
+00:04:07.440 --> 00:04:10.161
+du test exploratoire ou des transitions d'état ?
+
+00:04:10.761 --> 00:04:13.040
+Repère les deux étapes dans l'énoncé :
+
+00:04:13.040 --> 00:04:15.173
+une liste d'abord, des tests ensuite.
+
+00:04:21.774 --> 00:04:26.880
+Réponse B, une attaque par fautes, la forme méthodique de l'estimation d'erreurs.
+
+00:04:26.880 --> 00:04:30.000
+En exploratoire, les tests naissent pendant l'exécution,
+
+00:04:30.000 --> 00:04:34.600
+pas avant. Les deux autres techniques partent d'une règle ou d'un modèle d'états,
+
+00:04:34.600 --> 00:04:35.795
+pas de défauts passés.
+
+00:04:36.795 --> 00:04:38.963
+Passons aux approches collaboratives.
+
+00:04:38.963 --> 00:04:42.200
+Leur but n'est plus seulement de trouver des défauts,
+
+00:04:42.200 --> 00:04:44.667
+mais de les éviter, en parlant avant de coder.
+
+00:04:45.267 --> 00:04:49.200
+Une story décrit un besoin du point de vue d'un utilisateur.
+
+00:04:49.200 --> 00:04:52.400
+On la résume par trois C. Le premier est la carte,
+
+00:04:52.400 --> 00:04:54.500
+un papier ou une ligne dans un outil.
+
+00:04:54.500 --> 00:04:55.862
+Elle est courte, exprès.
+
+00:04:56.462 --> 00:04:59.000
+Le deuxième est la conversation.
+
+00:04:59.000 --> 00:05:03.120
+Le métier, le développement et le test discutent de l'usage réel.
+
+00:05:03.120 --> 00:05:04.964
+C'est la partie la plus précieuse.
+
+00:05:05.564 --> 00:05:10.740
+Le troisième est la confirmation : les critères qui diront que la story est terminée
+
+00:05:10.740 --> 00:05:14.031
+et acceptée. C'est là que le testeur apporte le plus.
+
+00:05:15.031 --> 00:05:18.004
+Pour juger une story, on utilise un moyen mémo :
+
+00:05:18.004 --> 00:05:20.820
+INVEST. Six lettres, six qualités.
+
+00:05:20.820 --> 00:05:24.700
+Indépendante : on peut la livrer sans attendre toutes les autres.
+
+00:05:24.700 --> 00:05:27.346
+Négociable : elle laisse de la place à la discussion.
+
+00:05:27.946 --> 00:05:31.240
+Valorisable : quelqu'un y gagne quelque chose.
+
+00:05:31.240 --> 00:05:34.500
+Estimable : l'équipe comprend assez pour donner une taille.
+
+00:05:34.500 --> 00:05:37.420
+Small, petite : elle tient dans une itération.
+
+00:05:38.020 --> 00:05:40.260
+Testable, et c'est ton affaire.
+
+00:05:40.260 --> 00:05:43.080
+Si personne ne sait comment vérifier la story,
+
+00:05:43.080 --> 00:05:44.780
+c'est peut-être qu'elle est trop floue,
+
+00:05:44.780 --> 00:05:48.716
+qu'elle n'a pas de vraie valeur, ou que le métier a besoin d'aide pour tester.
+
+00:05:49.716 --> 00:05:54.271
+Les critères d'acceptation fixent le périmètre et l'accord entre les personnes.
+
+00:05:54.271 --> 00:05:58.440
+Ils décrivent les cas qui marchent et les cas qui doivent être refusés.
+
+00:05:58.440 --> 00:05:59.907
+Deux formes sont courantes.
+
+00:06:00.507 --> 00:06:03.240
+La forme scénario raconte un exemple.
+
+00:06:03.240 --> 00:06:06.380
+Étant donné un panier vide, quand j'ajoute un livre,
+
+00:06:06.380 --> 00:06:07.980
+alors le compteur affiche un.
+
+00:06:07.980 --> 00:06:10.604
+En anglais, on dit Given, When, Then.
+
+00:06:11.204 --> 00:06:14.420
+La forme règle donne une liste ou un tableau.
+
+00:06:14.420 --> 00:06:18.398
+Par exemple, chaque tranche de montant avec les frais de port attendus.
+
+00:06:18.998 --> 00:06:21.680
+L'équipe choisit la forme la plus claire.
+
+00:06:21.680 --> 00:06:24.260
+Un tableau est souvent meilleur pour un calcul,
+
+00:06:24.260 --> 00:06:26.543
+un scénario est meilleur pour un parcours.
+
+00:06:27.543 --> 00:06:31.600
+L'ATDD, le développement guidé par les tests d'acceptation,
+
+00:06:31.600 --> 00:06:33.300
+met tout cela dans l'ordre.
+
+00:06:33.300 --> 00:06:35.563
+Les tests sont écrits avant le code.
+
+00:06:36.163 --> 00:06:39.120
+On commence par un atelier de spécification.
+
+00:06:39.120 --> 00:06:42.180
+On analyse la story, on lève les ambiguïtés,
+
+00:06:42.180 --> 00:06:46.180
+on complète les critères. On écrit ensuite les cas positifs :
+
+00:06:46.180 --> 00:06:48.151
+le chemin normal, sans erreur.
+
+00:06:48.751 --> 00:06:51.880
+Puis les cas négatifs : ce qui doit être refusé.
+
+00:06:51.880 --> 00:06:56.840
+Puis les aspects non fonctionnels, comme le temps de réponse ou la facilité d'usage.
+
+00:06:56.840 --> 00:06:58.500
+Alors seulement, on développe.
+
+00:06:58.500 --> 00:07:03.470
+Une fois automatisés, ces tests deviennent des exigences que l'on peut exécuter.
+
+00:07:04.470 --> 00:07:07.580
+Voici un exemple complet. En tant qu'adhérent,
+
+00:07:07.580 --> 00:07:11.000
+je veux réserver un court de tennis, afin d'être sûr de jouer.
+
+00:07:11.000 --> 00:07:14.300
+Trois critères : sept jours à l'avance au plus,
+
+00:07:14.300 --> 00:07:18.777
+deux réservations actives au plus, et une confirmation en moins de deux secondes.
+
+00:07:19.377 --> 00:07:25.480
+Deux tests positifs. Le septième jour et la deuxième réservation sont juste à la limite.
+
+00:07:25.480 --> 00:07:27.487
+Nous réutilisons les valeurs limites.
+
+00:07:28.087 --> 00:07:31.320
+Deux tests négatifs, juste de l'autre côté.
+
+00:07:31.320 --> 00:07:33.060
+Le refus doit expliquer la raison.
+
+00:07:33.060 --> 00:07:35.451
+Et un test pour le temps de réponse.
+
+00:07:36.051 --> 00:07:38.140
+Et si le court est déjà pris ?
+
+00:07:38.140 --> 00:07:42.340
+La story n'en parle pas. Ce n'est pas un test à inventer tout seul,
+
+00:07:42.340 --> 00:07:44.580
+c'est une question à poser pendant l'atelier.
+
+00:07:45.580 --> 00:07:49.120
+Comment savoir si tes tests d'acceptation sont bons ?
+
+00:07:49.120 --> 00:07:53.708
+Une question d'examen peut te donner une liste et demander lequel ne convient pas.
+
+00:07:54.308 --> 00:07:56.440
+Relie chaque test à un critère.
+
+00:07:56.440 --> 00:07:59.000
+Si tu n'y arrives pas, il manque un critère,
+
+00:07:59.000 --> 00:08:00.436
+ou le test est de trop.
+
+00:08:01.036 --> 00:08:03.760
+Payer le court par carte serait hors sujet.
+
+00:08:03.760 --> 00:08:06.337
+C'est peut-être utile, mais c'est une autre story.
+
+00:08:06.937 --> 00:08:09.620
+Réserver demain, puis réserver après-demain,
+
+00:08:09.620 --> 00:08:11.060
+c'est le même comportement.
+
+00:08:11.060 --> 00:08:12.474
+Un seul des deux suffit.
+
+00:08:13.074 --> 00:08:15.540
+Enfin, écris avec les mots du métier.
+
+00:08:15.540 --> 00:08:19.360
+Si une phrase parle de bouton bleu et d'identifiant technique,
+
+00:08:19.360 --> 00:08:22.730
+la personne qui a demandé la fonction ne pourra pas la valider.
+
+00:08:23.730 --> 00:08:27.420
+À toi. En tant que client, je veux utiliser un bon d'achat,
+
+00:08:27.420 --> 00:08:31.580
+afin de payer moins. Trois critères : un seul bon par commande,
+
+00:08:31.580 --> 00:08:33.660
+un montant minimal de deux cents dirhams,
+
+00:08:33.660 --> 00:08:36.605
+et un bon expiré refusé avec un message.
+
+00:08:37.205 --> 00:08:39.952
+Écris les tests positifs, puis les négatifs.
+
+00:08:39.952 --> 00:08:43.004
+Cherche aussi un test que tu refuserais d'ajouter.
+
+00:08:43.604 --> 00:08:46.035
+Mets la vidéo en pause. Pense aux limites.
+
+00:08:51.035 --> 00:08:55.120
+Le test positif se place exactement sur deux cents dirhams.
+
+00:08:55.120 --> 00:08:58.100
+S'il passe, les montants plus grands devraient passer aussi.
+
+00:08:58.100 --> 00:09:01.220
+Le premier négatif est un centime en dessous.
+
+00:09:01.220 --> 00:09:06.011
+À l'atelier, demande si le minimum se calcule avant ou après les autres remises.
+
+00:09:06.611 --> 00:09:09.500
+Puis le second bon et le bon expiré.
+
+00:09:09.500 --> 00:09:11.520
+Chaque test ne viole qu'une seule règle,
+
+00:09:11.520 --> 00:09:14.560
+pour éviter le masquage. Lequel refuser ?
+
+00:09:14.560 --> 00:09:17.500
+Par exemple, rembourser un bon non utilisé.
+
+00:09:17.500 --> 00:09:19.173
+La story n'en parle pas du tout.
+
+00:09:20.173 --> 00:09:23.480
+Résumons. L'expérience trouve ce que les règles oublient,
+
+00:09:23.480 --> 00:09:25.128
+mais elle dépend de la personne.
+
+00:09:25.728 --> 00:09:28.520
+L'exploration se prépare avec une charte,
+
+00:09:28.520 --> 00:09:31.187
+se limite dans le temps, et se raconte à la fin.
+
+00:09:31.787 --> 00:09:35.400
+Une story contient une carte, une conversation et une confirmation,
+
+00:09:35.400 --> 00:09:37.849
+et on la juge avec INVEST.
+
+00:09:38.449 --> 00:09:41.100
+En ATDD, les tests viennent avant le code,
+
+00:09:41.100 --> 00:09:45.020
+dans un ordre précis. Nous avons fini le chapitre quatre.
+
+00:09:45.020 --> 00:09:47.700
+Dans le prochain module, on change de rôle :
+
+00:09:47.700 --> 00:09:50.460
+on passe à la gestion, avec le plan de test,
+
+00:09:50.460 --> 00:09:52.717
+les estimations et l'ordre d'exécution.
+
+00:09:52.717 --> 00:09:54.508
+Ressors ta feuille de calcul.

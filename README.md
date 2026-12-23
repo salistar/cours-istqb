@@ -12,6 +12,7 @@ Cours vidéo en français : douze modules, un support de cours, quatre TP. On pa
 - **Suivre le cours en ligne** : https://salistar.com/formation/istqb
 - **Support écrit** : [PDF, 20 pages](support/cours-istqb.pdf)
 - **Travaux pratiques et corrigés** : [archive ZIP](support/tp-istqb.zip) ou dossier [tp](tp)
+- **Vidéos** : 12 modules, 2 h 04 au total, dans la [publication « videos »](../../releases/tag/videos), sous-titres dans [sous-titres](sous-titres)
 
 ## Programme
 

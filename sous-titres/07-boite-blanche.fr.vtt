@@ -1,0 +1,550 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.320
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.320 --> 00:00:07.600
+Jusqu'ici, nous avons testé sans regarder le code.
+
+00:00:07.600 --> 00:00:09.540
+Maintenant, on ouvre la boîte.
+
+00:00:09.540 --> 00:00:12.700
+Tu vas apprendre à mesurer ce que tes tests exécutent vraiment,
+
+00:00:12.700 --> 00:00:16.194
+et surtout à ne pas te laisser tromper par un beau cent pour cent.
+
+00:00:17.194 --> 00:00:19.540
+Pourquoi ne pas se contenter de la boîte noire ?
+
+00:00:19.540 --> 00:00:23.660
+Pour quatre raisons. La spécification est parfois incomplète.
+
+00:00:23.660 --> 00:00:26.988
+Le code, lui, dit tout ce que le programme fait réellement.
+
+00:00:27.588 --> 00:00:33.180
+Un développeur a peut-être ajouté une règle de secours que personne ne t'a signalée.
+
+00:00:33.180 --> 00:00:36.670
+Aucun test tiré de la spécification ne passera par là.
+
+00:00:37.270 --> 00:00:40.940
+La couverture du code est un nombre calculé par un outil.
+
+00:00:40.940 --> 00:00:42.452
+Ce n'est pas une impression.
+
+00:00:43.052 --> 00:00:46.860
+Et quand il manque quelque chose, l'outil te montre la ligne.
+
+00:00:46.860 --> 00:00:48.960
+Tu sais alors quel test écrire.
+
+00:00:48.960 --> 00:00:52.446
+Voilà le bon usage : la couverture sert à trouver des trous.
+
+00:00:53.446 --> 00:00:55.440
+Première mesure, la plus simple.
+
+00:00:55.440 --> 00:00:59.440
+Une instruction exécutable est une ligne qui fait quelque chose :
+
+00:00:59.440 --> 00:01:01.863
+un calcul, une décision, un retour.
+
+00:01:02.463 --> 00:01:04.760
+On compte celles que les tests ont exécutées,
+
+00:01:04.760 --> 00:01:06.740
+et on divise par le total.
+
+00:01:06.740 --> 00:01:08.900
+Attention au piège de l'énoncé.
+
+00:01:08.900 --> 00:01:13.920
+Les commentaires, les lignes vides et le mot sinon tout seul ne sont pas exécutables.
+
+00:01:13.920 --> 00:01:17.900
+Si un module contient soixante instructions et douze lignes de commentaires,
+
+00:01:17.900 --> 00:01:20.585
+on divise par soixante, pas par soixante-douze.
+
+00:01:21.585 --> 00:01:25.900
+Deuxième mesure. Une branche est un passage entre deux points du programme.
+
+00:01:25.900 --> 00:01:28.260
+Certaines branches sont inconditionnelles :
+
+00:01:28.260 --> 00:01:30.820
+le code s'enchaîne, il n'y a pas de choix.
+
+00:01:30.820 --> 00:01:33.889
+D'autres sont conditionnelles : elles partent d'une décision.
+
+00:01:34.489 --> 00:01:37.140
+Une décision si a toujours deux sorties,
+
+00:01:37.140 --> 00:01:40.460
+le vrai et le faux, même quand on n'a pas écrit de sinon.
+
+00:01:40.460 --> 00:01:43.660
+C'est exactement là que se cachent les tests oubliés.
+
+00:01:43.660 --> 00:01:46.780
+La couverture des branches compte les passages empruntés,
+
+00:01:46.780 --> 00:01:48.529
+divisés par tous les passages.
+
+00:01:49.529 --> 00:01:52.900
+Voici notre fonction. Elle calcule ce que paie un client,
+
+00:01:52.900 --> 00:01:55.420
+avec une remise et des frais de port.
+
+00:01:55.420 --> 00:01:59.050
+J'ai numéroté les instructions dans les commentaires, de un à sept.
+
+00:01:59.650 --> 00:02:01.660
+La première copie le montant.
+
+00:02:01.660 --> 00:02:05.160
+Si le client est premium, il obtient dix pour cent de remise.
+
+00:02:05.160 --> 00:02:08.280
+Si le montant dépasse cinq cents, le port est gratuit.
+
+00:02:08.280 --> 00:02:10.440
+Sinon, il coûte trente dirhams.
+
+00:02:10.440 --> 00:02:13.020
+Remarque que le mot sinon n'a pas de numéro :
+
+00:02:13.020 --> 00:02:14.404
+il n'est pas exécutable.
+
+00:02:15.004 --> 00:02:16.980
+Enfin, on renvoie le total.
+
+00:02:16.980 --> 00:02:18.757
+Nous avons donc sept instructions.
+
+00:02:19.757 --> 00:02:22.080
+Transformons ce code en dessin.
+
+00:02:22.080 --> 00:02:25.700
+Chaque nœud est une instruction, chaque flèche est une branche.
+
+00:02:25.700 --> 00:02:28.108
+On appelle cela un graphe de flot de contrôle.
+
+00:02:28.708 --> 00:02:30.520
+De un à deux, pas de choix.
+
+00:02:30.520 --> 00:02:32.520
+C'est une branche inconditionnelle.
+
+00:02:32.520 --> 00:02:35.200
+À la décision deux, le chemin se sépare.
+
+00:02:35.200 --> 00:02:38.177
+Vrai va vers trois, faux saute directement à quatre.
+
+00:02:38.777 --> 00:02:41.400
+À la décision quatre, il se sépare encore,
+
+00:02:41.400 --> 00:02:44.679
+vers cinq ou vers six. Puis tout se rejoint en sept.
+
+00:02:44.679 --> 00:02:47.508
+Compte les flèches avec moi : il y en a huit.
+
+00:02:47.508 --> 00:02:50.643
+Quatre sont conditionnelles, quatre ne le sont pas.
+
+00:02:51.643 --> 00:02:55.780
+Premier test : un client premium, avec un montant de six cents dirhams.
+
+00:02:55.780 --> 00:02:57.347
+Suis le chemin dans ta tête.
+
+00:02:57.347 --> 00:02:59.800
+Un, deux, trois, parce qu'il est premium.
+
+00:02:59.800 --> 00:03:03.616
+Puis quatre, cinq, parce que six cents dépasse cinq cents. Puis sept.
+
+00:03:04.216 --> 00:03:06.862
+Six instructions sur sept ont été exécutées.
+
+00:03:06.862 --> 00:03:10.760
+Seule la six manque. Cela fait environ quatre-vingt-six pour cent.
+
+00:03:10.760 --> 00:03:13.626
+Côté flèches, nous en avons pris cinq sur huit.
+
+00:03:13.626 --> 00:03:15.900
+Soixante-deux virgule cinq pour cent.
+
+00:03:15.900 --> 00:03:19.020
+Le même test donne donc deux chiffres très différents.
+
+00:03:19.020 --> 00:03:21.037
+L'énoncé te dira lequel calculer.
+
+00:03:22.037 --> 00:03:26.480
+Ajoutons un second test : un client premium avec cent dirhams.
+
+00:03:26.480 --> 00:03:30.626
+J'utilise ici le petit outil de mesure fourni dans le troisième TP.
+
+00:03:31.226 --> 00:03:34.660
+Je lui donne le fichier, la fonction et les deux tests.
+
+00:03:34.660 --> 00:03:36.360
+Il affiche les deux résultats.
+
+00:03:36.360 --> 00:03:38.814
+Toutes les instructions ont été exécutées.
+
+00:03:38.814 --> 00:03:42.375
+Cent pour cent. Beaucoup d'équipes s'arrêtent ici, contentes.
+
+00:03:42.975 --> 00:03:47.080
+Mais une branche manque. De la ligne six à la ligne huit du fichier,
+
+00:03:47.080 --> 00:03:49.600
+c'est le cas où le client n'est pas premium.
+
+00:03:49.600 --> 00:03:52.220
+Nous n'avons testé aucun client ordinaire,
+
+00:03:52.220 --> 00:03:54.450
+et le premier chiffre ne nous a pas prévenus.
+
+00:03:55.450 --> 00:03:57.340
+Faut-il un troisième test ?
+
+00:03:57.340 --> 00:04:00.740
+Pas forcément. Il suffit de mieux choisir le second.
+
+00:04:00.740 --> 00:04:04.140
+Le premier client est premium et dépasse cinq cents dirhams.
+
+00:04:04.140 --> 00:04:06.264
+Il prend le côté vrai de chaque décision.
+
+00:04:06.864 --> 00:04:09.920
+Le second est ordinaire et paie cent dirhams.
+
+00:04:09.920 --> 00:04:12.180
+Il prend le côté faux de chaque décision.
+
+00:04:12.180 --> 00:04:15.020
+Deux tests, et les deux mesures atteignent cent pour cent.
+
+00:04:15.020 --> 00:04:19.060
+C'est une bonne méthode à l'examen : cherche un test qui dit vrai partout,
+
+00:04:19.060 --> 00:04:23.219
+et un autre qui dit faux partout, quand les conditions sont indépendantes.
+
+00:04:24.219 --> 00:04:27.720
+Voici le résultat le plus demandé de ce chapitre.
+
+00:04:27.720 --> 00:04:32.120
+Si toutes les branches sont prises, toutes les instructions sont exécutées.
+
+00:04:32.120 --> 00:04:34.891
+La couverture des branches est la plus forte des deux.
+
+00:04:35.491 --> 00:04:39.260
+L'inverse est faux. Nous venons de le voir avec notre client premium.
+
+00:04:39.260 --> 00:04:42.580
+Et aucune des deux ne garantit l'absence de défauts.
+
+00:04:42.580 --> 00:04:44.282
+Fais aussi attention aux chiffres partiels.
+
+00:04:44.282 --> 00:04:48.560
+Quatre-vingts pour cent des branches ne garantissent pas quatre-vingts pour cent des
+
+00:04:48.560 --> 00:04:51.072
+instructions. La garantie ne vaut qu'à cent.
+
+00:04:52.072 --> 00:04:57.020
+Voici une fonction d'une seule ligne, qui partage une somme entre plusieurs personnes.
+
+00:04:57.020 --> 00:04:59.650
+Un test avec dix dirhams et deux personnes :
+
+00:04:59.650 --> 00:05:00.970
+cent pour cent partout.
+
+00:05:01.570 --> 00:05:05.820
+Pourtant, avec zéro personne, elle s'arrête sur une division par zéro.
+
+00:05:05.820 --> 00:05:08.720
+La couverture n'a pas bougé, car c'est la même ligne.
+
+00:05:08.720 --> 00:05:11.340
+Le défaut dépend de la valeur, pas du chemin.
+
+00:05:11.340 --> 00:05:14.520
+Les valeurs limites, elles, auraient pensé à zéro.
+
+00:05:14.520 --> 00:05:16.752
+Les deux familles de techniques se complètent.
+
+00:05:17.752 --> 00:05:20.440
+Un cas qui fait hésiter beaucoup de candidats :
+
+00:05:20.440 --> 00:05:24.500
+la boucle. Cette fonction additionne les prix positifs d'une liste.
+
+00:05:24.500 --> 00:05:26.660
+Une boucle est aussi une décision.
+
+00:05:26.660 --> 00:05:31.120
+Soit il reste un élément et on entre, soit la liste est finie et on sort.
+
+00:05:31.120 --> 00:05:32.305
+Cela fait deux branches.
+
+00:05:32.905 --> 00:05:36.240
+La condition à l'intérieur en ajoute deux autres.
+
+00:05:36.240 --> 00:05:37.700
+Combien d'appels faut-il ?
+
+00:05:37.700 --> 00:05:41.460
+Un seul suffit, avec une liste qui contient cinq et moins un.
+
+00:05:41.460 --> 00:05:44.560
+Le premier élément est positif, le second ne l'est pas,
+
+00:05:44.560 --> 00:05:45.840
+puis la boucle se termine.
+
+00:05:45.840 --> 00:05:48.699
+Toutes les branches sont prises en un seul test.
+
+00:05:49.299 --> 00:05:52.260
+Mais ce test ne dit rien de la liste vide.
+
+00:05:52.260 --> 00:05:54.780
+Ici elle donne zéro, et c'est correct.
+
+00:05:54.780 --> 00:05:58.774
+Dans un calcul de moyenne, elle provoquerait une division par zéro.
+
+00:05:59.774 --> 00:06:02.040
+Faisons la liste des angles morts.
+
+00:06:02.040 --> 00:06:04.460
+Elle répond à beaucoup de questions d'examen.
+
+00:06:04.460 --> 00:06:07.520
+Le premier est le plus important : l'omission.
+
+00:06:07.520 --> 00:06:11.240
+Si le développeur a oublié la règle sur les frais internationaux,
+
+00:06:11.240 --> 00:06:13.180
+aucune ligne ne manque à la couverture.
+
+00:06:13.180 --> 00:06:15.762
+On ne peut pas couvrir ce qui n'existe pas.
+
+00:06:16.362 --> 00:06:20.144
+Le deuxième, nous venons de le voir avec la division par zéro.
+
+00:06:20.744 --> 00:06:23.740
+Le troisième : toutes les branches peuvent être prises,
+
+00:06:23.740 --> 00:06:26.280
+sans que toutes leurs combinaisons le soient.
+
+00:06:26.280 --> 00:06:28.778
+Un défaut peut attendre sur un chemin précis.
+
+00:06:29.378 --> 00:06:32.722
+Et le dernier : le code peut faire très bien la mauvaise chose.
+
+00:06:33.722 --> 00:06:38.000
+Dans la vie professionnelle, on te montrera souvent un pourcentage.
+
+00:06:38.000 --> 00:06:41.205
+Voici comment réagir. Demande d'abord ce qu'il mesure.
+
+00:06:41.205 --> 00:06:45.099
+Instructions, branches ou exigences, ce n'est pas la même chose.
+
+00:06:45.699 --> 00:06:49.640
+Ouvre ensuite le rapport et regarde ce qui n'est pas couvert.
+
+00:06:49.640 --> 00:06:53.458
+Un trou dans le calcul du paiement compte plus que dix trous dans l'affichage.
+
+00:06:54.058 --> 00:06:58.100
+Méfie-toi des tests qui appellent une fonction sans rien vérifier.
+
+00:06:58.100 --> 00:07:02.099
+Ils font monter le chiffre, et ils ne trouveront jamais un mauvais résultat.
+
+00:07:02.700 --> 00:07:05.300
+Enfin, demande plus là où le risque est fort.
+
+00:07:05.300 --> 00:07:10.532
+Imposer le même chiffre partout pousse les gens à écrire des tests faciles et inutiles.
+
+00:07:11.532 --> 00:07:14.060
+Dans quel ordre combiner tout cela ?
+
+00:07:14.060 --> 00:07:17.640
+Voici une méthode simple. Commence par la spécification.
+
+00:07:17.640 --> 00:07:19.700
+Tes tests vérifieront ce que l'on attend,
+
+00:07:19.700 --> 00:07:21.674
+et non ce que le code fait déjà.
+
+00:07:22.274 --> 00:07:24.620
+Mesure ensuite la couverture.
+
+00:07:24.620 --> 00:07:29.180
+Tu découvriras souvent des messages d'erreur ou des cas de secours jamais exécutés.
+
+00:07:29.780 --> 00:07:33.400
+Pour chaque trou, pose une question : est-ce un cas utile à tester,
+
+00:07:33.400 --> 00:07:35.620
+ou un code mort à supprimer ?
+
+00:07:35.620 --> 00:07:37.728
+Les deux réponses font progresser le produit.
+
+00:07:38.328 --> 00:07:43.380
+Enfin, le raisonnement par la structure marche aussi sur du pseudo-code ou sur un schéma,
+
+00:07:43.380 --> 00:07:47.479
+pendant une revue. On n'a pas besoin d'attendre un programme qui tourne.
+
+00:07:48.479 --> 00:07:52.220
+Question. Une suite atteint cent pour cent de couverture des branches.
+
+00:07:52.220 --> 00:07:54.560
+Qu'est-ce qui est garanti : tous les chemins,
+
+00:07:54.560 --> 00:07:56.640
+toutes les exigences, toutes les instructions,
+
+00:07:56.640 --> 00:07:58.376
+ou l'absence de défauts ?
+
+00:07:58.976 --> 00:08:01.949
+Réfléchis, et élimine d'abord ce qui paraît trop beau.
+
+00:08:08.549 --> 00:08:12.000
+Réponse C, toutes les instructions exécutables.
+
+00:08:12.000 --> 00:08:14.300
+Les chemins sont des combinaisons de branches,
+
+00:08:14.300 --> 00:08:18.320
+il y en a bien plus. Les exigences oubliées n'ont pas de code.
+
+00:08:18.320 --> 00:08:21.100
+Et aucune mesure ne prouve l'absence de défauts,
+
+00:08:21.100 --> 00:08:22.478
+c'est le premier principe.
+
+00:08:23.478 --> 00:08:26.920
+À toi de calculer. Voici un retrait au distributeur,
+
+00:08:26.920 --> 00:08:29.300
+avec sept instructions numérotées.
+
+00:08:29.300 --> 00:08:32.813
+La décision cinq n'est atteinte que si le retrait est accepté.
+
+00:08:33.413 --> 00:08:36.260
+Un seul test est joué : solde de mille,
+
+00:08:36.260 --> 00:08:39.800
+retrait de deux cents. Calcule la couverture des instructions,
+
+00:08:39.800 --> 00:08:41.900
+puis celle des branches conditionnelles.
+
+00:08:41.900 --> 00:08:46.175
+Dis enfin combien de tests il faut au minimum pour couvrir toutes les branches.
+
+00:08:46.775 --> 00:08:49.760
+Mets la vidéo en pause. Dessine le graphe,
+
+00:08:49.760 --> 00:08:51.309
+puis suis le test avec ton doigt.
+
+00:08:56.309 --> 00:08:59.205
+Le retrait est accepté, donc on passe par un,
+
+00:08:59.205 --> 00:09:02.340
+deux, quatre, cinq. Il reste huit cents dirhams,
+
+00:09:02.340 --> 00:09:04.746
+donc on saute six et on finit en sept.
+
+00:09:04.746 --> 00:09:07.894
+Cinq sur sept, environ soixante et onze pour cent.
+
+00:09:08.494 --> 00:09:12.240
+Il y a deux décisions, donc quatre branches conditionnelles.
+
+00:09:12.240 --> 00:09:16.542
+Nous avons pris le faux de la deuxième instruction et le faux de la cinquième.
+
+00:09:16.542 --> 00:09:18.668
+Deux sur quatre, cinquante pour cent.
+
+00:09:19.269 --> 00:09:22.000
+Il faut trois tests : un retrait refusé,
+
+00:09:22.000 --> 00:09:25.420
+un retrait qui laisse un solde bas, et un retrait normal.
+
+00:09:25.420 --> 00:09:29.321
+Deux ne suffisent pas, car un refus n'atteint jamais la seconde décision.
+
+00:09:30.321 --> 00:09:34.400
+Résumons. Pour les instructions, on divise par ce qui est exécutable,
+
+00:09:34.400 --> 00:09:35.620
+et rien d'autre.
+
+00:09:36.220 --> 00:09:39.200
+Une décision a deux sorties, même sans sinon.
+
+00:09:39.200 --> 00:09:41.481
+Dessine le graphe, tu ne te tromperas plus.
+
+00:09:42.081 --> 00:09:44.380
+Les branches garantissent les instructions,
+
+00:09:44.380 --> 00:09:47.155
+jamais l'inverse, et seulement à cent pour cent.
+
+00:09:47.755 --> 00:09:51.540
+Enfin, le code ne te dira jamais ce qui a été oublié.
+
+00:09:51.540 --> 00:09:56.060
+Pour cela, il faut l'expérience du testeur et la discussion avec le métier.
+
+00:09:56.060 --> 00:09:58.519
+C'est justement le programme du module suivant.

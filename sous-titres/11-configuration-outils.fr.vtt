@@ -1,0 +1,568 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.300
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.300 --> 00:00:08.820
+L'automatisation est mon métier, et c'est justement pour cela que je veux te parler aussi
+
+00:00:08.820 --> 00:00:14.700
+de ses limites. Dans ce module, nous terminons le chapitre cinq avec la gestion de configuration,
+
+00:00:14.700 --> 00:00:17.266
+puis nous voyons le chapitre six : les outils.
+
+00:00:18.266 --> 00:00:20.980
+Commençons par une situation imaginaire,
+
+00:00:20.980 --> 00:00:23.440
+mais que toute équipe finit par rencontrer.
+
+00:00:23.440 --> 00:00:26.520
+Un client affirme qu'une fonction marchait en janvier.
+
+00:00:26.520 --> 00:00:28.594
+Il a même gardé une capture d'écran.
+
+00:00:29.194 --> 00:00:31.420
+En avril, le même test échoue.
+
+00:00:31.420 --> 00:00:33.580
+Est-ce une régression, un changement de règle,
+
+00:00:33.580 --> 00:00:35.317
+ou une donnée différente ?
+
+00:00:35.917 --> 00:00:39.340
+Tu cherches la version du logiciel installée en janvier.
+
+00:00:39.340 --> 00:00:43.044
+Personne ne l'a notée, et la machine a été mise à jour depuis.
+
+00:00:43.644 --> 00:00:46.700
+Tu cherches les données et le script de l'époque.
+
+00:00:46.700 --> 00:00:49.960
+Le script a été modifié dix fois, sans historique.
+
+00:00:49.960 --> 00:00:52.220
+Conclusion : tu ne peux rien prouver.
+
+00:00:52.220 --> 00:00:55.531
+Il a manqué une activité, la gestion de configuration.
+
+00:00:56.531 --> 00:01:00.480
+La gestion de configuration donne une identité à chaque chose.
+
+00:01:00.480 --> 00:01:04.100
+Le logiciel testé, bien sûr, mais aussi les plans,
+
+00:01:04.100 --> 00:01:07.756
+les cas, les scripts, les données, les résultats et l'environnement.
+
+00:01:08.356 --> 00:01:11.452
+Chaque élément a un identifiant unique et une version.
+
+00:01:11.452 --> 00:01:15.899
+Ses changements sont suivis, et ses liens avec les autres éléments sont connus.
+
+00:01:16.499 --> 00:01:19.760
+Quand un ensemble est approuvé, on parle de baseline,
+
+00:01:19.760 --> 00:01:21.880
+ou configuration de référence.
+
+00:01:21.880 --> 00:01:25.140
+On ne la modifie plus que par une procédure de changement.
+
+00:01:25.140 --> 00:01:29.498
+Et surtout, on peut y revenir pour reproduire un ancien résultat.
+
+00:01:30.498 --> 00:01:33.260
+Avec une bonne gestion de configuration,
+
+00:01:33.260 --> 00:01:35.140
+l'histoire change complètement.
+
+00:01:35.140 --> 00:01:38.020
+Le résultat de janvier porte une référence.
+
+00:01:38.020 --> 00:01:39.905
+Il dit avec quoi il a été obtenu.
+
+00:01:40.505 --> 00:01:43.800
+On retrouve la version du logiciel, celle du script,
+
+00:01:43.800 --> 00:01:46.640
+celle des données, et la description de l'environnement.
+
+00:01:46.640 --> 00:01:51.660
+On rejoue. Si le test passe avec l'ancienne version et échoue avec la nouvelle,
+
+00:01:51.660 --> 00:01:53.860
+on sait que le comportement a changé.
+
+00:01:53.860 --> 00:01:56.563
+On peut même chercher quel changement en est la cause.
+
+00:01:57.163 --> 00:02:01.940
+En pratique, on range scripts et données dans un outil de gestion de versions comme Git,
+
+00:02:01.940 --> 00:02:05.520
+et la chaîne d'intégration note les versions toute seule.
+
+00:02:05.520 --> 00:02:07.685
+Tu n'as presque rien à écrire à la main.
+
+00:02:08.685 --> 00:02:12.067
+Passons aux outils. Le programme ne cite aucune marque.
+
+00:02:12.067 --> 00:02:15.000
+Il te demande de connaître des familles et leur usage.
+
+00:02:15.000 --> 00:02:18.300
+Les outils de gestion suivent les exigences,
+
+00:02:18.300 --> 00:02:20.460
+les tests, les défauts et les versions.
+
+00:02:21.060 --> 00:02:26.460
+Les outils de test statique aident les revues et analysent le code sans l'exécuter.
+
+00:02:26.460 --> 00:02:30.600
+Les outils de conception et d'implémentation aident à générer des cas,
+
+00:02:30.600 --> 00:02:31.987
+des procédures ou des données.
+
+00:02:32.587 --> 00:02:37.000
+Les outils d'exécution rejouent les tests et mesurent la couverture.
+
+00:02:37.000 --> 00:02:39.940
+C'est à eux que l'on pense quand on dit automatisation.
+
+00:02:40.540 --> 00:02:44.260
+Les outils non fonctionnels font ce qu'un humain ne peut pas faire,
+
+00:02:44.260 --> 00:02:46.600
+comme cinq mille connexions en même temps.
+
+00:02:46.600 --> 00:02:51.340
+Les outils DevOps, les machines virtuelles et les conteneurs livrent vite des environnements
+
+00:02:51.340 --> 00:02:53.920
+identiques. Ajoute les outils de collaboration,
+
+00:02:53.920 --> 00:02:56.662
+et même le tableur, s'il aide à tester.
+
+00:02:57.662 --> 00:03:01.340
+Dans une équipe moderne, ces outils ne sont pas isolés.
+
+00:03:01.340 --> 00:03:06.440
+Ils forment une chaîne. J'ai moi-même intégré des tests dans Jenkins et dans GitLab CI,
+
+00:03:06.440 --> 00:03:08.823
+deux outils qui lancent ce genre de chaîne.
+
+00:03:09.423 --> 00:03:11.380
+Tout part de la gestion de versions.
+
+00:03:11.380 --> 00:03:14.780
+Un nouveau code arrive, l'analyse statique le lit en premier,
+
+00:03:14.780 --> 00:03:16.069
+car elle est rapide.
+
+00:03:16.669 --> 00:03:21.480
+Les tests s'exécutent ensuite, et la couverture est mesurée au passage.
+
+00:03:21.480 --> 00:03:23.520
+Puis on recrée un environnement propre,
+
+00:03:23.520 --> 00:03:27.426
+et on lance les tests plus longs, par exemple une petite charge.
+
+00:03:28.026 --> 00:03:30.700
+À la fin, le rapport arrive là où l'équipe discute.
+
+00:03:30.700 --> 00:03:33.380
+Si une étape échoue, la chaîne s'arrête,
+
+00:03:33.380 --> 00:03:35.450
+et personne ne livre par accident.
+
+00:03:36.450 --> 00:03:39.500
+Question. Une équipe veut repérer du code jamais atteint,
+
+00:03:39.500 --> 00:03:41.280
+sans lancer l'application.
+
+00:03:41.280 --> 00:03:44.280
+Quelle famille d'outils choisir : exécution,
+
+00:03:44.280 --> 00:03:47.642
+test statique, test non fonctionnel ou collaboration ?
+
+00:03:48.242 --> 00:03:51.298
+Un groupe de mots de l'énoncé donne la réponse. Trouve-le.
+
+00:03:57.898 --> 00:04:01.420
+Réponse B, un outil de test statique, à cause des mots :
+
+00:04:01.420 --> 00:04:03.380
+sans lancer l'application.
+
+00:04:03.380 --> 00:04:06.580
+Un outil d'exécution aurait besoin de faire tourner le code.
+
+00:04:06.580 --> 00:04:11.200
+Un outil non fonctionnel mesure la charge ou la sécurité en marche.
+
+00:04:11.200 --> 00:04:13.653
+Un outil de collaboration sert à échanger.
+
+00:04:14.653 --> 00:04:17.440
+Un outil ne garantit rien par lui-même.
+
+00:04:17.440 --> 00:04:20.880
+L'examen te demande de distinguer les bénéfices des risques.
+
+00:04:20.880 --> 00:04:24.340
+L'outil rejoue sans se fatiguer, toujours de la même façon.
+
+00:04:24.340 --> 00:04:26.940
+Il mesure, il donne une réponse en quelques minutes,
+
+00:04:26.940 --> 00:04:30.247
+et il libère du temps pour concevoir de meilleurs tests.
+
+00:04:30.847 --> 00:04:34.480
+En face, on croit parfois que tout sera automatique en un mois.
+
+00:04:34.480 --> 00:04:37.100
+On oublie que les scripts s'entretiennent.
+
+00:04:37.100 --> 00:04:39.587
+On regarde le voyant vert sans réfléchir.
+
+00:04:40.187 --> 00:04:44.400
+Il y a aussi des risques extérieurs : un éditeur qui disparaît,
+
+00:04:44.400 --> 00:04:49.588
+un projet libre abandonné, un outil incompatible avec ta plateforme ou avec une norme.
+
+00:04:50.588 --> 00:04:54.200
+J'insiste sur un point, parce qu'il coûte cher en pratique :
+
+00:04:54.200 --> 00:04:59.280
+la confiance excessive. Un script compare un total avec une valeur attendue.
+
+00:04:59.280 --> 00:05:02.291
+Si le reste de la page est vide, il ne dira rien.
+
+00:05:02.891 --> 00:05:06.740
+Un humain, lui, voit tout de suite que quelque chose est bizarre.
+
+00:05:06.740 --> 00:05:10.726
+Voilà pourquoi le test manuel et l'exploration restent nécessaires.
+
+00:05:11.326 --> 00:05:14.460
+Un test instable passe un jour et échoue le lendemain,
+
+00:05:14.460 --> 00:05:18.080
+sans changement. L'équipe finit par ignorer les échecs,
+
+00:05:18.080 --> 00:05:18.951
+y compris les vrais.
+
+00:05:19.551 --> 00:05:23.240
+Et un test qui ne peut jamais échouer ne sert à rien.
+
+00:05:23.240 --> 00:05:28.100
+Vérifie de temps en temps qu'il devient rouge quand tu introduis volontairement une erreur.
+
+00:05:28.100 --> 00:05:30.304
+C'est exactement ce que font nos TP.
+
+00:05:31.304 --> 00:05:33.580
+Prenons un moment pour ces tests instables,
+
+00:05:33.580 --> 00:05:36.700
+car tu en rencontreras. Le signe est simple :
+
+00:05:36.700 --> 00:05:39.906
+même code, même test, deux résultats différents.
+
+00:05:40.506 --> 00:05:44.100
+Les causes habituelles sont une page plus lente que prévu,
+
+00:05:44.100 --> 00:05:46.040
+deux tests qui modifient le même client,
+
+00:05:46.040 --> 00:05:48.530
+ou un test qui dépend de celui d'avant.
+
+00:05:49.130 --> 00:05:52.140
+Ne te contente pas de relancer jusqu'au vert.
+
+00:05:52.140 --> 00:05:55.200
+Sors ce test de la suite principale, cherche la cause,
+
+00:05:55.200 --> 00:05:57.063
+puis répare-le ou supprime-le.
+
+00:05:58.063 --> 00:06:00.960
+Quand l'automatisation devient-elle rentable ?
+
+00:06:00.960 --> 00:06:03.480
+Ce calcul dépasse le programme de base,
+
+00:06:03.480 --> 00:06:05.920
+mais tu en auras besoin en entreprise.
+
+00:06:05.920 --> 00:06:07.660
+Les chiffres sont inventés.
+
+00:06:07.660 --> 00:06:10.138
+Un test manuel prend une heure à chaque fois.
+
+00:06:10.738 --> 00:06:14.120
+Écrire le script demande huit heures, une seule fois.
+
+00:06:14.120 --> 00:06:17.544
+C'est l'investissement de départ, à payer avant le premier gain.
+
+00:06:18.144 --> 00:06:21.500
+Chaque exécution coûte encore zéro virgule deux heure,
+
+00:06:21.500 --> 00:06:25.620
+soit douze minutes, pour lire les résultats et entretenir le script.
+
+00:06:25.620 --> 00:06:27.944
+C'est la partie que l'on oublie toujours.
+
+00:06:28.544 --> 00:06:32.500
+On cherche le nombre d'exécutions où les deux coûts sont égaux.
+
+00:06:32.500 --> 00:06:35.757
+Chaque exécution fait gagner zéro virgule huit heure.
+
+00:06:35.757 --> 00:06:38.760
+Huit divisé par zéro virgule huit donne dix.
+
+00:06:38.760 --> 00:06:41.686
+À partir de la onzième exécution, on gagne du temps.
+
+00:06:42.686 --> 00:06:45.480
+Regardons le même calcul dans un tableau.
+
+00:06:45.480 --> 00:06:48.740
+Au départ, l'automatisation est en retard de huit heures.
+
+00:06:48.740 --> 00:06:52.120
+C'est l'investissement. Après cinq exécutions,
+
+00:06:52.120 --> 00:06:53.820
+elle est encore plus chère.
+
+00:06:53.820 --> 00:06:56.844
+Si l'écran disparaît à ce moment-là, tu as perdu du temps.
+
+00:06:57.444 --> 00:07:01.300
+À dix, c'est l'égalité. À vingt, tu as gagné huit heures.
+
+00:07:01.300 --> 00:07:05.220
+Une suite rejouée chaque nuit atteint vingt exécutions en moins d'un mois.
+
+00:07:05.220 --> 00:07:08.288
+Un test joué deux fois par an n'y arrivera qu'en dix ans.
+
+00:07:09.288 --> 00:07:12.420
+Le calcul ne suffit pas. Pose-toi trois questions,
+
+00:07:12.420 --> 00:07:15.740
+dans cet ordre. Le test est-il rejoué souvent ?
+
+00:07:15.740 --> 00:07:18.483
+Un contrôle fait une fois par an reste manuel.
+
+00:07:19.083 --> 00:07:22.880
+L'objet est-il stable ? Si l'écran change chaque semaine,
+
+00:07:22.880 --> 00:07:25.000
+le script cassera chaque semaine.
+
+00:07:25.000 --> 00:07:27.540
+Attends un peu, ou teste la règle plus bas,
+
+00:07:27.540 --> 00:07:30.717
+par l'interface entre programmes que l'on appelle API.
+
+00:07:31.317 --> 00:07:34.460
+Le résultat est-il vérifiable par une machine ?
+
+00:07:34.460 --> 00:07:38.040
+Un montant, oui. Le plaisir d'un nouvel utilisateur,
+
+00:07:38.040 --> 00:07:40.760
+non. Trois oui, et tu peux automatiser.
+
+00:07:40.760 --> 00:07:43.365
+Commence par la régression des fonctions les plus risquées.
+
+00:07:44.365 --> 00:07:47.420
+Comment faire entrer un nouvel outil dans une équipe ?
+
+00:07:47.420 --> 00:07:49.959
+Ces conseils viennent du bon sens du métier.
+
+00:07:49.959 --> 00:07:52.280
+Pars d'une phrase claire. Par exemple :
+
+00:07:52.280 --> 00:07:55.780
+la régression prend trois jours, et nous voulons une demi-journée.
+
+00:07:55.780 --> 00:07:58.405
+Sans besoin, l'outil restera dans un tiroir.
+
+00:07:59.005 --> 00:08:01.780
+Fais un essai court, sur un vrai morceau du produit,
+
+00:08:01.780 --> 00:08:04.067
+avec les personnes qui l'utiliseront.
+
+00:08:04.667 --> 00:08:07.851
+Prévois la formation et des règles : où ranger les scripts,
+
+00:08:07.851 --> 00:08:09.708
+comment les nommer, qui les répare.
+
+00:08:10.308 --> 00:08:14.340
+Après quelques semaines, compare avec l'objectif du départ.
+
+00:08:14.340 --> 00:08:17.740
+Si le gain n'est pas là, il vaut mieux arrêter que s'obstiner.
+
+00:08:17.740 --> 00:08:20.569
+Un bon responsable sait présenter ces deux issues.
+
+00:08:21.569 --> 00:08:24.400
+Le coût d'entretien n'est pas une fatalité.
+
+00:08:24.400 --> 00:08:26.340
+Il dépend de la façon d'écrire.
+
+00:08:26.340 --> 00:08:28.880
+À gauche, un script fait en une heure.
+
+00:08:28.880 --> 00:08:32.220
+Il utilise un client qui existe aujourd'hui dans la base.
+
+00:08:32.220 --> 00:08:34.663
+Demain, quelqu'un le supprime, et tout échoue.
+
+00:08:35.263 --> 00:08:37.920
+À droite, le test crée ses propres données.
+
+00:08:37.920 --> 00:08:41.080
+On peut le lancer seul, dans n'importe quel ordre.
+
+00:08:41.080 --> 00:08:43.520
+Il vérifie que la commande est enregistrée,
+
+00:08:43.520 --> 00:08:45.248
+pas seulement que la page s'ouvre.
+
+00:08:45.848 --> 00:08:49.780
+Et quand il échoue, son message dit : montant attendu neuf cents,
+
+00:08:49.780 --> 00:08:52.880
+obtenu mille. Le diagnostic est immédiat.
+
+00:08:52.880 --> 00:08:56.465
+Les cours d'automatisation reviennent en détail sur ces pratiques.
+
+00:08:57.465 --> 00:09:02.091
+À toi de décider. Premier candidat : un test de régression de trente minutes,
+
+00:09:02.091 --> 00:09:05.472
+joué cent fois par an. L'automatiser coûte vingt heures,
+
+00:09:05.472 --> 00:09:07.607
+puis six minutes à chaque exécution.
+
+00:09:08.207 --> 00:09:11.660
+Deuxième candidat : un écran qui change chaque semaine.
+
+00:09:11.660 --> 00:09:15.228
+Troisième : l'avis de nouveaux utilisateurs sur un parcours.
+
+00:09:15.828 --> 00:09:19.280
+Mets la vidéo en pause. Calcule le seuil du premier,
+
+00:09:19.280 --> 00:09:21.081
+puis donne ta décision pour chacun.
+
+00:09:26.081 --> 00:09:30.160
+Pour le premier, trente minutes moins six font vingt-quatre minutes gagnées,
+
+00:09:30.160 --> 00:09:32.266
+c'est-à-dire zéro virgule quatre heure.
+
+00:09:32.866 --> 00:09:36.480
+Vingt divisé par zéro virgule quatre donne cinquante.
+
+00:09:36.480 --> 00:09:38.800
+Le seuil est atteint en six mois environ.
+
+00:09:38.800 --> 00:09:41.440
+On automatise, avec un risque à surveiller :
+
+00:09:41.440 --> 00:09:42.837
+l'entretien réel.
+
+00:09:43.437 --> 00:09:48.316
+Pour le deuxième, on attend, ou on descend d'un niveau pour tester la règle de calcul.
+
+00:09:48.915 --> 00:09:51.520
+Pour le troisième, on garde des humains.
+
+00:09:51.520 --> 00:09:55.141
+Un outil peut enregistrer la session, mais il ne donnera pas l'avis.
+
+00:09:56.141 --> 00:09:59.020
+Résumons. Sans gestion de configuration,
+
+00:09:59.020 --> 00:10:04.483
+un ancien résultat ne prouve rien, car personne ne peut le reproduire dans les mêmes conditions.
+
+00:10:05.083 --> 00:10:08.280
+Les outils couvrent toutes les activités de test,
+
+00:10:08.280 --> 00:10:12.827
+de la planification à la clôture, et pas seulement l'exécution des scripts.
+
+00:10:13.427 --> 00:10:16.460
+Leurs bénéfices sont réels, leurs risques aussi.
+
+00:10:16.460 --> 00:10:18.504
+L'examen te demandera de les séparer.
+
+00:10:19.104 --> 00:10:21.640
+Et l'automatisation est un investissement,
+
+00:10:21.640 --> 00:10:23.680
+avec un entretien à compter.
+
+00:10:23.680 --> 00:10:25.740
+Tu as maintenant vu les six chapitres du programme.
+
+00:10:25.740 --> 00:10:28.820
+Dans le dernier module, on se met en condition :
+
+00:10:28.820 --> 00:10:32.360
+un examen blanc inventé, une méthode pour gérer ton temps,
+
+00:10:32.360 --> 00:10:34.559
+et un plan pour les jours qui restent.

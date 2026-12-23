@@ -1,0 +1,571 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.160
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.160 --> 00:00:05.660
+On ne peut pas tout tester.
+
+00:00:05.660 --> 00:00:07.140
+Alors où met-on l'effort ?
+
+00:00:07.140 --> 00:00:09.300
+Là où un problème ferait le plus mal.
+
+00:00:09.300 --> 00:00:11.660
+Ce module t'apprend à mesurer un risque,
+
+00:00:11.660 --> 00:00:13.860
+à suivre l'avancement avec des chiffres honnêtes,
+
+00:00:13.860 --> 00:00:17.360
+et à écrire un rapport de défaut que l'on a envie de corriger.
+
+00:00:18.360 --> 00:00:20.980
+Un risque n'est pas encore un problème.
+
+00:00:20.980 --> 00:00:22.800
+C'est un problème possible.
+
+00:00:22.800 --> 00:00:24.860
+On le décrit avec deux facteurs.
+
+00:00:24.860 --> 00:00:27.440
+La probabilité dit s'il a des chances d'arriver.
+
+00:00:27.440 --> 00:00:29.360
+L'impact dit ce que cela coûterait.
+
+00:00:29.960 --> 00:00:33.200
+Les deux ensemble donnent le niveau de risque.
+
+00:00:33.200 --> 00:00:35.160
+Si la probabilité est de cent pour cent,
+
+00:00:35.160 --> 00:00:37.560
+ce n'est plus un risque, c'est un fait.
+
+00:00:37.560 --> 00:00:39.717
+Et si elle est nulle, on n'en parle pas.
+
+00:00:40.717 --> 00:00:43.140
+L'examen te demandera de classer.
+
+00:00:43.140 --> 00:00:46.880
+Il y a deux familles. Le risque projet menace le déroulement :
+
+00:00:46.880 --> 00:00:49.560
+le délai, le budget, l'organisation.
+
+00:00:49.560 --> 00:00:53.575
+Exemple : le seul spécialiste de la performance part en congé.
+
+00:00:54.175 --> 00:00:57.800
+Le risque produit menace la qualité, donc les utilisateurs.
+
+00:00:57.800 --> 00:01:02.393
+Exemple : le total de la facture peut être faux dans trois devises.
+
+00:01:02.993 --> 00:01:06.060
+Une question rapide pour trancher : si cela arrive,
+
+00:01:06.060 --> 00:01:10.480
+qui souffre en premier, le chef de projet ou l'utilisateur du produit ?
+
+00:01:10.480 --> 00:01:13.480
+Un risque projet peut d'ailleurs créer un risque produit.
+
+00:01:13.480 --> 00:01:16.556
+Un retard réduit le temps de test, et un défaut passe.
+
+00:01:17.556 --> 00:01:20.800
+La gestion des risques est une boucle en quatre temps.
+
+00:01:20.800 --> 00:01:24.860
+On identifie. L'équipe et le métier dressent ensemble une liste large,
+
+00:01:24.860 --> 00:01:27.120
+dans un atelier ou des entretiens.
+
+00:01:27.120 --> 00:01:29.779
+Plus les profils sont variés, meilleure est la liste.
+
+00:01:30.379 --> 00:01:33.180
+On évalue : probabilité, impact, niveau,
+
+00:01:33.180 --> 00:01:36.820
+puis on classe. On répond, par exemple en testant plus profondément.
+
+00:01:36.820 --> 00:01:40.520
+Et on surveille. Un risque baisse après des tests réussis,
+
+00:01:40.520 --> 00:01:43.320
+un autre apparaît avec un changement de fournisseur.
+
+00:01:43.320 --> 00:01:47.924
+Choisir et ordonner les tests de cette façon s'appelle le test basé sur les risques.
+
+00:01:48.924 --> 00:01:53.820
+Il existe deux approches. L'approche quantitative multiplie des nombres.
+
+00:01:53.820 --> 00:01:56.657
+L'approche qualitative utilise des mots comme faible,
+
+00:01:56.657 --> 00:01:58.820
+moyen, élevé, et une matrice.
+
+00:01:58.820 --> 00:02:02.624
+Prenons des nombres inventés, avec un impact en milliers de dirhams.
+
+00:02:03.224 --> 00:02:06.268
+Le double débit : zéro virgule deux fois cinq cents,
+
+00:02:06.268 --> 00:02:10.001
+soit cent. La commande perdue : zéro virgule un fois huit cents,
+
+00:02:10.001 --> 00:02:12.800
+soit quatre-vingts. C'est l'impact le plus grand,
+
+00:02:12.800 --> 00:02:14.825
+et pourtant il n'est que deuxième.
+
+00:02:15.425 --> 00:02:18.147
+La page lente : zéro virgule six fois cent,
+
+00:02:18.147 --> 00:02:21.960
+soit soixante. La faute d'orthographe est presque certaine,
+
+00:02:21.960 --> 00:02:24.160
+mais son niveau est inférieur à deux.
+
+00:02:24.160 --> 00:02:27.940
+Ni la probabilité seule, ni l'impact seul ne suffisent.
+
+00:02:27.940 --> 00:02:29.652
+C'est la combinaison qui compte.
+
+00:02:30.652 --> 00:02:33.140
+On n'a pas toujours des nombres fiables.
+
+00:02:33.140 --> 00:02:35.720
+L'approche qualitative utilise alors une matrice,
+
+00:02:35.720 --> 00:02:39.898
+avec des mots. Voici un exemple, à adapter dans ton équipe.
+
+00:02:40.498 --> 00:02:42.980
+Probable et grave : on le teste d'abord,
+
+00:02:42.980 --> 00:02:44.551
+avec plusieurs techniques.
+
+00:02:44.551 --> 00:02:47.400
+Rare mais grave : on ne le néglige pas.
+
+00:02:47.400 --> 00:02:50.632
+On choisit des techniques précises et quelqu'un d'expérimenté.
+
+00:02:51.232 --> 00:02:55.031
+Fréquent mais peu grave : une liste de contrôle rapide suffit.
+
+00:02:55.031 --> 00:02:59.100
+Rare et peu grave : un test léger, ou une acceptation claire.
+
+00:02:59.100 --> 00:03:02.689
+Écris cette décision, pour que personne ne la découvre plus tard.
+
+00:03:03.689 --> 00:03:06.960
+Une fois le risque connu, on choisit une réponse.
+
+00:03:06.960 --> 00:03:08.840
+Il y en a quatre à reconnaître.
+
+00:03:08.840 --> 00:03:11.960
+Atténuer, c'est réduire la probabilité ou l'impact.
+
+00:03:11.960 --> 00:03:14.680
+Le test sert à cela : meilleures techniques,
+
+00:03:14.680 --> 00:03:18.486
+testeurs expérimentés, revues, bonne indépendance, régression.
+
+00:03:19.086 --> 00:03:22.100
+Accepter, c'est décider en connaissance de cause.
+
+00:03:22.100 --> 00:03:24.700
+On livre avec un défaut d'affichage mineur,
+
+00:03:24.700 --> 00:03:26.859
+et le client a signé son accord.
+
+00:03:27.459 --> 00:03:31.280
+Transférer, c'est faire porter la conséquence par quelqu'un d'autre,
+
+00:03:31.280 --> 00:03:33.307
+par exemple avec une assurance.
+
+00:03:33.907 --> 00:03:36.580
+Le plan de secours, ou plan de contingence,
+
+00:03:36.580 --> 00:03:41.001
+prépare l'après. On garde l'ancien système prêt pendant un mois, au cas où.
+
+00:03:42.001 --> 00:03:44.357
+Question. Lequel est un risque produit ?
+
+00:03:44.357 --> 00:03:46.860
+A, le périmètre augmente chaque semaine.
+
+00:03:46.860 --> 00:03:49.660
+B, un inconnu peut lire les commandes d'un client.
+
+00:03:49.660 --> 00:03:51.654
+C, le fournisseur livre en retard.
+
+00:03:51.654 --> 00:03:54.183
+D, deux membres de l'équipe sont en conflit.
+
+00:03:54.783 --> 00:03:57.322
+Demande-toi qui souffre en premier dans chaque cas.
+
+00:04:03.922 --> 00:04:08.420
+Réponse B. Une donnée exposée touche directement la qualité du produit,
+
+00:04:08.420 --> 00:04:11.400
+ici la sécurité, et ses utilisateurs.
+
+00:04:11.400 --> 00:04:13.720
+Les trois autres menacent le déroulement du travail :
+
+00:04:13.720 --> 00:04:16.880
+le périmètre, le délai et l'organisation.
+
+00:04:16.880 --> 00:04:18.390
+Ce sont des risques projet.
+
+00:04:19.390 --> 00:04:23.260
+Le test est lancé. Il faut maintenant savoir où l'on en est.
+
+00:04:23.260 --> 00:04:25.980
+Piloter, c'est recueillir des informations.
+
+00:04:25.980 --> 00:04:29.160
+Combien de tests exécutés, combien de défauts ouverts,
+
+00:04:29.160 --> 00:04:31.812
+quelle couverture, quels critères de sortie atteints.
+
+00:04:32.412 --> 00:04:37.580
+Contrôler, c'est réagir. On change les priorités parce qu'un risque s'est réalisé,
+
+00:04:37.580 --> 00:04:40.804
+on décale le calendrier, on demande une personne de plus.
+
+00:04:41.404 --> 00:04:44.300
+Clore se fait à un jalon : une version livrée,
+
+00:04:44.300 --> 00:04:47.360
+une itération finie, ou même un projet annulé.
+
+00:04:47.360 --> 00:04:50.560
+On archive le testware utile, on rend l'environnement,
+
+00:04:50.560 --> 00:04:51.910
+et on note les leçons.
+
+00:04:52.910 --> 00:04:56.880
+Deux rapports existent, et l'examen aime les confondre.
+
+00:04:56.880 --> 00:05:00.880
+Le rapport d'avancement sort souvent, chaque jour ou chaque semaine.
+
+00:05:00.880 --> 00:05:04.988
+Le rapport de clôture sort une fois, quand le niveau ou le projet est fini.
+
+00:05:05.588 --> 00:05:08.120
+Le premier aide à corriger la route.
+
+00:05:08.120 --> 00:05:09.820
+Le second dresse un bilan.
+
+00:05:09.820 --> 00:05:14.160
+Dans le premier, on trouve les obstacles du moment et les tests prévus pour la période
+
+00:05:14.160 --> 00:05:17.780
+suivante. Dans le second, l'évaluation de la qualité,
+
+00:05:17.780 --> 00:05:21.517
+les écarts avec le plan, les risques restants et les leçons apprises.
+
+00:05:22.117 --> 00:05:24.560
+Adapte aussi la forme au public.
+
+00:05:24.560 --> 00:05:28.398
+Un tableau de bord pour l'équipe, trois phrases claires pour un directeur.
+
+00:05:29.398 --> 00:05:31.706
+Quelles mesures mettre dans ces rapports ?
+
+00:05:31.706 --> 00:05:33.600
+Choisis-en peu, mais liées à une décision.
+
+00:05:33.600 --> 00:05:36.215
+L'avancement dit si l'on tiendra la date.
+
+00:05:36.815 --> 00:05:39.960
+La qualité du produit dit s'il se comporte bien,
+
+00:05:39.960 --> 00:05:43.625
+par exemple son temps de réponse ou le temps moyen avant une panne.
+
+00:05:44.225 --> 00:05:47.038
+Les défauts montrent où le produit est fragile.
+
+00:05:47.038 --> 00:05:49.852
+Regarde leur gravité, pas seulement leur nombre.
+
+00:05:50.452 --> 00:05:55.460
+Enfin, la couverture et le risque restant disent ce que l'on ne sait pas encore.
+
+00:05:55.460 --> 00:05:59.031
+C'est souvent la question la plus utile pour celui qui doit décider.
+
+00:06:00.031 --> 00:06:03.780
+Faisons deux calculs simples, avec des chiffres d'exemple.
+
+00:06:03.780 --> 00:06:07.080
+L'équipe trouve quarante-cinq défauts avant la livraison.
+
+00:06:07.080 --> 00:06:09.833
+Les utilisateurs en trouvent ensuite cinq.
+
+00:06:10.433 --> 00:06:13.403
+Le taux de détection est la part trouvée à temps.
+
+00:06:13.403 --> 00:06:16.120
+Quarante-cinq divisé par le total, cinquante,
+
+00:06:16.120 --> 00:06:17.900
+donne quatre-vingt-dix pour cent.
+
+00:06:17.900 --> 00:06:21.243
+L'erreur classique est de diviser par quarante-cinq.
+
+00:06:21.843 --> 00:06:24.740
+La densité rapporte les défauts à la taille.
+
+00:06:24.740 --> 00:06:27.650
+Le produit compte vingt mille lignes, donc vingt milliers.
+
+00:06:28.250 --> 00:06:32.903
+Cinquante divisé par vingt donne deux virgule cinq défauts par millier de lignes.
+
+00:06:32.903 --> 00:06:36.340
+Sers-t'en pour comparer un produit à lui-même dans le temps,
+
+00:06:36.340 --> 00:06:38.125
+jamais pour noter une personne.
+
+00:06:39.125 --> 00:06:42.100
+Le nombre de défauts trouvés chaque semaine baisse.
+
+00:06:42.100 --> 00:06:43.480
+Est-ce que l'on peut livrer ?
+
+00:06:43.480 --> 00:06:46.220
+Pas si vite. Une courbe seule ne dit rien.
+
+00:06:46.220 --> 00:06:48.323
+Il faut la comparer à l'effort de test.
+
+00:06:48.923 --> 00:06:52.300
+Si l'on teste autant, avec des tests renouvelés,
+
+00:06:52.300 --> 00:06:54.560
+le produit se stabilise probablement.
+
+00:06:54.560 --> 00:06:56.759
+On regarde alors les critères de sortie.
+
+00:06:57.359 --> 00:06:59.640
+Mais si deux testeurs étaient absents,
+
+00:06:59.640 --> 00:07:03.740
+ou si l'environnement est tombé, on a simplement moins cherché.
+
+00:07:03.740 --> 00:07:07.220
+Un bon rapport donne toujours les deux informations ensemble :
+
+00:07:07.220 --> 00:07:09.678
+ce qu'on a trouvé, et combien on a cherché.
+
+00:07:10.678 --> 00:07:15.688
+Exercice de responsable. Nous sommes à la fin de la troisième semaine sur quatre.
+
+00:07:15.688 --> 00:07:18.988
+Deux cents cas sont prévus, cent vingt sont exécutés,
+
+00:07:18.988 --> 00:07:21.676
+cent deux ont réussi et dix-huit ont échoué.
+
+00:07:22.276 --> 00:07:25.100
+Le plan prévoyait cent cinquante cas à cette date.
+
+00:07:25.100 --> 00:07:27.580
+L'environnement a été arrêté deux jours,
+
+00:07:27.580 --> 00:07:29.828
+et le paiement a trois défauts bloquants.
+
+00:07:30.428 --> 00:07:34.420
+Mets la vidéo en pause. Calcule les pourcentages utiles,
+
+00:07:34.420 --> 00:07:37.256
+puis écris cinq phrases pour un directeur pressé.
+
+00:07:42.256 --> 00:07:44.400
+Voici une réponse possible.
+
+00:07:44.400 --> 00:07:47.020
+Ce qui compte, c'est de finir par une décision,
+
+00:07:47.020 --> 00:07:50.760
+pas par un chiffre. Soixante pour cent des cas sont exécutés,
+
+00:07:50.760 --> 00:07:52.680
+contre soixante-quinze prévus.
+
+00:07:52.680 --> 00:07:53.837
+Il manque trente cas.
+
+00:07:54.437 --> 00:07:58.600
+Parmi les cas exécutés, quatre-vingt-cinq pour cent réussissent.
+
+00:07:58.600 --> 00:08:02.718
+Ne divise pas par deux cents : les cas non joués ne sont ni réussis ni échoués.
+
+00:08:03.318 --> 00:08:06.080
+La cause principale du retard est connue :
+
+00:08:06.080 --> 00:08:08.723
+l'environnement est resté arrêté pendant deux jours.
+
+00:08:09.323 --> 00:08:11.820
+En revanche, trois défauts bloquent le paiement.
+
+00:08:11.820 --> 00:08:14.652
+Aujourd'hui, le critère de sortie n'est pas atteint.
+
+00:08:15.252 --> 00:08:20.380
+On termine par une demande : jeudi, soit les corrections sont confirmées et on livre,
+
+00:08:20.380 --> 00:08:21.800
+soit on décale d'une semaine.
+
+00:08:21.800 --> 00:08:24.458
+Le directeur sait maintenant quoi faire.
+
+00:08:25.458 --> 00:08:27.960
+Un défaut signalé suit un circuit.
+
+00:08:27.960 --> 00:08:30.880
+Chaque entreprise a le sien, en voici un exemple.
+
+00:08:30.880 --> 00:08:33.320
+Il est ouvert. Quelqu'un l'examine.
+
+00:08:33.320 --> 00:08:36.800
+Ce n'est peut-être pas un défaut : cela peut être un faux positif,
+
+00:08:36.800 --> 00:08:39.980
+une donnée de test fausse, ou une demande d'évolution.
+
+00:08:39.980 --> 00:08:42.368
+On le rejette alors, avec une explication.
+
+00:08:42.968 --> 00:08:46.940
+Il peut aussi être différé, si on choisit de le traiter plus tard.
+
+00:08:46.940 --> 00:08:51.420
+Sinon, il est corrigé. Le testeur fait un test de confirmation.
+
+00:08:51.420 --> 00:08:54.280
+Si cela passe, on ferme. Si cela échoue,
+
+00:08:54.280 --> 00:08:57.060
+on rouvre. Tu reconnais un diagramme d'états,
+
+00:08:57.060 --> 00:08:59.080
+donc tu sais déjà comment le tester.
+
+00:09:00.080 --> 00:09:03.360
+Voici un exemple inventé de rapport complet.
+
+00:09:03.360 --> 00:09:08.751
+Son but est simple : la personne qui le lit doit pouvoir reproduire le problème sans t'appeler.
+
+00:09:09.351 --> 00:09:12.460
+Le titre dit le problème et la condition.
+
+00:09:12.460 --> 00:09:16.700
+Bug panier ne suffit pas. Le contexte donne la version et l'environnement.
+
+00:09:16.700 --> 00:09:19.292
+Les étapes sont courtes et numérotées.
+
+00:09:19.892 --> 00:09:23.860
+Le résultat attendu cite sa source, ici l'exigence.
+
+00:09:23.860 --> 00:09:27.360
+Sans lui, le développeur peut répondre que tout est normal.
+
+00:09:27.360 --> 00:09:29.360
+C'est le champ le plus souvent oublié.
+
+00:09:29.360 --> 00:09:31.760
+Enfin, la sévérité et la priorité.
+
+00:09:31.760 --> 00:09:34.828
+Ce n'est pas la même chose, et nous finissons là-dessus.
+
+00:09:35.828 --> 00:09:38.540
+La sévérité mesure l'effet du défaut.
+
+00:09:38.540 --> 00:09:41.300
+La priorité mesure l'urgence de le corriger.
+
+00:09:41.300 --> 00:09:43.280
+Un logo faux la veille d'un lancement :
+
+00:09:43.280 --> 00:09:45.440
+sévérité faible, priorité haute.
+
+00:09:45.440 --> 00:09:48.862
+Un plantage dans un écran ouvert une fois par an :
+
+00:09:48.862 --> 00:09:51.317
+sévérité haute, priorité parfois basse.
+
+00:09:51.918 --> 00:09:55.160
+Retiens aussi qu'un risque se juge avec ses deux facteurs,
+
+00:09:55.160 --> 00:09:57.197
+et qu'il guide l'effort de test.
+
+00:09:57.797 --> 00:10:02.220
+Une courbe ou un pourcentage n'a de sens qu'avec son contexte.
+
+00:10:02.220 --> 00:10:06.200
+Demande toujours combien de tests ont été joués pendant la période.
+
+00:10:06.800 --> 00:10:09.820
+Et chaque rapport doit aider quelqu'un à agir.
+
+00:10:09.820 --> 00:10:14.579
+Dans le prochain module, nous parlerons de ce qui rend tout cela possible au quotidien
+
+00:10:14.579 --> 00:10:16.860
+: la gestion de configuration, les outils,
+
+00:10:16.860 --> 00:10:19.630
+et la vraie rentabilité de l'automatisation.

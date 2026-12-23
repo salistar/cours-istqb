@@ -1,0 +1,553 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.260
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.260 --> 00:00:07.500
+Dans le premier module, nous avons vu pourquoi on teste.
+
+00:00:07.500 --> 00:00:09.960
+Voyons maintenant comment le travail s'organise,
+
+00:00:09.960 --> 00:00:12.220
+de la première réunion jusqu'au bilan.
+
+00:00:12.220 --> 00:00:16.223
+À la fin, tu sauras ranger n'importe quelle tâche dans la bonne activité.
+
+00:00:17.223 --> 00:00:19.960
+Commençons par une confusion de tous les jours.
+
+00:00:19.960 --> 00:00:24.040
+En entreprise, on appelle souvent équipe QA l'équipe qui teste.
+
+00:00:24.040 --> 00:00:26.865
+À l'examen, les deux mots n'ont pas le même sens.
+
+00:00:27.465 --> 00:00:30.480
+Le test est une forme de contrôle qualité.
+
+00:00:30.480 --> 00:00:33.380
+Il s'intéresse au produit, et il est correctif :
+
+00:00:33.380 --> 00:00:35.623
+on trouve des défauts, puis on les corrige.
+
+00:00:36.223 --> 00:00:38.960
+L'assurance qualité, que l'on abrège en QA,
+
+00:00:38.960 --> 00:00:41.980
+s'intéresse au processus. Elle est préventive :
+
+00:00:41.980 --> 00:00:45.550
+si on travaille bien, le produit a plus de chances d'être bon.
+
+00:00:46.150 --> 00:00:49.280
+Les deux utilisent les résultats de test.
+
+00:00:49.280 --> 00:00:51.800
+Le test s'en sert pour corriger le produit.
+
+00:00:51.800 --> 00:00:56.456
+L'assurance qualité s'en sert pour savoir si le processus fonctionne.
+
+00:00:57.456 --> 00:01:00.440
+Le programme décrit sept groupes d'activités.
+
+00:01:00.440 --> 00:01:02.080
+Apprends-les dans l'ordre.
+
+00:01:02.080 --> 00:01:05.780
+La planification fixe les objectifs et choisit l'approche.
+
+00:01:05.780 --> 00:01:09.083
+On écrit pourquoi on teste, quoi, avec qui et jusqu'à quand.
+
+00:01:09.683 --> 00:01:12.640
+Le pilotage et le contrôle durent tout le temps.
+
+00:01:12.640 --> 00:01:17.913
+Piloter, c'est mesurer. Contrôler, c'est décider et agir quand la mesure s'écarte du plan.
+
+00:01:18.513 --> 00:01:21.700
+L'analyse répond à la question : quoi tester ?
+
+00:01:21.700 --> 00:01:24.980
+La conception répond à la question : comment tester ?
+
+00:01:24.980 --> 00:01:28.480
+L'implémentation prépare tout ce qu'il faut pour jouer les tests.
+
+00:01:28.480 --> 00:01:32.945
+L'exécution les joue et compare le résultat obtenu au résultat attendu.
+
+00:01:33.545 --> 00:01:37.180
+La clôture arrive à un jalon, par exemple une livraison.
+
+00:01:37.180 --> 00:01:40.200
+On archive ce qui est utile et on tire les leçons.
+
+00:01:40.200 --> 00:01:41.920
+Ce dessin paraît très droit.
+
+00:01:41.920 --> 00:01:45.320
+En réalité, ces activités se répètent et se chevauchent,
+
+00:01:45.320 --> 00:01:47.128
+surtout dans une équipe agile.
+
+00:01:48.128 --> 00:01:50.140
+Trois termes reviennent sans arrêt.
+
+00:01:50.140 --> 00:01:54.460
+Prenons-les avec le même exemple, la remise à partir de mille dirhams.
+
+00:01:54.460 --> 00:01:57.200
+La base de test est la source d'information.
+
+00:01:57.200 --> 00:02:00.000
+Ici, c'est l'exigence qui décrit la remise.
+
+00:02:00.000 --> 00:02:03.120
+Cela peut aussi être une story, un schéma de conception,
+
+00:02:03.120 --> 00:02:04.590
+ou même le code.
+
+00:02:05.190 --> 00:02:08.860
+La condition de test est un aspect que l'on peut tester.
+
+00:02:08.860 --> 00:02:12.860
+Par exemple : la remise s'applique à partir de mille dirhams.
+
+00:02:12.860 --> 00:02:15.317
+Il n'y a pas encore de valeurs ni d'étapes.
+
+00:02:15.917 --> 00:02:17.940
+Le cas de test est précis.
+
+00:02:17.940 --> 00:02:21.960
+Un client premium est connecté, il ajoute un article à mille dirhams,
+
+00:02:21.960 --> 00:02:24.819
+et le total attendu est de neuf cents dirhams.
+
+00:02:25.819 --> 00:02:29.360
+Tout ce que l'on fabrique pour tester s'appelle le testware.
+
+00:02:29.360 --> 00:02:32.380
+L'examen aime demander quelle activité produit quoi.
+
+00:02:32.380 --> 00:02:33.607
+Parcourons la liste.
+
+00:02:34.207 --> 00:02:38.860
+La planification donne le plan de test et le registre des risques.
+
+00:02:38.860 --> 00:02:43.034
+Le pilotage donne les rapports d'avancement et les consignes de contrôle.
+
+00:02:43.634 --> 00:02:45.860
+L'analyse donne des conditions de test,
+
+00:02:45.860 --> 00:02:50.220
+avec leurs priorités. La conception les transforme en cas de test,
+
+00:02:50.220 --> 00:02:52.953
+et en chartes pour le test exploratoire.
+
+00:02:53.553 --> 00:02:56.080
+L'implémentation fabrique le concret :
+
+00:02:56.080 --> 00:03:00.900
+les scripts, les données, les suites, le calendrier d'exécution et l'environnement prêt
+
+00:03:00.900 --> 00:03:05.200
+à servir. L'exécution laisse des journaux et des rapports de défaut.
+
+00:03:05.200 --> 00:03:09.078
+La clôture laisse un rapport de clôture et des actions d'amélioration.
+
+00:03:10.078 --> 00:03:13.300
+Voici l'erreur la plus fréquente sur ce chapitre.
+
+00:03:13.300 --> 00:03:16.060
+Elle porte sur trois activités voisines.
+
+00:03:16.060 --> 00:03:19.680
+Quand tu lis une exigence et que tu notes ce qui mérite un test,
+
+00:03:19.680 --> 00:03:23.080
+tu fais de l'analyse. Tu peux déjà y trouver des défauts,
+
+00:03:23.080 --> 00:03:24.745
+par exemple une phrase ambiguë.
+
+00:03:25.345 --> 00:03:28.820
+Quand tu décides de tester neuf cent quatre-vingt-dix-neuf et mille,
+
+00:03:28.820 --> 00:03:32.143
+avec un résultat attendu pour chacun, tu conçois.
+
+00:03:32.743 --> 00:03:35.480
+Quand tu écris qu'il faudra dix clients premium,
+
+00:03:35.480 --> 00:03:38.556
+tu définis un besoin. C'est encore de la conception.
+
+00:03:39.156 --> 00:03:41.760
+Quand tu crées vraiment ces dix clients dans la base,
+
+00:03:41.760 --> 00:03:44.560
+tu implémentes. Définir, c'est concevoir.
+
+00:03:44.560 --> 00:03:46.061
+Fabriquer, c'est implémenter.
+
+00:03:47.061 --> 00:03:51.420
+Question. Une testeuse regroupe des scripts en suites et vérifie que l'environnement
+
+00:03:51.420 --> 00:03:54.560
+répond. Que fait-elle : de la conception,
+
+00:03:54.560 --> 00:03:57.855
+de l'implémentation, de l'exécution ou du pilotage ?
+
+00:03:58.455 --> 00:04:01.540
+Prends quelques secondes. Demande-toi si elle définit,
+
+00:04:01.540 --> 00:04:03.953
+si elle fabrique, ou si elle joue les tests.
+
+00:04:10.553 --> 00:04:13.700
+La bonne réponse est la B, l'implémentation.
+
+00:04:13.700 --> 00:04:16.220
+Elle prépare le nécessaire pour exécuter.
+
+00:04:16.220 --> 00:04:19.740
+La conception est déjà finie, puisque les scripts existent.
+
+00:04:19.740 --> 00:04:21.320
+L'exécution n'a pas commencé.
+
+00:04:21.320 --> 00:04:25.060
+Et elle ne compare rien au plan, ce n'est donc pas du pilotage.
+
+00:04:26.060 --> 00:04:29.460
+La traçabilité, ce sont les liens entre ces éléments.
+
+00:04:29.460 --> 00:04:31.420
+Ils se lisent dans les deux sens.
+
+00:04:31.420 --> 00:04:36.240
+De l'exigence vers les cas, tu vois si chaque exigence est couverte par au moins un test.
+
+00:04:36.240 --> 00:04:39.167
+C'est la mesure de couverture la plus demandée.
+
+00:04:39.767 --> 00:04:44.180
+Du résultat vers les risques, tu vois quels risques restent sans test réussi.
+
+00:04:44.180 --> 00:04:47.726
+C'est le risque résiduel, celui qui reste après les tests.
+
+00:04:48.326 --> 00:04:53.580
+Et d'un défaut vers l'exigence, tu peux dire à un responsable quelle fonction est touchée,
+
+00:04:53.580 --> 00:04:55.601
+sans parler de numéro de script.
+
+00:04:56.601 --> 00:05:00.940
+Un cas d'école. Une règle de TVA change deux jours avant la livraison,
+
+00:05:00.940 --> 00:05:03.967
+et tu as quatre cents cas de test. Que fais-tu ?
+
+00:05:04.567 --> 00:05:08.240
+Quatre cents cas en deux jours, c'est peut-être impossible.
+
+00:05:08.240 --> 00:05:11.817
+La bonne question devient : lesquels sont touchés par ce changement ?
+
+00:05:12.417 --> 00:05:17.420
+Avec des liens à jour, tu pars de l'exigence sur la TVA et tu obtiens la liste,
+
+00:05:17.420 --> 00:05:20.260
+par exemple trente cas. Tu les mets à jour,
+
+00:05:20.260 --> 00:05:23.118
+tu les rejoues, et tu annonces un périmètre clair.
+
+00:05:23.718 --> 00:05:29.200
+Sans liens, tu cherches le mot TVA dans quatre cents titres et tu espères ne rien oublier.
+
+00:05:29.200 --> 00:05:31.692
+L'analyse d'impact devient une devinette.
+
+00:05:32.292 --> 00:05:34.600
+Les mêmes liens servent le jour d'un audit,
+
+00:05:34.600 --> 00:05:39.334
+et ils rendent tes rapports compréhensibles pour des personnes qui ne sont pas testeurs.
+
+00:05:40.334 --> 00:05:43.360
+Existe-t-il un processus de test idéal ?
+
+00:05:43.360 --> 00:05:47.580
+Non. Il s'adapte au contexte, et voici ce qui le fait changer.
+
+00:05:47.580 --> 00:05:52.060
+Le métier d'abord. Une banque doit garder des preuves et respecter des règles.
+
+00:05:52.060 --> 00:05:54.593
+Un petit jeu peut se contenter de notes légères.
+
+00:05:55.193 --> 00:05:58.920
+L'équipe ensuite. Si personne ne sait automatiser,
+
+00:05:58.920 --> 00:06:01.606
+promettre mille tests automatisés n'est pas sérieux.
+
+00:06:02.206 --> 00:06:04.640
+Le projet impose un délai et un budget,
+
+00:06:04.640 --> 00:06:06.488
+donc une couverture réaliste.
+
+00:06:07.088 --> 00:06:09.260
+Enfin, le cycle de vie fixe le rythme,
+
+00:06:09.260 --> 00:06:12.690
+et les outils facilitent ou limitent ce que l'on peut faire.
+
+00:06:13.690 --> 00:06:17.560
+Qui fait tout cela ? Le programme décrit deux rôles principaux.
+
+00:06:17.560 --> 00:06:21.420
+Le rôle de gestion des tests porte la responsabilité globale :
+
+00:06:21.420 --> 00:06:24.080
+le processus, l'équipe et les décisions.
+
+00:06:24.080 --> 00:06:27.480
+Il se concentre sur la planification, le pilotage,
+
+00:06:27.480 --> 00:06:29.172
+le contrôle et la clôture.
+
+00:06:29.772 --> 00:06:32.593
+Le rôle de testeur porte la partie technique :
+
+00:06:32.593 --> 00:06:36.040
+analyser, concevoir, implémenter et exécuter.
+
+00:06:36.040 --> 00:06:39.460
+Ce sont des rôles, pas des métiers sur une carte de visite.
+
+00:06:39.460 --> 00:06:41.760
+Une même personne peut tenir les deux.
+
+00:06:41.760 --> 00:06:46.394
+Dans une équipe agile, une partie de la gestion est souvent faite par toute l'équipe.
+
+00:06:47.394 --> 00:06:49.780
+Quelles compétences demande ce métier ?
+
+00:06:49.780 --> 00:06:51.460
+Pas seulement de la technique.
+
+00:06:51.460 --> 00:06:53.580
+Il faut connaître les techniques de test,
+
+00:06:53.580 --> 00:06:58.488
+les outils, et le domaine métier, pour comprendre ce qui est grave pour l'utilisateur.
+
+00:06:59.088 --> 00:07:01.600
+Il faut de la rigueur et de la curiosité,
+
+00:07:01.600 --> 00:07:06.539
+car les défauts difficiles se cachent dans un détail que les autres ont trouvé normal.
+
+00:07:07.139 --> 00:07:10.500
+Il faut un esprit critique, y compris envers soi.
+
+00:07:10.500 --> 00:07:13.495
+Une donnée de test fausse peut accuser un code juste.
+
+00:07:14.095 --> 00:07:18.940
+Et il faut savoir parler. Le biais de confirmation nous pousse à rejeter une information
+
+00:07:18.940 --> 00:07:21.054
+qui contredit ce que l'on croit.
+
+00:07:21.054 --> 00:07:24.500
+Dis donc : le total affiche mille au lieu de neuf cents.
+
+00:07:24.500 --> 00:07:26.245
+Ne dis jamais : ton code est faux.
+
+00:07:27.245 --> 00:07:31.980
+Passons à l'équipe. Le programme décrit une approche appelée équipe entière.
+
+00:07:31.980 --> 00:07:35.015
+Elle vient de l'Extreme Programming, une méthode agile.
+
+00:07:35.015 --> 00:07:39.260
+Testeurs, développeurs et représentants du métier travaillent ensemble,
+
+00:07:39.260 --> 00:07:40.623
+souvent au même endroit.
+
+00:07:41.223 --> 00:07:44.360
+Quelqu'un qui a les compétences pour une tâche peut la prendre,
+
+00:07:44.360 --> 00:07:46.083
+même si ce n'est pas son titre.
+
+00:07:46.683 --> 00:07:50.120
+La qualité n'est pas le problème du testeur seul.
+
+00:07:50.120 --> 00:07:53.080
+Il aide le métier à écrire des tests d'acceptation,
+
+00:07:53.080 --> 00:07:57.396
+et il aide les développeurs à choisir une stratégie d'automatisation.
+
+00:07:57.996 --> 00:08:01.060
+Mais quand la sécurité des personnes est en jeu,
+
+00:08:01.060 --> 00:08:04.260
+on peut exiger des testeurs plus éloignés de l'équipe.
+
+00:08:04.260 --> 00:08:06.431
+Cela nous mène à l'indépendance.
+
+00:08:07.431 --> 00:08:12.820
+L'indépendance, c'est la distance entre celui qui a fait le produit et celui qui le teste.
+
+00:08:12.820 --> 00:08:16.180
+Niveau zéro : l'auteur teste son propre travail.
+
+00:08:16.180 --> 00:08:19.884
+Il connaît bien le code, mais il partage ses propres suppositions.
+
+00:08:20.484 --> 00:08:23.060
+Ensuite viennent un collègue de la même équipe,
+
+00:08:23.060 --> 00:08:26.860
+puis un testeur d'une autre équipe de la même organisation.
+
+00:08:26.860 --> 00:08:29.829
+Au plus haut, un testeur d'une autre organisation.
+
+00:08:30.429 --> 00:08:34.300
+Souvent, on combine. Les développeurs testent leurs composants,
+
+00:08:34.300 --> 00:08:36.500
+une équipe de test fait le test système,
+
+00:08:36.500 --> 00:08:39.203
+et les utilisateurs font l'acceptation.
+
+00:08:40.203 --> 00:08:43.020
+Plus d'indépendance n'est pas toujours mieux.
+
+00:08:43.020 --> 00:08:47.260
+Pèse les deux côtés. Un regard extérieur reconnaît d'autres défauts que l'auteur.
+
+00:08:47.260 --> 00:08:50.957
+Il peut aussi contester ce que tout le monde tenait pour évident.
+
+00:08:51.557 --> 00:08:54.780
+En échange, les testeurs peuvent être isolés,
+
+00:08:54.780 --> 00:08:58.220
+mal informés, vus comme un obstacle ou comme un goulot.
+
+00:08:58.220 --> 00:09:01.613
+Et les développeurs peuvent se dire que la qualité n'est plus leur affaire.
+
+00:09:02.613 --> 00:09:04.700
+Un exercice pour ancrer tout cela.
+
+00:09:04.700 --> 00:09:08.251
+Donne l'activité de test qui correspond à chaque tâche.
+
+00:09:08.851 --> 00:09:12.076
+Un : archiver les scripts utiles après la livraison.
+
+00:09:12.076 --> 00:09:15.178
+Deux : lister les fonctions testables d'une story.
+
+00:09:15.178 --> 00:09:18.646
+Trois : demander un testeur de plus à cause d'un retard.
+
+00:09:18.646 --> 00:09:22.113
+Quatre : comparer le résultat obtenu au résultat attendu.
+
+00:09:22.713 --> 00:09:25.240
+Mets la vidéo en pause, réponds sur papier,
+
+00:09:25.240 --> 00:09:26.217
+puis continue.
+
+00:09:31.217 --> 00:09:34.420
+Archiver le testware utile se fait à la clôture,
+
+00:09:34.420 --> 00:09:36.030
+avec le bilan et les leçons.
+
+00:09:36.030 --> 00:09:39.480
+Chercher ce qui est testable, c'est répondre au quoi.
+
+00:09:39.480 --> 00:09:40.842
+C'est donc de l'analyse.
+
+00:09:41.442 --> 00:09:44.300
+Constater le retard serait du pilotage.
+
+00:09:44.300 --> 00:09:47.920
+Demander un renfort est une décision, donc du contrôle.
+
+00:09:47.920 --> 00:09:49.600
+Cette nuance tombe souvent.
+
+00:09:49.600 --> 00:09:52.680
+Comparer l'obtenu et l'attendu fait partie de l'exécution,
+
+00:09:52.680 --> 00:09:55.117
+avec l'écriture du journal de test.
+
+00:09:56.117 --> 00:09:59.820
+On résume. L'assurance qualité améliore le processus,
+
+00:09:59.820 --> 00:10:01.626
+le test examine le produit.
+
+00:10:02.226 --> 00:10:05.100
+L'analyse dit quoi, la conception dit comment,
+
+00:10:05.100 --> 00:10:07.782
+l'implémentation prépare, et l'exécution joue.
+
+00:10:08.382 --> 00:10:11.340
+La traçabilité relie exigences, risques,
+
+00:10:11.340 --> 00:10:12.980
+cas, résultats et défauts.
+
+00:10:12.980 --> 00:10:15.559
+Sans elle, tu ne peux pas dire ce qui est couvert.
+
+00:10:16.159 --> 00:10:18.380
+Et retiens que les rôles se partagent,
+
+00:10:18.380 --> 00:10:21.200
+et que l'indépendance se dose selon le risque.
+
+00:10:21.200 --> 00:10:26.527
+Dans le module suivant, nous placerons ces activités dans le cycle de vie du logiciel
+
+00:10:26.527 --> 00:10:29.782
+: cycle en V, agile, DevOps, niveaux et types de test.

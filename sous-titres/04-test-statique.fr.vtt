@@ -1,0 +1,559 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.320
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.320 --> 00:00:09.080
+Dans ce module, nous allons trouver des défauts sans lancer une seule fois le logiciel.
+
+00:00:09.080 --> 00:00:12.400
+Tu verras pourquoi c'est rentable, comment se déroule une revue,
+
+00:00:12.400 --> 00:00:16.872
+et comment choisir entre les quatre types que l'examen te demande de connaître.
+
+00:00:17.872 --> 00:00:22.180
+Le test statique examine un produit de travail sans l'exécuter.
+
+00:00:22.180 --> 00:00:23.960
+Il existe sous deux formes.
+
+00:00:23.960 --> 00:00:27.320
+La première est la revue. Des personnes lisent et discutent.
+
+00:00:27.320 --> 00:00:30.000
+On peut relire presque tout : une exigence,
+
+00:00:30.000 --> 00:00:33.977
+une story, du code, un plan de test, un contrat, un manuel.
+
+00:00:34.577 --> 00:00:37.120
+La seconde est l'analyse statique.
+
+00:00:37.120 --> 00:00:39.260
+Un outil examine le produit.
+
+00:00:39.260 --> 00:00:41.640
+Il lui faut une structure, comme du code,
+
+00:00:41.640 --> 00:00:44.787
+un modèle ou un texte avec une syntaxe précise.
+
+00:00:45.387 --> 00:00:49.120
+Il y a une limite. Si un humain ne peut pas comprendre le produit,
+
+00:00:49.120 --> 00:00:51.840
+et qu'un outil n'a pas le droit de l'analyser,
+
+00:00:51.840 --> 00:00:54.100
+le test statique ne convient pas.
+
+00:00:54.100 --> 00:00:57.092
+C'est le cas d'un programme acheté sans son code source.
+
+00:00:58.092 --> 00:01:02.320
+Regarde comment un seul défaut se propage quand personne ne le voit.
+
+00:01:02.320 --> 00:01:05.580
+Une exigence dit : le système répond rapidement.
+
+00:01:05.580 --> 00:01:08.079
+Personne ne demande ce que veut dire rapidement.
+
+00:01:08.679 --> 00:01:10.840
+Le concepteur imagine cinq secondes.
+
+00:01:10.840 --> 00:01:13.900
+Le développeur code pour cinq secondes.
+
+00:01:13.900 --> 00:01:17.960
+Le testeur, lui aussi, écrit un test à cinq secondes.
+
+00:01:17.960 --> 00:01:22.230
+Le test passe au vert, puisque tout le monde partage la même supposition.
+
+00:01:22.830 --> 00:01:25.220
+Le client attendait une seconde.
+
+00:01:25.220 --> 00:01:28.640
+Il faut reprendre la conception, le code et le test.
+
+00:01:28.640 --> 00:01:31.980
+Une question de deux minutes pendant une revue aurait suffi.
+
+00:01:31.980 --> 00:01:36.648
+C'est la valeur du test statique : arrêter le défaut avant qu'il ne fasse des petits.
+
+00:01:37.648 --> 00:01:40.180
+Ces deux façons de tester ont le même but :
+
+00:01:40.180 --> 00:01:43.160
+trouver des défauts. Mais elles ne trouvent pas les mêmes,
+
+00:01:43.160 --> 00:01:44.237
+elles se complètent.
+
+00:01:44.837 --> 00:01:48.040
+Le test statique montre directement le défaut.
+
+00:01:48.040 --> 00:01:50.900
+Tu lis la ligne, elle est fausse, tu la corriges.
+
+00:01:50.900 --> 00:01:53.489
+Pas besoin de débogage pour chercher la cause.
+
+00:01:54.089 --> 00:01:57.220
+Le test dynamique montre une défaillance.
+
+00:01:57.220 --> 00:01:59.949
+Il faut ensuite chercher le défaut qui l'a provoquée.
+
+00:02:00.549 --> 00:02:03.240
+Seul le test statique s'applique à un document,
+
+00:02:03.240 --> 00:02:05.994
+ou à un morceau de code que rien n'atteint jamais.
+
+00:02:06.594 --> 00:02:11.686
+Mais seul le test dynamique te dira que la page met neuf secondes à répondre quand deux
+
+00:02:11.686 --> 00:02:13.422
+cents personnes se connectent.
+
+00:02:14.422 --> 00:02:17.960
+Voici les défauts que le test statique trouve plus facilement,
+
+00:02:17.960 --> 00:02:21.380
+ou à moindre coût. Les défauts d'exigence d'abord.
+
+00:02:21.380 --> 00:02:24.660
+Une phrase à double sens, deux règles qui se contredisent,
+
+00:02:24.660 --> 00:02:25.617
+un cas oublié.
+
+00:02:26.217 --> 00:02:28.220
+Les défauts de code ensuite.
+
+00:02:28.220 --> 00:02:31.500
+Une variable utilisée avant de recevoir une valeur,
+
+00:02:31.500 --> 00:02:34.544
+un bloc copié trois fois, un code que rien n'atteint.
+
+00:02:35.144 --> 00:02:41.051
+Les écarts à une règle, par exemple un nom de fonction qui ne respecte pas la convention de l'équipe.
+
+00:02:41.651 --> 00:02:44.700
+Les interfaces mal décrites entre deux systèmes,
+
+00:02:44.700 --> 00:02:50.123
+et certaines failles de sécurité, comme une saisie envoyée directement à la base de données.
+
+00:02:50.723 --> 00:02:53.220
+Et enfin les trous dans la couverture :
+
+00:02:53.220 --> 00:02:56.260
+un critère d'acceptation qui n'a aucun test.
+
+00:02:56.260 --> 00:02:59.386
+Un simple tableau de traçabilité suffit à le voir.
+
+00:03:00.386 --> 00:03:04.380
+Le programme insiste aussi sur les retours des parties prenantes,
+
+00:03:04.380 --> 00:03:07.280
+c'est-à-dire des personnes concernées par le produit.
+
+00:03:07.280 --> 00:03:08.947
+Il les veut précoces et fréquents.
+
+00:03:09.547 --> 00:03:13.280
+Montre une ébauche d'écran au métier dès la première semaine.
+
+00:03:13.280 --> 00:03:16.860
+Il dira peut-être : ce n'est pas du tout ce que je demandais.
+
+00:03:16.860 --> 00:03:19.505
+C'est une excellente nouvelle, à ce moment-là.
+
+00:03:20.105 --> 00:03:22.560
+Une incompréhension coûte alors une discussion,
+
+00:03:22.560 --> 00:03:25.147
+et non trois mois de travail à refaire.
+
+00:03:25.747 --> 00:03:30.840
+Côté code, l'analyseur statique signale un problème dès que le développeur envoie son
+
+00:03:30.840 --> 00:03:32.951
+travail, avant même les tests.
+
+00:03:33.551 --> 00:03:38.040
+Et comme les malentendus diminuent, l'équipe peut se concentrer sur ce qui a le plus
+
+00:03:38.040 --> 00:03:40.554
+de valeur et sur les risques les plus élevés.
+
+00:03:41.554 --> 00:03:44.160
+Faisons une revue de code ensemble.
+
+00:03:44.160 --> 00:03:46.720
+Cette fonction calcule des frais de livraison.
+
+00:03:46.720 --> 00:03:48.720
+Lis-la pendant quelques secondes.
+
+00:03:48.720 --> 00:03:50.881
+Je vois au moins trois questions à poser.
+
+00:03:51.482 --> 00:03:55.600
+Que se passe-t-il pour une commande de deux cents dirhams vers la France ?
+
+00:03:55.600 --> 00:03:57.260
+Aucune des deux conditions n'est vraie.
+
+00:03:57.260 --> 00:03:59.920
+La variable frais ne reçoit jamais de valeur,
+
+00:03:59.920 --> 00:04:02.646
+et la fonction s'arrête avec une erreur.
+
+00:04:03.246 --> 00:04:06.160
+La dernière ligne se trouve après le retour.
+
+00:04:06.160 --> 00:04:08.120
+Elle ne sera jamais exécutée.
+
+00:04:08.120 --> 00:04:10.757
+Un test dynamique ne pourrait pas te la montrer.
+
+00:04:11.357 --> 00:04:14.340
+Et la limite ? L'exigence dit-elle plus de cinq cents,
+
+00:04:14.340 --> 00:04:16.500
+ou à partir de cinq cents ?
+
+00:04:16.500 --> 00:04:18.460
+Le code ne peut pas répondre.
+
+00:04:18.460 --> 00:04:21.308
+C'est une question pour l'auteur, pas encore un défaut.
+
+00:04:22.308 --> 00:04:24.720
+À ton tour, sur du texte cette fois.
+
+00:04:24.720 --> 00:04:27.684
+Voici une exigence inventée, mais très réaliste.
+
+00:04:28.284 --> 00:04:33.380
+Le système doit répondre rapidement et bloquer le compte après plusieurs échecs,
+
+00:04:33.380 --> 00:04:37.587
+sauf pour les administrateurs, qui sont bloqués après trois échecs.
+
+00:04:38.187 --> 00:04:41.540
+Mets la vidéo en pause. Trouve au moins quatre défauts,
+
+00:04:41.540 --> 00:04:43.539
+et essaie d'écrire une meilleure version.
+
+00:04:48.539 --> 00:04:51.760
+Voici ce que j'ai trouvé. Tu as peut-être vu autre chose,
+
+00:04:51.760 --> 00:04:55.080
+et c'est normal : plusieurs regards valent mieux qu'un.
+
+00:04:55.080 --> 00:04:57.160
+Le mot rapidement ne se mesure pas.
+
+00:04:57.160 --> 00:04:59.498
+On ne peut pas écrire de test avec ce mot.
+
+00:05:00.098 --> 00:05:01.560
+Le mot plusieurs est flou.
+
+00:05:01.560 --> 00:05:03.440
+Est-ce trois, cinq ou dix échecs ?
+
+00:05:03.440 --> 00:05:04.538
+Et dans quel délai ?
+
+00:05:05.137 --> 00:05:08.660
+Le mot sauf annonce que les administrateurs ne sont pas bloqués,
+
+00:05:08.660 --> 00:05:10.574
+et la suite dit le contraire.
+
+00:05:11.174 --> 00:05:15.340
+Enfin, la phrase mélange deux sujets, et elle oublie le déblocage.
+
+00:05:15.340 --> 00:05:20.140
+Une version testable dirait : le compte est bloqué quinze minutes après cinq échecs de
+
+00:05:20.140 --> 00:05:23.820
+suite, ou après trois échecs pour un administrateur.
+
+00:05:23.820 --> 00:05:26.770
+La réponse à la connexion arrive en moins de deux secondes.
+
+00:05:27.770 --> 00:05:30.660
+Une revue bien menée suit cinq activités.
+
+00:05:30.660 --> 00:05:32.900
+On les adapte à la taille du document.
+
+00:05:32.900 --> 00:05:35.900
+La planification fixe le but, le périmètre,
+
+00:05:35.900 --> 00:05:39.377
+les personnes, le temps disponible et les critères de sortie.
+
+00:05:39.977 --> 00:05:42.760
+Le lancement s'assure que chacun a le document,
+
+00:05:42.760 --> 00:05:44.440
+comprend son rôle et peut commencer.
+
+00:05:44.440 --> 00:05:46.780
+Vient la revue individuelle.
+
+00:05:46.780 --> 00:05:48.960
+Chacun lit seul et note ses anomalies,
+
+00:05:48.960 --> 00:05:51.020
+ses questions et ses recommandations.
+
+00:05:51.020 --> 00:05:54.379
+C'est l'étape la plus importante, et la plus souvent sautée.
+
+00:05:54.979 --> 00:05:57.640
+Ensuite, on communique et on analyse.
+
+00:05:57.640 --> 00:05:59.980
+Une anomalie n'est pas encore un défaut.
+
+00:05:59.980 --> 00:06:03.580
+Le groupe lui donne un statut, un responsable et une action.
+
+00:06:03.580 --> 00:06:06.940
+Enfin, l'auteur corrige, on vérifie les critères de sortie,
+
+00:06:06.940 --> 00:06:08.676
+et on publie le résultat.
+
+00:06:09.676 --> 00:06:11.580
+Six rôles sont à connaître.
+
+00:06:11.580 --> 00:06:13.840
+Une même personne peut en tenir plusieurs,
+
+00:06:13.840 --> 00:06:16.220
+sauf exception que nous verrons.
+
+00:06:16.220 --> 00:06:20.380
+Le manager décide de ce qui sera relu et donne du temps et des personnes.
+
+00:06:20.380 --> 00:06:21.828
+Il n'anime pas forcément.
+
+00:06:22.428 --> 00:06:26.280
+L'auteur a écrit le document, et c'est lui qui le corrige.
+
+00:06:26.280 --> 00:06:29.380
+Le modérateur, aussi appelé facilitateur,
+
+00:06:29.380 --> 00:06:32.940
+fait avancer la réunion et protège la parole de chacun.
+
+00:06:32.940 --> 00:06:35.661
+Le scribe note les anomalies et les décisions.
+
+00:06:36.261 --> 00:06:38.420
+Le réviseur lit et cherche.
+
+00:06:38.420 --> 00:06:40.880
+Ce peut être un collègue, un spécialiste,
+
+00:06:40.880 --> 00:06:45.120
+ou quelqu'un du métier. Le responsable de la revue porte l'ensemble :
+
+00:06:45.120 --> 00:06:46.940
+qui participe, où et quand.
+
+00:06:46.940 --> 00:06:48.800
+Ne le confonds pas avec le modérateur,
+
+00:06:48.800 --> 00:06:50.562
+qui s'occupe de la réunion.
+
+00:06:51.562 --> 00:06:54.540
+Les revues vont de la plus légère à la plus formelle.
+
+00:06:54.540 --> 00:06:57.515
+Pour chacune, retiens qui mène et dans quel but.
+
+00:06:58.115 --> 00:07:01.440
+La revue informelle n'a pas de processus défini.
+
+00:07:01.440 --> 00:07:05.160
+Un collègue relit ton message ou ton code en cinq minutes.
+
+00:07:05.160 --> 00:07:08.260
+Le walkthrough, ou relecture guidée, est mené par l'auteur.
+
+00:07:08.260 --> 00:07:11.000
+Il fait parcourir son travail au groupe.
+
+00:07:11.000 --> 00:07:14.486
+C'est très bon pour former des nouveaux et obtenir un accord.
+
+00:07:15.086 --> 00:07:18.040
+La revue technique réunit des personnes qualifiées,
+
+00:07:18.040 --> 00:07:23.170
+avec un modérateur. On veut un accord ou une décision sur un problème technique.
+
+00:07:23.770 --> 00:07:26.160
+L'inspection est la plus formelle.
+
+00:07:26.160 --> 00:07:29.340
+Elle suit tout le processus et mesure ses résultats.
+
+00:07:29.340 --> 00:07:33.070
+L'auteur ne peut y être ni responsable de la revue ni scribe.
+
+00:07:34.070 --> 00:07:37.400
+Question. Le code d'un freinage automatique doit être relu,
+
+00:07:37.400 --> 00:07:40.260
+avec des mesures et des preuves pour un audit.
+
+00:07:40.260 --> 00:07:43.240
+Choisis-tu une revue informelle, un walkthrough,
+
+00:07:43.240 --> 00:07:45.204
+une revue technique ou une inspection ?
+
+00:07:45.804 --> 00:07:49.384
+Cherche dans l'énoncé les mots qui indiquent le degré de formalité.
+
+00:07:55.984 --> 00:07:58.820
+C'est la D, l'inspection. Les mots mesures,
+
+00:07:58.820 --> 00:08:01.520
+preuves et audit demandent le processus complet.
+
+00:08:01.520 --> 00:08:04.080
+La revue informelle ne laisse pas de trace.
+
+00:08:04.080 --> 00:08:06.160
+Le walkthrough sert surtout à expliquer.
+
+00:08:06.160 --> 00:08:09.140
+La revue technique sert à trancher un choix,
+
+00:08:09.140 --> 00:08:11.189
+elle ne vise pas le maximum d'anomalies.
+
+00:08:12.189 --> 00:08:14.960
+Un cas d'école, malheureusement crédible.
+
+00:08:14.960 --> 00:08:17.764
+Regardons cette réunion et cherchons ce qui ne va pas.
+
+00:08:17.764 --> 00:08:20.140
+Quatre-vingt-dix pages, c'est trop.
+
+00:08:20.140 --> 00:08:23.120
+On découpe en morceaux et on relit en plusieurs fois,
+
+00:08:23.120 --> 00:08:25.695
+sinon l'attention disparaît au bout d'une heure.
+
+00:08:26.295 --> 00:08:30.160
+Personne n'a lu avant. La revue individuelle a été sautée,
+
+00:08:30.160 --> 00:08:33.147
+faute de temps prévu. Le manager doit donner ce temps.
+
+00:08:33.747 --> 00:08:36.000
+L'auteur anime et se défend.
+
+00:08:36.000 --> 00:08:41.163
+Il faut un modérateur, qui ramène la discussion vers le document et non vers la personne.
+
+00:08:41.763 --> 00:08:43.900
+Le pire est le dernier point.
+
+00:08:43.900 --> 00:08:47.240
+Évaluer les personnes n'est jamais un objectif de revue.
+
+00:08:47.240 --> 00:08:51.742
+Si l'on compte les erreurs de chacun, plus personne ne montrera son travail.
+
+00:08:52.742 --> 00:08:57.280
+Retournons ces erreurs, et nous obtenons les facteurs de succès du programme.
+
+00:08:57.280 --> 00:08:59.500
+On sait pourquoi on relit et quand on a fini.
+
+00:08:59.500 --> 00:09:03.238
+Par exemple : aucune anomalie majeure sans décision.
+
+00:09:03.838 --> 00:09:07.060
+On choisit la revue selon le but et le risque.
+
+00:09:07.060 --> 00:09:09.420
+Pas d'inspection pour une note interne,
+
+00:09:09.420 --> 00:09:11.610
+pas de lecture rapide pour un freinage.
+
+00:09:12.210 --> 00:09:15.200
+On réserve du temps de lecture dans le calendrier,
+
+00:09:15.200 --> 00:09:17.062
+comme pour n'importe quel travail.
+
+00:09:17.662 --> 00:09:20.280
+Et l'auteur reçoit un retour utile.
+
+00:09:20.280 --> 00:09:24.300
+On dit : la section trois ne dit pas ce qui se passe en cas de refus.
+
+00:09:24.300 --> 00:09:26.824
+Le document s'améliore, et l'équipe apprend.
+
+00:09:27.824 --> 00:09:31.480
+Résumons. Le test statique trouve directement des défauts,
+
+00:09:31.480 --> 00:09:33.960
+très tôt, y compris dans des documents.
+
+00:09:33.960 --> 00:09:38.595
+Le test dynamique reste nécessaire pour ce qui se voit seulement à l'exécution.
+
+00:09:39.195 --> 00:09:42.260
+Une revue se planifie, se lance, se lit seul,
+
+00:09:42.260 --> 00:09:44.578
+s'analyse à plusieurs, puis se corrige.
+
+00:09:45.178 --> 00:09:47.040
+L'auteur mène le walkthrough.
+
+00:09:47.040 --> 00:09:50.312
+Dans une inspection, il ne dirige pas et ne prend pas les notes.
+
+00:09:50.912 --> 00:09:52.840
+Et toujours, on parle du produit.
+
+00:09:52.840 --> 00:09:58.000
+Dans le prochain module, nous attaquons le chapitre qui rapporte le plus de points :
+
+00:09:58.000 --> 00:10:02.740
+la conception des tests, avec les partitions d'équivalence et les valeurs limites.
+
+00:10:02.740 --> 00:10:04.700
+Prépare une feuille, on va compter.

@@ -1,0 +1,577 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.200
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.200 --> 00:00:08.800
+Voici le dernier module. Nous allons répondre ensemble à dix questions d'entraînement,
+
+00:00:08.800 --> 00:00:12.340
+une par idée importante. Je les ai inventées pour ce cours,
+
+00:00:12.340 --> 00:00:14.560
+elles ne viennent d'aucun examen réel.
+
+00:00:14.560 --> 00:00:16.443
+Mais d'abord, parlons de méthode.
+
+00:00:17.443 --> 00:00:19.980
+Quarante questions en soixante minutes,
+
+00:00:19.980 --> 00:00:22.405
+cela paraît confortable. Faisons le compte.
+
+00:00:22.405 --> 00:00:25.580
+Trente-deux questions de connaissance et de compréhension,
+
+00:00:25.580 --> 00:00:28.431
+à une minute chacune : trente-deux minutes.
+
+00:00:29.031 --> 00:00:31.853
+Huit questions d'application, à trois minutes :
+
+00:00:31.853 --> 00:00:35.000
+vingt-quatre minutes. Total : cinquante-six.
+
+00:00:35.000 --> 00:00:37.820
+Il reste seulement quatre minutes de marge.
+
+00:00:37.820 --> 00:00:41.300
+Les calculs se paient donc avec la vitesse sur les définitions.
+
+00:00:41.300 --> 00:00:44.437
+Voilà pourquoi il faut connaître le vocabulaire sans hésiter.
+
+00:00:45.437 --> 00:00:47.920
+Je te conseille de faire deux passages.
+
+00:00:47.920 --> 00:00:50.060
+Au premier, tu lis chaque question une fois,
+
+00:00:50.060 --> 00:00:53.474
+avec soin. Si tu es sûr, tu réponds et tu avances.
+
+00:00:54.074 --> 00:00:56.400
+Sinon, tu mets une réponse provisoire,
+
+00:00:56.400 --> 00:00:59.280
+la moins mauvaise, et tu marques la question.
+
+00:00:59.280 --> 00:01:01.845
+Ainsi, même si le temps manque, rien n'est vide.
+
+00:01:02.445 --> 00:01:05.640
+Au second passage, tu reviens sur les questions marquées,
+
+00:01:05.640 --> 00:01:10.598
+avec l'esprit plus calme. Ne change une réponse que si tu as trouvé une vraie raison.
+
+00:01:11.598 --> 00:01:13.880
+Beaucoup d'erreurs viennent de la lecture,
+
+00:01:13.880 --> 00:01:15.600
+pas du manque de connaissances.
+
+00:01:15.600 --> 00:01:18.860
+Voici quatre réflexes. Repère les mots importants.
+
+00:01:18.860 --> 00:01:21.940
+Une question peut demander ce qui n'est pas un objectif.
+
+00:01:21.940 --> 00:01:24.678
+Lue trop vite, elle te fait choisir l'inverse.
+
+00:01:25.278 --> 00:01:27.480
+Réponds selon le syllabus.
+
+00:01:27.480 --> 00:01:32.200
+Ton entreprise appelle peut-être régression ce que le programme appelle confirmation.
+
+00:01:32.200 --> 00:01:34.411
+Ce jour-là, le programme a raison.
+
+00:01:35.011 --> 00:01:37.000
+Méfie-toi des mots absolus.
+
+00:01:37.000 --> 00:01:40.674
+Une réponse qui prouve l'absence de défauts est presque toujours fausse.
+
+00:01:41.274 --> 00:01:44.260
+Enfin, une mauvaise réponse est souvent une phrase vraie,
+
+00:01:44.260 --> 00:01:48.048
+mais pour un autre terme. Demande-toi de quel mot elle parle vraiment.
+
+00:01:49.048 --> 00:01:53.480
+Première question. Une exigence contient trente jours au lieu de soixante,
+
+00:01:53.480 --> 00:01:55.760
+parce que l'analyste a mal lu la loi.
+
+00:01:55.760 --> 00:01:58.400
+Que représentent ces trente jours dans l'exigence :
+
+00:01:58.400 --> 00:02:01.902
+une erreur, un défaut, une défaillance ou une cause racine ?
+
+00:02:02.502 --> 00:02:04.532
+Demande-toi où se trouve ce texte.
+
+00:02:11.132 --> 00:02:14.460
+Réponse B, un défaut. Il est dans un produit de travail,
+
+00:02:14.460 --> 00:02:17.180
+et un document compte autant que du code.
+
+00:02:17.180 --> 00:02:19.280
+L'erreur, c'est la mauvaise lecture.
+
+00:02:19.280 --> 00:02:23.820
+La défaillance viendrait plus tard, par exemple une pénalité envoyée trop tôt.
+
+00:02:23.820 --> 00:02:26.773
+La cause racine expliquerait pourquoi il a mal lu.
+
+00:02:27.773 --> 00:02:31.300
+Deuxième question. Un défaut sur l'export est corrigé.
+
+00:02:31.300 --> 00:02:33.640
+Le testeur rejoue le cas qui avait échoué,
+
+00:02:33.640 --> 00:02:36.620
+puis dix cas sur l'import, qui n'a pas été modifié.
+
+00:02:36.620 --> 00:02:38.668
+Que fait-il, et dans quel ordre ?
+
+00:02:39.268 --> 00:02:41.402
+Sépare les deux moments, et nomme chacun.
+
+00:02:48.002 --> 00:02:50.680
+Réponse C. Rejouer ce qui avait échoué,
+
+00:02:50.680 --> 00:02:54.460
+c'est la confirmation. Vérifier que le reste marche toujours,
+
+00:02:54.460 --> 00:02:57.240
+c'est la régression. La D inverse les deux mots.
+
+00:02:57.240 --> 00:02:59.399
+A et B oublient l'une des deux étapes.
+
+00:03:00.399 --> 00:03:02.720
+Troisième question, de pure mémoire.
+
+00:03:02.720 --> 00:03:05.660
+Qui mène un walkthrough : l'auteur, le manager,
+
+00:03:05.660 --> 00:03:07.840
+un modérateur obligatoirement extérieur,
+
+00:03:07.840 --> 00:03:08.937
+ou le scribe ?
+
+00:03:09.537 --> 00:03:12.012
+Réponds vite, c'est une question de niveau un.
+
+00:03:18.612 --> 00:03:22.560
+Réponse A, l'auteur, qui fait parcourir son travail au groupe.
+
+00:03:22.560 --> 00:03:25.860
+Le manager décide de ce qui est relu et donne les moyens.
+
+00:03:25.860 --> 00:03:28.840
+Le modérateur dirige plutôt une revue technique.
+
+00:03:28.840 --> 00:03:29.920
+Le scribe prend les notes.
+
+00:03:29.920 --> 00:03:32.520
+Et souviens-toi : dans une inspection,
+
+00:03:32.520 --> 00:03:34.386
+au contraire, l'auteur ne mène pas.
+
+00:03:35.386 --> 00:03:38.200
+Avant les calculs, une habitude à prendre.
+
+00:03:38.200 --> 00:03:42.100
+Quand tu te trompes, ne regarde pas seulement la bonne réponse.
+
+00:03:42.100 --> 00:03:43.860
+Cherche pourquoi tu t'es trompé.
+
+00:03:43.860 --> 00:03:49.016
+Si tu ne connaissais pas le mot, écris une fiche avec la définition et un exemple à toi.
+
+00:03:49.616 --> 00:03:52.680
+Si tu as mal lu, le remède n'est pas de réviser.
+
+00:03:52.680 --> 00:03:54.593
+C'est de ralentir et de souligner.
+
+00:03:55.193 --> 00:03:59.077
+Si le calcul est faux, refais le même exercice demain, sans aide.
+
+00:03:59.677 --> 00:04:02.184
+Et si tu hésitais entre deux réponses,
+
+00:04:02.184 --> 00:04:06.480
+écris côte à côte les deux termes, avec leur différence en une phrase.
+
+00:04:06.480 --> 00:04:09.680
+Par exemple : confirmation, l'ancien échec.
+
+00:04:09.680 --> 00:04:11.249
+Régression, tout le reste.
+
+00:04:12.249 --> 00:04:15.640
+Quatrième question, et la première avec un calcul.
+
+00:04:15.640 --> 00:04:18.920
+Un mot de passe est accepté de huit à vingt caractères.
+
+00:04:18.920 --> 00:04:22.160
+On a déjà testé sept, huit, vingt et vingt et un.
+
+00:04:22.160 --> 00:04:25.371
+Que faut-il ajouter pour couvrir la version à trois valeurs ?
+
+00:04:25.971 --> 00:04:29.480
+Liste les quatre limites, puis les deux voisines de chacune,
+
+00:04:29.480 --> 00:04:31.446
+et retire ce qui est déjà testé.
+
+00:04:38.046 --> 00:04:40.406
+Réponse C. Les limites sont sept, huit,
+
+00:04:40.406 --> 00:04:43.416
+vingt et vingt et un. Leurs voisines ajoutent six,
+
+00:04:43.416 --> 00:04:45.680
+neuf, dix-neuf et vingt-deux.
+
+00:04:45.680 --> 00:04:48.780
+La A oublie que sept et vingt et un sont aussi des limites.
+
+00:04:48.780 --> 00:04:51.300
+La B oublie les voisines du côté valide.
+
+00:04:51.300 --> 00:04:53.625
+Dans la D, quatorze n'est au bord de rien.
+
+00:04:54.625 --> 00:04:57.820
+Cinquième question. Une table a quatre conditions,
+
+00:04:57.820 --> 00:05:00.700
+vrai ou faux. Quatre combinaisons sont impossibles.
+
+00:05:00.700 --> 00:05:03.820
+L'équipe a exercé neuf colonnes possibles.
+
+00:05:03.820 --> 00:05:04.958
+Quelle est la couverture ?
+
+00:05:05.558 --> 00:05:09.198
+Compte toutes les colonnes, retire les impossibles, puis divise.
+
+00:05:15.798 --> 00:05:19.020
+Réponse B. Quatre conditions donnent seize colonnes.
+
+00:05:19.020 --> 00:05:21.161
+On retire quatre, il en reste douze.
+
+00:05:21.161 --> 00:05:23.680
+Neuf sur douze, soixante-quinze pour cent.
+
+00:05:23.680 --> 00:05:27.960
+La réponse A divise par seize, sans retirer les colonnes impossibles.
+
+00:05:27.960 --> 00:05:30.756
+C'est l'erreur que l'énoncé cherche à provoquer.
+
+00:05:31.756 --> 00:05:35.167
+Sixième question. Une lampe peut passer d'éteinte à allumée,
+
+00:05:35.167 --> 00:05:37.240
+d'allumée à éteinte, d'allumée à veille,
+
+00:05:37.240 --> 00:05:40.620
+et de veille à allumée. Chaque test commence éteint.
+
+00:05:40.620 --> 00:05:44.563
+Combien de tests faut-il au minimum pour couvrir les transitions valides ?
+
+00:05:45.163 --> 00:05:48.132
+Essaie de suivre toutes les flèches sans lever ton crayon.
+
+00:05:54.732 --> 00:05:58.300
+Réponse A, un seul. On allume, on attend la veille,
+
+00:05:58.300 --> 00:06:00.560
+on bouge pour rallumer, puis on éteint.
+
+00:06:00.560 --> 00:06:01.759
+Les quatre flèches y sont.
+
+00:06:01.759 --> 00:06:05.520
+Répondre quatre, c'est croire qu'il faut un test par flèche.
+
+00:06:05.520 --> 00:06:07.013
+Rien n'interdit d'enchaîner.
+
+00:06:08.013 --> 00:06:12.140
+Septième question. Des tests atteignent cent pour cent des instructions.
+
+00:06:12.140 --> 00:06:15.180
+Que peut-on conclure ? Toutes les branches sont couvertes,
+
+00:06:15.180 --> 00:06:18.400
+il n'y a plus de défaut, toutes les exigences sont testées,
+
+00:06:18.400 --> 00:06:20.217
+ou une branche peut encore manquer ?
+
+00:06:20.817 --> 00:06:23.631
+Repense à notre client premium du module sept.
+
+00:06:30.231 --> 00:06:34.980
+Réponse D. Un si sans sinon peut avoir son côté faux jamais emprunté,
+
+00:06:34.980 --> 00:06:37.900
+alors que toutes les lignes ont été exécutées.
+
+00:06:37.900 --> 00:06:41.500
+La A inverse la garantie. La B contredit le premier principe.
+
+00:06:41.500 --> 00:06:45.730
+La C oublie qu'une exigence non codée ne se voit pas dans le code.
+
+00:06:46.730 --> 00:06:49.160
+Une question bonus, sur l'ATDD.
+
+00:06:49.160 --> 00:06:52.520
+Une story permet de prolonger un prêt à la bibliothèque.
+
+00:06:52.520 --> 00:06:57.260
+Une seule prolongation est possible, et elle est interdite si le livre est réservé par
+
+00:06:57.260 --> 00:06:59.680
+un autre lecteur. Quel test est négatif,
+
+00:06:59.680 --> 00:07:01.526
+et conforme à cette story ?
+
+00:07:02.126 --> 00:07:05.220
+Deux conditions à la fois : le test doit être négatif,
+
+00:07:05.220 --> 00:07:06.869
+et rester dans la story.
+
+00:07:13.469 --> 00:07:17.500
+Réponse C : on tente l'action, et un refus est attendu.
+
+00:07:17.500 --> 00:07:19.780
+La A est conforme, mais positive.
+
+00:07:19.780 --> 00:07:24.712
+La B et la D sortent de la story, même si ces fonctions existent dans l'application.
+
+00:07:25.712 --> 00:07:28.520
+Huitième question. Optimiste six heures,
+
+00:07:28.520 --> 00:07:31.580
+probable neuf heures, pessimiste vingt-quatre heures.
+
+00:07:31.580 --> 00:07:33.040
+Quelle est l'estimation à trois points,
+
+00:07:33.040 --> 00:07:34.278
+avec son écart ?
+
+00:07:34.878 --> 00:07:37.625
+Pose l'addition sur ta feuille : l'optimiste,
+
+00:07:37.625 --> 00:07:39.954
+quatre fois la probable, la pessimiste.
+
+00:07:46.554 --> 00:07:50.560
+Réponse B. Six plus trente-six plus vingt-quatre font soixante-six.
+
+00:07:50.560 --> 00:07:52.720
+Divisé par six, onze heures.
+
+00:07:52.720 --> 00:07:55.680
+L'écart vaut dix-huit divisé par six, donc trois.
+
+00:07:55.680 --> 00:07:57.240
+La A est la moyenne simple.
+
+00:07:57.240 --> 00:07:59.380
+La C garde la valeur probable.
+
+00:07:59.380 --> 00:08:01.276
+La D oublie de diviser l'écart.
+
+00:08:02.276 --> 00:08:05.440
+Neuvième question. Le test un a la priorité deux.
+
+00:08:05.440 --> 00:08:09.220
+Le test deux a la priorité un, mais dépend du test trois.
+
+00:08:09.220 --> 00:08:11.400
+Le test trois a la priorité trois.
+
+00:08:11.400 --> 00:08:13.640
+Le test quatre a la priorité un.
+
+00:08:13.640 --> 00:08:17.244
+On veut finir les plus prioritaires au plus tôt. Quel ordre ?
+
+00:08:17.844 --> 00:08:21.720
+Place d'abord les priorités un, puis ajoute ce dont elles ont besoin.
+
+00:08:28.320 --> 00:08:31.240
+Réponse C : quatre, trois, deux, un.
+
+00:08:31.240 --> 00:08:33.780
+Le quatre est libre. Le trois passe avant le deux,
+
+00:08:33.780 --> 00:08:37.480
+puisqu'il le débloque. La A et la D jouent le deux avant le trois,
+
+00:08:37.480 --> 00:08:42.977
+c'est impossible. La B est possible, mais elle retarde le deux pour un test moins prioritaire.
+
+00:08:43.977 --> 00:08:46.440
+Dixième et dernière question.
+
+00:08:46.440 --> 00:08:48.900
+Lequel est un risque de l'automatisation :
+
+00:08:48.900 --> 00:08:52.280
+un retour plus rapide, une meilleure répétabilité,
+
+00:08:52.280 --> 00:08:56.145
+des mesures plus objectives, ou un effort d'entretien sous-estimé ?
+
+00:08:56.745 --> 00:08:58.186
+Lis bien le mot risque.
+
+00:09:04.786 --> 00:09:08.080
+Réponse D. Les trois autres sont des bénéfices.
+
+00:09:08.080 --> 00:09:11.720
+Ce sont des phrases vraies, mais elles répondent à une autre question.
+
+00:09:11.720 --> 00:09:14.680
+Voilà exactement le piège dont nous parlions au début.
+
+00:09:15.680 --> 00:09:18.540
+Dix questions ne suffisent pas pour te juger.
+
+00:09:18.540 --> 00:09:21.740
+Fais ensuite des examens complets de quarante questions.
+
+00:09:21.740 --> 00:09:24.700
+L'ISTQB en publie des exemples gratuits.
+
+00:09:24.700 --> 00:09:26.560
+Voici comment lire ton score.
+
+00:09:26.560 --> 00:09:28.980
+Seul le seuil de vingt-six est officiel,
+
+00:09:28.980 --> 00:09:30.629
+les tranches sont un conseil.
+
+00:09:31.229 --> 00:09:35.420
+À partir de trente-quatre, tu as de la marge pour le stress du jour.
+
+00:09:35.420 --> 00:09:39.858
+Entre vingt-six et trente-trois, travaille encore tes deux chapitres les plus faibles.
+
+00:09:40.458 --> 00:09:42.680
+En dessous, ne te décourage pas.
+
+00:09:42.680 --> 00:09:45.040
+Reprends les modules, refais les calculs,
+
+00:09:45.040 --> 00:09:47.246
+et attends un peu avant de payer l'inscription.
+
+00:09:48.246 --> 00:09:49.960
+Et maintenant, que faire ?
+
+00:09:49.960 --> 00:09:52.980
+Voici un plan possible, avec une heure par jour.
+
+00:09:52.980 --> 00:09:55.900
+La première semaine, revois les modules un à quatre,
+
+00:09:55.900 --> 00:09:59.450
+et lis les chapitres correspondants du syllabus officiel.
+
+00:10:00.050 --> 00:10:03.640
+La deuxième, refais tous les calculs des modules cinq à onze,
+
+00:10:03.640 --> 00:10:05.800
+sans regarder la correction.
+
+00:10:05.800 --> 00:10:07.398
+Fais aussi les quatre TP.
+
+00:10:07.998 --> 00:10:10.680
+La troisième, passe des examens complets,
+
+00:10:10.680 --> 00:10:13.519
+en temps réel. Pour chaque erreur, note sa cause :
+
+00:10:13.519 --> 00:10:16.660
+mot inconnu, mauvaise lecture ou calcul faux.
+
+00:10:16.660 --> 00:10:18.800
+La veille, relis seulement tes fiches,
+
+00:10:18.800 --> 00:10:22.483
+vérifie ta pièce d'identité et le lieu ou la connexion, puis dors.
+
+00:10:23.483 --> 00:10:27.800
+Nous arrivons au bout. Mesure le chemin parcouru en douze modules.
+
+00:10:27.800 --> 00:10:30.340
+Tu peux parler avec n'importe quel testeur,
+
+00:10:30.340 --> 00:10:32.192
+car vous avez maintenant les mêmes mots.
+
+00:10:32.792 --> 00:10:35.240
+Tu sais trouver peu de tests, mais les bons,
+
+00:10:35.240 --> 00:10:36.872
+et tu sais dire ce qu'ils couvrent.
+
+00:10:37.472 --> 00:10:41.720
+Tu sais expliquer à un responsable pourquoi on teste ceci avant cela,
+
+00:10:41.720 --> 00:10:45.344
+avec une probabilité, un impact et une estimation.
+
+00:10:45.944 --> 00:10:49.340
+La certification est un bon début, pas une fin.
+
+00:10:49.340 --> 00:10:51.620
+Choisis une application que tu utilises,
+
+00:10:51.620 --> 00:10:53.804
+trace ses partitions, dessine ses états,
+
+00:10:53.804 --> 00:10:55.820
+écris trois rapports de défaut.
+
+00:10:55.820 --> 00:10:59.160
+Merci d'avoir suivi ce cours, bonne chance pour l'examen,
+
+00:10:59.160 --> 00:11:01.422
+et à bientôt dans un prochain cours.

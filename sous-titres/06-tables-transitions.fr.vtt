@@ -1,0 +1,580 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.460
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.460 --> 00:00:07.040
+Les partitions regardent une donnée à la fois.
+
+00:00:07.040 --> 00:00:09.620
+Mais que faire quand plusieurs conditions se combinent ?
+
+00:00:09.620 --> 00:00:14.238
+Et quand la même action donne un résultat différent selon ce qui s'est passé avant ?
+
+00:00:14.238 --> 00:00:16.301
+Ce module répond aux deux questions.
+
+00:00:17.301 --> 00:00:21.521
+Une table de décision sert quand le résultat dépend d'une combinaison.
+
+00:00:21.521 --> 00:00:24.940
+Remises, droits d'accès, crédits, assurances :
+
+00:00:24.940 --> 00:00:26.811
+les règles métier sont pleines de ces cas.
+
+00:00:27.411 --> 00:00:29.380
+En haut, on écrit les conditions.
+
+00:00:29.380 --> 00:00:31.320
+En bas, on écrit les actions.
+
+00:00:31.320 --> 00:00:35.755
+Chaque colonne représente une règle, et chaque règle devient au moins un test.
+
+00:00:36.355 --> 00:00:39.820
+Son grand mérite est de montrer ce que personne n'a dit.
+
+00:00:39.820 --> 00:00:43.220
+Une colonne sans réponse, c'est une question à poser au métier,
+
+00:00:43.220 --> 00:00:44.774
+avant d'écrire du code.
+
+00:00:45.774 --> 00:00:50.540
+Voici une règle de location, un cas d'école que l'on retrouve dans le TP.
+
+00:00:50.540 --> 00:00:53.080
+Le client doit avoir au moins vingt et un ans.
+
+00:00:53.080 --> 00:00:54.083
+Sinon, c'est non.
+
+00:00:54.683 --> 00:00:57.320
+S'il a son permis depuis au moins deux ans,
+
+00:00:57.320 --> 00:01:01.071
+on accepte. Il n'a pas besoin de prendre l'assurance complète.
+
+00:01:01.670 --> 00:01:06.239
+S'il l'a depuis moins longtemps, on accepte seulement s'il prend l'assurance complète.
+
+00:01:06.839 --> 00:01:09.640
+Dans ce dernier cas, il paie un supplément.
+
+00:01:09.640 --> 00:01:12.000
+Nous avons donc trois conditions : l'âge,
+
+00:01:12.000 --> 00:01:14.674
+le permis et l'assurance. Et deux actions :
+
+00:01:14.674 --> 00:01:16.783
+accepter, et ajouter un supplément.
+
+00:01:17.783 --> 00:01:19.820
+Combien de règles au départ ?
+
+00:01:19.820 --> 00:01:21.486
+Chaque condition double le nombre.
+
+00:01:21.486 --> 00:01:24.220
+Trois conditions, donc deux fois deux fois deux,
+
+00:01:24.220 --> 00:01:27.260
+soit huit règles. J'ai tourné la table pour l'écran :
+
+00:01:27.260 --> 00:01:29.006
+ici, une règle est une ligne.
+
+00:01:29.606 --> 00:01:32.560
+Un client assez âgé, avec un permis ancien :
+
+00:01:32.560 --> 00:01:35.080
+accord, qu'il prenne l'assurance ou non.
+
+00:01:35.080 --> 00:01:37.320
+Avec un permis récent et l'assurance :
+
+00:01:37.320 --> 00:01:38.859
+accord, avec un supplément.
+
+00:01:39.459 --> 00:01:42.080
+Avec un permis récent et sans assurance :
+
+00:01:42.080 --> 00:01:45.120
+refus. Avant vingt et un ans, c'est toujours non.
+
+00:01:45.120 --> 00:01:47.920
+Chacune de ces deux lignes regroupe déjà deux règles,
+
+00:01:47.920 --> 00:01:51.960
+avec et sans assurance. Quatre lignes simples et deux lignes doubles,
+
+00:01:51.960 --> 00:01:53.276
+cela fait bien huit.
+
+00:01:54.276 --> 00:01:58.420
+On peut simplifier. Quand une condition ne change rien au résultat,
+
+00:01:58.420 --> 00:02:01.020
+on fusionne les règles. J'écris sans effet.
+
+00:02:01.020 --> 00:02:03.428
+À l'examen, tu verras plutôt un tiret.
+
+00:02:04.028 --> 00:02:06.929
+Pour un permis ancien, l'assurance n'a pas d'effet.
+
+00:02:06.929 --> 00:02:09.000
+Deux règles deviennent une seule.
+
+00:02:09.000 --> 00:02:12.619
+Pour un client trop jeune, ni le permis ni l'assurance ne comptent.
+
+00:02:12.619 --> 00:02:14.572
+Quatre règles deviennent une seule.
+
+00:02:15.172 --> 00:02:17.994
+Les deux autres règles restent telles quelles.
+
+00:02:17.994 --> 00:02:20.480
+Vérifie toujours ta réduction en comptant.
+
+00:02:20.480 --> 00:02:23.540
+La première couvre deux règles, la deuxième une,
+
+00:02:23.540 --> 00:02:26.380
+la troisième une, la quatrième quatre.
+
+00:02:26.380 --> 00:02:29.060
+Deux plus un plus un plus quatre, cela donne huit.
+
+00:02:29.060 --> 00:02:30.007
+Le compte est bon.
+
+00:02:31.007 --> 00:02:33.660
+La couverture se calcule sur les règles,
+
+00:02:33.660 --> 00:02:36.380
+donc sur les colonnes dans la forme classique.
+
+00:02:36.380 --> 00:02:40.140
+On divise les colonnes exercées par les colonnes réalisables,
+
+00:02:40.140 --> 00:02:42.056
+c'est-à-dire possibles dans la vraie vie.
+
+00:02:42.656 --> 00:02:46.100
+Tu testes un client de trente ans avec cinq ans de permis,
+
+00:02:46.100 --> 00:02:48.100
+puis un client de dix-neuf ans.
+
+00:02:48.100 --> 00:02:50.938
+Tu as touché la première et la quatrième règle.
+
+00:02:50.938 --> 00:02:53.142
+Deux sur quatre, cinquante pour cent.
+
+00:02:53.742 --> 00:02:56.760
+Certaines combinaisons ne peuvent pas exister.
+
+00:02:56.760 --> 00:02:59.000
+On les retire du total avant de diviser.
+
+00:02:59.600 --> 00:03:03.600
+Par exemple, une personne ne peut pas être mineure et senior.
+
+00:03:03.600 --> 00:03:06.540
+Avec quatre conditions, tu pars de seize colonnes.
+
+00:03:06.540 --> 00:03:09.243
+Si trois sont impossibles, il en reste treize.
+
+00:03:09.243 --> 00:03:12.380
+Neuf colonnes exercées donnent neuf sur treize,
+
+00:03:12.380 --> 00:03:14.064
+environ soixante-neuf pour cent.
+
+00:03:15.064 --> 00:03:18.320
+Construisons une table à partir d'un texte.
+
+00:03:18.320 --> 00:03:23.060
+Une bibliothèque prête un livre si l'adhérent est à jour de cotisation et n'a pas de
+
+00:03:23.060 --> 00:03:24.041
+livre en retard.
+
+00:03:24.641 --> 00:03:28.340
+Un enseignant à jour peut emprunter même avec un retard,
+
+00:03:28.340 --> 00:03:30.136
+mais il reçoit un avertissement.
+
+00:03:30.736 --> 00:03:33.862
+Mets la vidéo en pause. Trouve les trois conditions,
+
+00:03:33.862 --> 00:03:36.220
+compte les règles, puis réduis la table.
+
+00:03:41.220 --> 00:03:43.720
+Les trois conditions sont : être à jour,
+
+00:03:43.720 --> 00:03:45.920
+avoir un retard, être enseignant.
+
+00:03:45.920 --> 00:03:48.958
+Huit règles au départ, et quatre après réduction.
+
+00:03:49.558 --> 00:03:52.880
+Sans retard, le métier de l'adhérent ne change rien.
+
+00:03:52.880 --> 00:03:54.760
+Cette règle en couvre deux.
+
+00:03:54.760 --> 00:03:58.620
+Avec un retard, l'enseignant obtient le livre et un avertissement,
+
+00:03:58.620 --> 00:03:59.756
+les autres un refus.
+
+00:04:00.356 --> 00:04:02.620
+Sans cotisation, c'est toujours non.
+
+00:04:02.620 --> 00:04:04.480
+Cette règle en couvre quatre.
+
+00:04:04.480 --> 00:04:07.377
+Deux, plus un, plus un, plus quatre : le compte est bon.
+
+00:04:08.377 --> 00:04:13.680
+Regarde ce que donne le TP, sur un programme qui contient un défaut volontaire.
+
+00:04:13.680 --> 00:04:16.855
+J'ai raccourci l'affichage avec des points de suspension.
+
+00:04:17.455 --> 00:04:21.280
+Un client de dix-neuf ans avec l'assurance obtient un accord.
+
+00:04:21.280 --> 00:04:23.060
+C'est faux, il est trop jeune.
+
+00:04:23.060 --> 00:04:25.560
+Avec un permis d'un an, même problème :
+
+00:04:25.560 --> 00:04:27.820
+le programme accepte, avec un supplément.
+
+00:04:28.420 --> 00:04:33.320
+Si tu ne joues que la table réduite, avec un seul client de dix-neuf ans sans assurance,
+
+00:04:33.320 --> 00:04:36.860
+tu ne vois rien. La table dit que l'assurance est sans effet,
+
+00:04:36.860 --> 00:04:39.140
+mais le code, lui, en tient compte.
+
+00:04:39.140 --> 00:04:43.841
+Sur une règle risquée, joue donc plusieurs valeurs pour chaque condition dite sans effet.
+
+00:04:44.841 --> 00:04:49.160
+Changeons de problème. Parfois, le résultat dépend de l'histoire.
+
+00:04:49.160 --> 00:04:53.759
+Le bouton approuver n'a pas le même effet sur une note brouillon et sur une note soumise.
+
+00:04:54.359 --> 00:04:57.140
+Un état est une situation qui dure : brouillon,
+
+00:04:57.140 --> 00:04:59.980
+soumise, approuvée. Un événement, comme un clic,
+
+00:04:59.980 --> 00:05:01.780
+fait passer d'un état à l'autre.
+
+00:05:01.780 --> 00:05:04.359
+Ce passage s'appelle une transition.
+
+00:05:04.959 --> 00:05:08.180
+Une transition peut avoir une condition de garde,
+
+00:05:08.180 --> 00:05:12.860
+par exemple : seulement si le montant est inférieur à cinq mille dirhams.
+
+00:05:12.860 --> 00:05:14.880
+Elle peut aussi déclencher une action,
+
+00:05:14.880 --> 00:05:16.601
+comme l'envoi d'un message.
+
+00:05:17.601 --> 00:05:21.500
+Voici le modèle que nous utiliserons jusqu'à la fin du module.
+
+00:05:21.500 --> 00:05:24.700
+Suis le trajet avec moi. L'employé crée une note :
+
+00:05:24.700 --> 00:05:27.846
+elle est en brouillon. Il la soumet : elle devient soumise.
+
+00:05:28.446 --> 00:05:32.040
+Son responsable peut l'approuver, et l'histoire s'arrête là.
+
+00:05:32.040 --> 00:05:35.840
+Il peut aussi la rejeter. Une note rejetée peut être corrigée.
+
+00:05:35.840 --> 00:05:38.695
+Elle redevient alors un brouillon, et on recommence.
+
+00:05:39.295 --> 00:05:41.704
+Compte les éléments. Il y a quatre états :
+
+00:05:41.704 --> 00:05:44.120
+brouillon, soumise, approuvée et rejetée.
+
+00:05:44.120 --> 00:05:46.260
+Il y a quatre flèches entre ces états,
+
+00:05:46.260 --> 00:05:48.300
+donc quatre transitions valides.
+
+00:05:48.300 --> 00:05:50.387
+La flèche de départ n'en fait pas partie.
+
+00:05:51.387 --> 00:05:53.980
+Le diagramme montre ce qui est permis.
+
+00:05:53.980 --> 00:05:56.680
+La table d'états montre aussi ce qui est interdit.
+
+00:05:56.680 --> 00:06:00.280
+Chaque ligne est un état, chaque événement a sa case.
+
+00:06:00.280 --> 00:06:04.623
+Pour gagner de la place, j'ai réuni les deux derniers événements dans une colonne.
+
+00:06:05.223 --> 00:06:07.740
+Depuis brouillon, un seul événement est prévu :
+
+00:06:07.740 --> 00:06:10.600
+soumettre. Les trois autres cases sont vides,
+
+00:06:10.600 --> 00:06:14.229
+donc invalides. Depuis soumise, deux événements sont prévus :
+
+00:06:14.229 --> 00:06:15.442
+approuver et rejeter.
+
+00:06:16.042 --> 00:06:18.760
+Depuis rejetée, un seul : corriger.
+
+00:06:18.760 --> 00:06:23.320
+Depuis approuvée, aucun. Quatre états fois quatre événements donnent seize cases.
+
+00:06:23.320 --> 00:06:25.340
+Quatre sont remplies, douze sont vides.
+
+00:06:25.340 --> 00:06:28.856
+Il y a donc quatre transitions valides et douze invalides.
+
+00:06:29.856 --> 00:06:32.780
+Le programme demande de connaître trois critères,
+
+00:06:32.780 --> 00:06:34.660
+du plus fort au plus faible.
+
+00:06:34.660 --> 00:06:38.040
+Tous les états : chaque état est visité au moins une fois.
+
+00:06:38.040 --> 00:06:42.571
+C'est le plus faible, car on peut visiter chaque état sans emprunter chaque flèche.
+
+00:06:43.171 --> 00:06:46.760
+Les transitions valides, que l'on appelle aussi zéro switch :
+
+00:06:46.760 --> 00:06:48.520
+chaque flèche est empruntée.
+
+00:06:48.520 --> 00:06:50.491
+C'est le critère le plus utilisé.
+
+00:06:51.091 --> 00:06:54.300
+Toutes les transitions : chaque flèche valide est empruntée,
+
+00:06:54.300 --> 00:06:57.060
+et chaque transition interdite est tentée.
+
+00:06:57.060 --> 00:07:00.520
+Pour un logiciel critique, ce devrait être un minimum.
+
+00:07:00.520 --> 00:07:02.720
+Le plus fort garantit les plus faibles,
+
+00:07:02.720 --> 00:07:05.550
+jamais l'inverse. C'est une question classique.
+
+00:07:06.550 --> 00:07:09.600
+Combien de tests faut-il pour notre note de frais ?
+
+00:07:09.600 --> 00:07:12.760
+Moins que tu ne le penses, puis plus que tu ne le penses.
+
+00:07:12.760 --> 00:07:15.800
+Pour les transitions valides, un seul test suffit,
+
+00:07:15.800 --> 00:07:17.460
+car il peut enchaîner les flèches.
+
+00:07:18.060 --> 00:07:21.140
+Il soumet la note, la fait rejeter, la corrige,
+
+00:07:21.140 --> 00:07:23.580
+la soumet de nouveau, puis la fait approuver.
+
+00:07:23.580 --> 00:07:26.635
+Les quatre flèches y passent, et les quatre états aussi.
+
+00:07:27.235 --> 00:07:30.740
+Pour les interdites, on fait un test par case vide.
+
+00:07:30.740 --> 00:07:33.180
+Si l'on en mettait deux dans le même test,
+
+00:07:33.180 --> 00:07:35.214
+la première pourrait masquer la seconde.
+
+00:07:35.814 --> 00:07:38.260
+Un plus douze, cela fait treize tests.
+
+00:07:38.260 --> 00:07:41.444
+Heureusement, une petite boucle dans le code peut les générer.
+
+00:07:42.444 --> 00:07:46.580
+Voici cette boucle, extraite de la solution du deuxième TP.
+
+00:07:46.580 --> 00:07:49.510
+Tu n'as pas besoin de tout retenir, suis seulement l'idée.
+
+00:07:50.110 --> 00:07:52.380
+On parcourt chaque état et chaque événement,
+
+00:07:52.380 --> 00:07:54.920
+et on saute les quatre couples valides.
+
+00:07:54.920 --> 00:07:58.159
+On crée une note neuve, puis on l'amène dans l'état voulu.
+
+00:07:58.759 --> 00:08:02.380
+On tente l'événement interdit, et on exige un refus.
+
+00:08:02.380 --> 00:08:05.140
+Enfin, on vérifie que l'état n'a pas bougé.
+
+00:08:05.140 --> 00:08:08.412
+Un refus qui change quand même la donnée serait aussi un défaut.
+
+00:08:09.412 --> 00:08:13.380
+Dans le deuxième TP, une boucle essaie les douze cases vides.
+
+00:08:13.380 --> 00:08:16.000
+Voici le résultat, un peu raccourci.
+
+00:08:16.000 --> 00:08:19.400
+Le programme a accepté d'approuver une note déjà rejetée.
+
+00:08:19.400 --> 00:08:22.156
+L'état et l'événement sont écrits dans le message.
+
+00:08:22.756 --> 00:08:26.440
+Le test attendait un refus, et ce refus n'est pas venu.
+
+00:08:26.440 --> 00:08:29.300
+Le parcours normal, lui, passait au vert.
+
+00:08:29.300 --> 00:08:33.260
+Un utilisateur aurait donc pu faire payer une dépense refusée.
+
+00:08:33.260 --> 00:08:36.405
+C'est pour cela que l'on teste aussi ce qui ne doit pas arriver.
+
+00:08:37.405 --> 00:08:39.600
+À toi. Nous gardons la note de frais.
+
+00:08:39.600 --> 00:08:42.060
+L'équipe a joué un seul test : soumettre,
+
+00:08:42.060 --> 00:08:43.178
+puis approuver.
+
+00:08:43.778 --> 00:08:47.780
+Calcule la couverture des états, puis celle des transitions valides,
+
+00:08:47.780 --> 00:08:50.057
+puis celle de toutes les transitions.
+
+00:08:50.057 --> 00:08:53.754
+Rappel : quatre états, quatre transitions valides, seize cases.
+
+00:08:54.354 --> 00:08:57.235
+Mets la vidéo en pause et pose les trois divisions.
+
+00:09:02.235 --> 00:09:05.097
+Le test visite brouillon, soumise et approuvée.
+
+00:09:05.097 --> 00:09:07.940
+Trois états sur quatre, soixante-quinze pour cent.
+
+00:09:07.940 --> 00:09:10.581
+N'oublie pas l'état de départ, il compte.
+
+00:09:11.181 --> 00:09:13.274
+Il emprunte deux flèches sur quatre.
+
+00:09:13.274 --> 00:09:16.360
+Cinquante pour cent. Sur l'ensemble des seize cases,
+
+00:09:16.360 --> 00:09:19.260
+il n'en exerce que deux. Douze virgule cinq pour cent.
+
+00:09:19.260 --> 00:09:22.580
+Le même test paraît donc bon ou faible selon le critère.
+
+00:09:22.580 --> 00:09:24.780
+Quand quelqu'un t'annonce une couverture,
+
+00:09:24.780 --> 00:09:27.357
+demande toujours : la couverture de quoi ?
+
+00:09:28.357 --> 00:09:30.910
+Résumons. Si des conditions se combinent,
+
+00:09:30.910 --> 00:09:33.920
+construis une table. Avec trois conditions,
+
+00:09:33.920 --> 00:09:37.473
+tu pars de huit règles, puis tu réduis et tu vérifies le compte.
+
+00:09:38.073 --> 00:09:41.020
+Si le résultat dépend de ce qui s'est passé avant,
+
+00:09:41.020 --> 00:09:41.981
+dessine les états.
+
+00:09:42.581 --> 00:09:46.740
+La couverture d'une table ne compte que les colonnes possibles.
+
+00:09:46.740 --> 00:09:50.682
+Cherche donc les combinaisons impossibles avant de faire ta division.
+
+00:09:51.282 --> 00:09:54.620
+Et pour les états, distingue bien les trois critères.
+
+00:09:54.620 --> 00:09:58.240
+Jusqu'ici, nous n'avons jamais eu besoin de lire le code.
+
+00:09:58.240 --> 00:10:00.820
+Dans le prochain module, on ouvre la boîte :
+
+00:10:00.820 --> 00:10:03.724
+couverture des instructions et couverture des branches.

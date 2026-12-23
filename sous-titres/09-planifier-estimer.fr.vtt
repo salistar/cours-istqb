@@ -1,0 +1,610 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.260
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.260 --> 00:00:06.200
+Combien de temps faut-il pour tester ?
+
+00:00:06.200 --> 00:00:08.800
+Par quoi commence-t-on ? Et quand peut-on s'arrêter ?
+
+00:00:08.800 --> 00:00:11.440
+Un responsable te posera ces trois questions.
+
+00:00:11.440 --> 00:00:13.700
+Ce module te donne des réponses calculées,
+
+00:00:13.700 --> 00:00:16.613
+et prépare le chapitre cinq, qui vaut neuf points.
+
+00:00:17.613 --> 00:00:21.060
+Un plan de test est d'abord une occasion de réfléchir.
+
+00:00:21.060 --> 00:00:24.068
+Qu'est-ce qu'on teste, qu'est-ce qu'on ne teste pas, et pourquoi ?
+
+00:00:24.668 --> 00:00:27.300
+C'est aussi un outil de communication.
+
+00:00:27.300 --> 00:00:29.440
+Il montre à tout le monde l'approche choisie,
+
+00:00:29.440 --> 00:00:33.771
+et il explique les écarts avec la politique de test de l'entreprise.
+
+00:00:34.371 --> 00:00:37.320
+La longueur n'est pas un signe de qualité.
+
+00:00:37.320 --> 00:00:41.900
+Un plan de deux pages que chacun a lu vaut mieux qu'un document de soixante pages que
+
+00:00:41.900 --> 00:00:42.968
+personne n'ouvre.
+
+00:00:43.968 --> 00:00:45.732
+Que trouve-t-on dans un plan ?
+
+00:00:45.732 --> 00:00:48.480
+Retiens cinq blocs plutôt qu'une longue liste.
+
+00:00:48.480 --> 00:00:52.106
+Le contexte dit ce que l'on teste et à partir de quels documents.
+
+00:00:52.706 --> 00:00:55.160
+Les hypothèses méritent d'être écrites.
+
+00:00:55.160 --> 00:00:58.140
+Par exemple : l'environnement sera prêt lundi.
+
+00:00:58.140 --> 00:01:00.260
+Si c'est faux, tout le calendrier bouge,
+
+00:01:00.260 --> 00:01:02.154
+et personne ne sera surpris.
+
+00:01:02.754 --> 00:01:04.580
+Les risques guident les choix.
+
+00:01:04.580 --> 00:01:06.633
+Nous les étudierons dans le prochain module.
+
+00:01:07.233 --> 00:01:10.620
+L'approche décrit comment on teste, avec quelles données,
+
+00:01:10.620 --> 00:01:13.599
+quelle indépendance et quels critères d'entrée et de sortie.
+
+00:01:14.199 --> 00:01:16.340
+Et le calendrier indique qui fait quoi,
+
+00:01:16.340 --> 00:01:20.841
+et quand. Prévois un peu de marge pour rejouer les tests après les corrections.
+
+00:01:21.841 --> 00:01:24.280
+En agile, on planifie à deux échelles,
+
+00:01:24.280 --> 00:01:27.300
+et le testeur apporte quelque chose aux deux.
+
+00:01:27.300 --> 00:01:32.320
+Pour une version de plusieurs mois, il aide à écrire des stories et des critères testables,
+
+00:01:32.320 --> 00:01:36.098
+il signale les risques et il donne un ordre de grandeur de l'effort.
+
+00:01:36.698 --> 00:01:40.400
+Pour une itération de deux semaines, il entre dans le détail.
+
+00:01:40.400 --> 00:01:43.740
+Quelles données faut-il ? Quels aspects non fonctionnels ?
+
+00:01:43.740 --> 00:01:45.346
+Combien d'heures pour chaque tâche ?
+
+00:01:46.346 --> 00:01:50.360
+Deux listes reviennent à l'examen, et elles sont faciles à mélanger.
+
+00:01:50.360 --> 00:01:53.220
+Les critères d'entrée évitent de commencer trop tôt.
+
+00:01:53.220 --> 00:01:57.369
+Un test de fumée est un contrôle rapide des fonctions vitales.
+
+00:01:57.369 --> 00:02:00.420
+S'il échoue, il est inutile de lancer trois jours de tests.
+
+00:02:00.420 --> 00:02:03.447
+En agile, on parle de Definition of Ready.
+
+00:02:04.047 --> 00:02:07.380
+Les critères de sortie évitent de s'arrêter au hasard.
+
+00:02:07.380 --> 00:02:10.700
+En agile, on parle de Definition of Done.
+
+00:02:10.700 --> 00:02:13.100
+Et si le budget est épuisé avant la fin ?
+
+00:02:13.100 --> 00:02:18.000
+On peut s'arrêter, à une condition : les parties prenantes ont examiné les risques restants,
+
+00:02:18.000 --> 00:02:19.381
+et elles les acceptent.
+
+00:02:20.381 --> 00:02:24.320
+Une estimation est une prévision avec une erreur possible.
+
+00:02:24.320 --> 00:02:27.400
+Le programme cite quatre techniques, en deux groupes.
+
+00:02:27.400 --> 00:02:29.820
+Le premier groupe utilise des mesures.
+
+00:02:29.820 --> 00:02:31.980
+Les ratios viennent des anciens projets.
+
+00:02:31.980 --> 00:02:34.266
+L'extrapolation vient du projet en cours.
+
+00:02:34.866 --> 00:02:38.707
+Le second groupe utilise l'avis de personnes expérimentées.
+
+00:02:38.707 --> 00:02:41.500
+Wideband Delphi cherche un accord.
+
+00:02:41.500 --> 00:02:44.659
+L'estimation à trois points tient compte de l'incertitude.
+
+00:02:45.259 --> 00:02:47.740
+Dans tous les cas, découpe le travail.
+
+00:02:47.740 --> 00:02:50.660
+Dix petites tâches s'estiment mieux qu'une seule grosse.
+
+00:02:50.660 --> 00:02:52.958
+Voyons maintenant les calculs, un par un.
+
+00:02:53.958 --> 00:02:56.420
+Commençons par les deux calculs simples.
+
+00:02:56.420 --> 00:02:59.360
+Dans l'ancien projet, pour cinq jours de développement,
+
+00:02:59.360 --> 00:03:01.100
+il a fallu deux jours de test.
+
+00:03:01.100 --> 00:03:02.916
+Le ratio est de cinq pour deux.
+
+00:03:03.516 --> 00:03:07.620
+Le nouveau projet demande deux cent cinquante jours de développement.
+
+00:03:07.620 --> 00:03:10.140
+On suppose que les deux projets se ressemblent,
+
+00:03:10.140 --> 00:03:11.901
+sinon le ratio ne vaut rien.
+
+00:03:12.501 --> 00:03:15.621
+Deux cent cinquante divisé par cinq donne cinquante.
+
+00:03:15.621 --> 00:03:18.300
+Fois deux, cela fait cent jours de test.
+
+00:03:18.300 --> 00:03:21.624
+Vérifie le sens : on doit trouver moins que le développement.
+
+00:03:22.224 --> 00:03:25.037
+L'extrapolation regarde les dernières itérations.
+
+00:03:25.037 --> 00:03:28.520
+Trente-deux, trente-six et quarante heures de test.
+
+00:03:28.520 --> 00:03:31.400
+La moyenne donne trente-six heures pour la prochaine.
+
+00:03:31.400 --> 00:03:35.400
+Mais regarde la tendance : elle monte de quatre heures à chaque fois.
+
+00:03:35.400 --> 00:03:37.023
+Dis-le quand tu annonces ton chiffre.
+
+00:03:38.023 --> 00:03:40.980
+Troisième technique, Wideband Delphi.
+
+00:03:40.980 --> 00:03:43.100
+Elle s'appuie sur un groupe d'experts.
+
+00:03:43.100 --> 00:03:45.360
+Chaque personne estime d'abord seule.
+
+00:03:45.360 --> 00:03:49.200
+C'est essentiel, sinon tout le monde s'aligne sur le premier qui parle,
+
+00:03:49.200 --> 00:03:50.374
+ou sur le chef.
+
+00:03:50.974 --> 00:03:52.900
+On montre ensuite les chiffres.
+
+00:03:52.900 --> 00:03:55.240
+L'une dit trois jours, l'autre dit dix.
+
+00:03:55.240 --> 00:03:57.060
+On leur demande d'expliquer.
+
+00:03:57.060 --> 00:04:00.377
+Souvent, l'un des deux a vu une difficulté que l'autre ignorait.
+
+00:04:00.977 --> 00:04:03.640
+On recommence, et les chiffres se rapprochent.
+
+00:04:03.640 --> 00:04:07.744
+On s'arrête quand le groupe est d'accord sur une valeur qu'il peut défendre.
+
+00:04:08.344 --> 00:04:12.340
+Le Planning Poker, courant en agile, en est une variante.
+
+00:04:12.340 --> 00:04:14.400
+Les cartes sont retournées en même temps,
+
+00:04:14.400 --> 00:04:16.797
+pour protéger l'indépendance de chacun.
+
+00:04:17.797 --> 00:04:21.920
+Quatrième technique, celle que l'on te demandera sûrement de calculer.
+
+00:04:21.920 --> 00:04:24.280
+Tu demandes trois valeurs à un expert.
+
+00:04:24.280 --> 00:04:26.720
+Si tout va bien, la valeur la plus probable,
+
+00:04:26.720 --> 00:04:28.349
+et si tout va mal.
+
+00:04:28.949 --> 00:04:31.940
+On additionne l'optimiste, quatre fois la probable,
+
+00:04:31.940 --> 00:04:35.480
+et la pessimiste. Puis on divise par six.
+
+00:04:35.480 --> 00:04:38.963
+La valeur probable compte donc quatre fois plus que les autres.
+
+00:04:39.563 --> 00:04:43.474
+L'écart est la différence entre la pessimiste et l'optimiste,
+
+00:04:43.474 --> 00:04:44.483
+divisée par six.
+
+00:04:45.083 --> 00:04:47.584
+Avec huit, quatorze et trente-deux heures :
+
+00:04:47.584 --> 00:04:49.660
+huit plus cinquante-six plus trente-deux,
+
+00:04:49.660 --> 00:04:51.360
+cela fait quatre-vingt-seize.
+
+00:04:51.360 --> 00:04:53.540
+Divisé par six, on trouve seize heures.
+
+00:04:53.540 --> 00:04:56.200
+L'écart : vingt-quatre divisé par six,
+
+00:04:56.200 --> 00:04:59.123
+soit quatre. On annonce entre douze et vingt heures.
+
+00:05:00.123 --> 00:05:03.368
+À toi. Un expert donne quatre jours s'il est optimiste,
+
+00:05:03.368 --> 00:05:07.360
+sept jours en valeur probable, et seize jours s'il est pessimiste.
+
+00:05:07.360 --> 00:05:09.686
+Quelle est l'estimation, avec son écart ?
+
+00:05:09.686 --> 00:05:12.120
+Neuf et deux, huit et deux, huit et quatre,
+
+00:05:12.120 --> 00:05:13.221
+ou sept et deux ?
+
+00:05:13.821 --> 00:05:16.180
+Écris les deux formules, puis calcule.
+
+00:05:16.180 --> 00:05:17.948
+Commence par quatre fois sept.
+
+00:05:24.548 --> 00:05:28.180
+Réponse B. Quatre plus vingt-huit plus seize font quarante-huit,
+
+00:05:28.180 --> 00:05:30.300
+divisé par six, donc huit.
+
+00:05:30.300 --> 00:05:32.600
+L'écart vaut douze sur six, donc deux.
+
+00:05:32.600 --> 00:05:35.520
+La réponse A fait la moyenne simple des trois valeurs.
+
+00:05:35.520 --> 00:05:38.947
+La C se trompe d'écart. La D oublie les deux extrêmes.
+
+00:05:39.947 --> 00:05:43.500
+Tu as cinquante tests, et peut-être pas le temps de tout jouer.
+
+00:05:43.500 --> 00:05:46.087
+L'ordre devient une décision importante.
+
+00:05:46.087 --> 00:05:47.940
+Trois stratégies existent.
+
+00:05:47.940 --> 00:05:52.227
+Par le risque : on commence par ce qui ferait le plus de mal en cas de défaut.
+
+00:05:52.827 --> 00:05:57.240
+Par la couverture : on commence par le test qui couvre le plus d'éléments.
+
+00:05:57.240 --> 00:06:00.040
+Une variante, la couverture additionnelle,
+
+00:06:00.040 --> 00:06:02.940
+choisit ensuite celui qui ajoute le plus de nouveauté.
+
+00:06:03.540 --> 00:06:07.817
+Par les exigences : on suit les priorités données par les parties prenantes.
+
+00:06:08.417 --> 00:06:11.200
+Et une règle passe avant toutes les autres.
+
+00:06:11.200 --> 00:06:14.000
+Si un test important a besoin d'un autre test,
+
+00:06:14.000 --> 00:06:17.089
+moins important, il faut jouer ce dernier d'abord.
+
+00:06:18.089 --> 00:06:21.440
+Calculons un ordre par couverture additionnelle.
+
+00:06:21.440 --> 00:06:23.980
+Nous avons dix exigences et cinq tests.
+
+00:06:23.980 --> 00:06:28.314
+À chaque tour, on demande : lequel ajoute le plus d'exigences nouvelles ?
+
+00:06:28.914 --> 00:06:31.520
+Premier tour. Le test deux en couvre six,
+
+00:06:31.520 --> 00:06:33.800
+c'est le maximum. Il passe en premier.
+
+00:06:33.800 --> 00:06:36.366
+Deuxième tour. Le test trois ajoute un,
+
+00:06:36.366 --> 00:06:38.700
+deux et neuf, donc trois nouvelles.
+
+00:06:38.700 --> 00:06:40.554
+Le test un n'en ajoute que deux.
+
+00:06:41.154 --> 00:06:43.420
+Troisième tour. Il ne manque que la dix,
+
+00:06:43.420 --> 00:06:45.647
+et seul le test quatre la couvre.
+
+00:06:45.647 --> 00:06:47.444
+Cent pour cent en trois tests.
+
+00:06:48.044 --> 00:06:50.360
+Les deux autres n'ajoutent plus rien.
+
+00:06:50.360 --> 00:06:52.820
+On les jouera à la fin, s'il reste du temps.
+
+00:06:52.820 --> 00:06:57.160
+Au deuxième tour, le test un pouvait encore ajouter deux exigences,
+
+00:06:57.160 --> 00:06:59.080
+mais le test trois les a prises.
+
+00:06:59.080 --> 00:07:01.265
+Il faut donc recalculer à chaque tour.
+
+00:07:02.265 --> 00:07:05.960
+Gardons les mêmes tests, mais ordonnons-les par priorité.
+
+00:07:05.960 --> 00:07:09.400
+Un est la plus haute. La flèche indique une dépendance.
+
+00:07:09.400 --> 00:07:12.260
+Le test quatre est de priorité un et ne dépend de rien.
+
+00:07:12.260 --> 00:07:13.778
+On commence par lui.
+
+00:07:14.378 --> 00:07:17.360
+Le test deux est aussi de priorité un,
+
+00:07:17.360 --> 00:07:19.460
+mais il a besoin du test cinq.
+
+00:07:19.460 --> 00:07:22.928
+Peut-être que le test cinq crée le compte utilisé ensuite.
+
+00:07:23.529 --> 00:07:28.090
+Alors le cinq passe avant le deux, même si sa propre priorité est faible.
+
+00:07:28.090 --> 00:07:30.540
+Restent le test un, puis le test trois.
+
+00:07:30.540 --> 00:07:32.960
+L'ordre final est donc : quatre, cinq,
+
+00:07:32.960 --> 00:07:33.946
+deux, un, trois.
+
+00:07:34.946 --> 00:07:38.260
+Le quatrième TP te fait programmer ces calculs,
+
+00:07:38.260 --> 00:07:40.160
+ou les poser dans un tableur.
+
+00:07:40.160 --> 00:07:42.260
+Voici ce qu'affiche la solution.
+
+00:07:42.260 --> 00:07:45.179
+On retrouve nos seize heures, avec quatre heures d'écart.
+
+00:07:45.779 --> 00:07:49.041
+L'ordre par couverture commence bien par les tests deux,
+
+00:07:49.041 --> 00:07:54.840
+trois et quatre. Et l'ordre par priorité respecte la dépendance entre le cinq et le deux.
+
+00:07:54.840 --> 00:07:57.660
+Les autres lignes concernent les risques et les défauts,
+
+00:07:57.660 --> 00:07:59.514
+que nous verrons au prochain module.
+
+00:08:00.514 --> 00:08:03.220
+Comment répartir l'effort entre les niveaux ?
+
+00:08:03.220 --> 00:08:05.680
+La pyramide des tests donne une image simple.
+
+00:08:05.680 --> 00:08:09.100
+À la base, beaucoup de petits tests de composants.
+
+00:08:09.100 --> 00:08:11.980
+Ils sont rapides, isolés, et quand l'un échoue,
+
+00:08:11.980 --> 00:08:13.044
+on sait où chercher.
+
+00:08:13.644 --> 00:08:16.480
+Au milieu, des tests d'intégration et de services,
+
+00:08:16.480 --> 00:08:20.280
+moins nombreux. Au sommet, quelques tests de bout en bout.
+
+00:08:20.280 --> 00:08:23.620
+Ils traversent toute l'application, comme un utilisateur.
+
+00:08:23.620 --> 00:08:27.020
+Ils sont lents, et leur échec est plus difficile à expliquer.
+
+00:08:27.620 --> 00:08:30.500
+Quand une équipe n'a que des tests d'interface,
+
+00:08:30.500 --> 00:08:31.860
+sa pyramide est à l'envers.
+
+00:08:31.860 --> 00:08:36.693
+La suite devient lente et fragile, et plus personne ne lui fait confiance.
+
+00:08:37.693 --> 00:08:41.060
+Dernier outil de ce module, les quadrants de test.
+
+00:08:41.060 --> 00:08:44.880
+Ils croisent deux questions : le test parle-t-il au métier ou à la technique ?
+
+00:08:44.880 --> 00:08:48.260
+Et soutient-il l'équipe, ou critique-t-il le produit ?
+
+00:08:48.860 --> 00:08:51.700
+Le premier est technique et soutient l'équipe.
+
+00:08:51.700 --> 00:08:54.860
+On y met les tests de composants, automatisés.
+
+00:08:54.860 --> 00:08:57.840
+Le deuxième parle au métier et soutient l'équipe.
+
+00:08:57.840 --> 00:09:00.029
+Il vérifie les critères d'acceptation.
+
+00:09:00.629 --> 00:09:03.980
+Le troisième parle au métier et critique le produit :
+
+00:09:03.980 --> 00:09:08.680
+exploration, facilité d'usage, acceptation par les utilisateurs.
+
+00:09:08.680 --> 00:09:09.942
+Il est souvent manuel.
+
+00:09:10.542 --> 00:09:13.660
+Le quatrième est technique et critique le produit :
+
+00:09:13.660 --> 00:09:17.720
+fumée, charge, sécurité. Retiens qu'un et quatre sont techniques,
+
+00:09:17.720 --> 00:09:18.945
+deux et trois sont métier.
+
+00:09:19.945 --> 00:09:22.120
+Trois petits calculs pour finir.
+
+00:09:22.120 --> 00:09:25.501
+Un : optimiste dix, probable treize, pessimiste vingt-deux.
+
+00:09:25.501 --> 00:09:29.500
+Deux : le ratio entre le code et le test est de quatre pour trois,
+
+00:09:29.500 --> 00:09:32.131
+et l'on prévoit cent soixante jours de code.
+
+00:09:32.731 --> 00:09:35.590
+Trois : les dernières itérations ont demandé vingt,
+
+00:09:35.590 --> 00:09:37.360
+vingt-six et vingt-trois heures.
+
+00:09:37.360 --> 00:09:38.833
+Combien pour la suivante ?
+
+00:09:39.433 --> 00:09:42.020
+Mets la vidéo en pause, et prends trois minutes,
+
+00:09:42.020 --> 00:09:43.133
+comme à l'examen.
+
+00:09:48.133 --> 00:09:52.380
+Premier calcul : dix plus cinquante-deux plus vingt-deux donnent quatre-vingt-quatre.
+
+00:09:52.380 --> 00:09:56.600
+Divisé par six, quatorze. L'écart vaut douze sur six, soit deux.
+
+00:09:57.200 --> 00:10:00.840
+Deuxième : cent soixante divisé par quatre donne quarante.
+
+00:10:00.840 --> 00:10:03.131
+Fois trois, cent vingt jours de test.
+
+00:10:03.731 --> 00:10:06.740
+Troisième : on additionne les trois itérations,
+
+00:10:06.740 --> 00:10:08.380
+ce qui donne soixante-neuf.
+
+00:10:08.380 --> 00:10:12.267
+Divisé par trois, on prévoit vingt-trois heures pour la suivante.
+
+00:10:12.867 --> 00:10:17.060
+Retiens l'essentiel : on commence quand les critères d'entrée sont remplis,
+
+00:10:17.060 --> 00:10:19.080
+on finit quand les critères de sortie le sont,
+
+00:10:19.080 --> 00:10:23.360
+et on ordonne selon le risque, la couverture ou les exigences.
+
+00:10:23.360 --> 00:10:26.460
+Le risque, justement, est le cœur du module suivant,
+
+00:10:26.460 --> 00:10:28.709
+avec le suivi et les rapports de défaut.

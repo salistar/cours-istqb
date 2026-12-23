@@ -1,0 +1,589 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:06.900
+Bienvenue dans ce cours vidéo de préparation à la certification ISTQB Foundation.
+
+00:00:06.900 --> 00:00:10.100
+En douze modules, tu vas apprendre le vocabulaire,
+
+00:00:10.100 --> 00:00:13.120
+les techniques et les calculs dont tu as besoin pour l'examen,
+
+00:00:13.120 --> 00:00:15.080
+et surtout pour ton travail.
+
+00:00:16.080 --> 00:00:19.340
+Je suis Idriss Kriouile, ingénieur QA senior,
+
+00:00:19.340 --> 00:00:23.960
+spécialisé en automatisation des tests et en qualité dans la CI/CD.
+
+00:00:23.960 --> 00:00:27.466
+Je suis aujourd'hui Tech Lead Automation et QA chez ALTEN.
+
+00:00:28.066 --> 00:00:30.920
+J'ai plus de huit ans d'expérience, dans la banque,
+
+00:00:30.920 --> 00:00:34.400
+la monétique, l'ERP industriel et le retail.
+
+00:00:34.400 --> 00:00:37.920
+J'ai encadré huit ingénieurs et formé plus de vingt collègues,
+
+00:00:37.920 --> 00:00:42.563
+et un vocabulaire de test commun est la première chose dont une équipe a besoin.
+
+00:00:43.563 --> 00:00:45.820
+Un mot sur le contrat entre nous.
+
+00:00:45.820 --> 00:00:51.240
+L'ISTQB est l'organisme international qui publie le programme et le glossaire du test
+
+00:00:51.240 --> 00:00:55.183
+logiciel. Son programme officiel s'appelle un syllabus.
+
+00:00:55.783 --> 00:00:58.540
+Nous allons suivre les six chapitres de ce programme,
+
+00:00:58.540 --> 00:01:02.920
+dans le même ordre, avec mes propres mots et mes propres exemples.
+
+00:01:03.520 --> 00:01:06.960
+À chaque technique, je pose le calcul étape par étape,
+
+00:01:06.960 --> 00:01:08.860
+puis je te donne un exercice.
+
+00:01:08.860 --> 00:01:11.562
+Prends une feuille et un crayon, tu en auras besoin.
+
+00:01:12.162 --> 00:01:15.960
+Les travaux pratiques demandent seulement Python et un tableur.
+
+00:01:15.960 --> 00:01:18.020
+Tu y trouveras des défauts cachés exprès,
+
+00:01:18.020 --> 00:01:19.902
+que tes tests devront révéler.
+
+00:01:20.502 --> 00:01:23.400
+Ce cours est indépendant. Il n'est pas accrédité,
+
+00:01:23.400 --> 00:01:25.920
+et toutes les questions sont inventées.
+
+00:01:25.920 --> 00:01:29.260
+Lis donc aussi le syllabus officiel, qui est gratuit :
+
+00:01:29.260 --> 00:01:30.691
+l'examen reprend ses mots.
+
+00:01:31.691 --> 00:01:37.240
+Voyons d'abord la cible. CTFL veut dire Certified Tester Foundation Level,
+
+00:01:37.240 --> 00:01:40.120
+le premier niveau de la certification.
+
+00:01:40.120 --> 00:01:43.260
+L'examen compte quarante questions à choix multiples.
+
+00:01:43.260 --> 00:01:44.787
+Chaque question vaut un point.
+
+00:01:45.387 --> 00:01:47.640
+Il faut vingt-six points pour réussir,
+
+00:01:47.640 --> 00:01:49.300
+c'est-à-dire soixante-cinq pour cent.
+
+00:01:49.300 --> 00:01:51.420
+Tu as donc droit à quatorze erreurs.
+
+00:01:51.420 --> 00:01:53.700
+Tu disposes de soixante minutes.
+
+00:01:53.700 --> 00:01:57.620
+Si tu passes l'examen dans une langue qui n'est pas ta langue maternelle,
+
+00:01:57.620 --> 00:01:59.658
+tu as droit à un quart de temps en plus,
+
+00:01:59.658 --> 00:02:01.237
+soit soixante-quinze minutes.
+
+00:02:01.837 --> 00:02:05.140
+Les règles publiées ne prévoient aucun point négatif.
+
+00:02:05.140 --> 00:02:07.422
+Ne laisse donc jamais une question vide.
+
+00:02:08.422 --> 00:02:11.780
+Les quarante questions ne sont pas réparties également.
+
+00:02:11.780 --> 00:02:14.240
+Le chapitre quatre, la conception des tests,
+
+00:02:14.240 --> 00:02:17.700
+en apporte onze. Le chapitre cinq, la gestion,
+
+00:02:17.700 --> 00:02:18.978
+en apporte neuf.
+
+00:02:19.578 --> 00:02:23.860
+À eux deux, ils donnent la moitié des points et toutes les questions de calcul.
+
+00:02:23.860 --> 00:02:27.300
+C'est pour cela que nous leur consacrerons six modules sur douze.
+
+00:02:27.900 --> 00:02:31.240
+Mais regarde aussi le chapitre un : huit questions,
+
+00:02:31.240 --> 00:02:36.140
+presque sans calcul. Le module que tu suis en ce moment et le suivant valent donc un
+
+00:02:36.140 --> 00:02:37.410
+cinquième de l'examen.
+
+00:02:38.410 --> 00:02:41.105
+Chaque question a un niveau de connaissance,
+
+00:02:41.105 --> 00:02:43.940
+noté par la lettre K. K un : te souvenir.
+
+00:02:43.940 --> 00:02:46.256
+On te demande de reconnaître une définition.
+
+00:02:46.856 --> 00:02:49.920
+K deux : comprendre. On te demande de comparer,
+
+00:02:49.920 --> 00:02:51.520
+de classer ou d'expliquer.
+
+00:02:51.520 --> 00:02:54.478
+C'est le plus gros du lot, avec vingt-quatre questions.
+
+00:02:55.078 --> 00:02:57.780
+K trois : appliquer. On te donne un petit cas,
+
+00:02:57.780 --> 00:03:01.320
+et tu calcules. Compte environ trois minutes pour chacune,
+
+00:03:01.320 --> 00:03:03.263
+contre une minute pour les autres.
+
+00:03:04.263 --> 00:03:07.100
+Entrons dans le sujet. Que veut dire tester ?
+
+00:03:07.100 --> 00:03:10.680
+Beaucoup de gens répondent : cliquer partout pour voir si ça casse.
+
+00:03:10.680 --> 00:03:11.730
+C'est trop étroit.
+
+00:03:12.330 --> 00:03:14.960
+Le test est un ensemble d'activités.
+
+00:03:14.960 --> 00:03:17.700
+On y planifie, on analyse, on conçoit,
+
+00:03:17.700 --> 00:03:19.580
+on exécute, on communique.
+
+00:03:19.580 --> 00:03:21.398
+L'exécution n'en est qu'une partie.
+
+00:03:21.998 --> 00:03:24.280
+Il existe deux grandes familles.
+
+00:03:24.280 --> 00:03:27.240
+Le test dynamique fait tourner le logiciel.
+
+00:03:27.240 --> 00:03:30.280
+Le test statique examine un document ou du code,
+
+00:03:30.280 --> 00:03:34.020
+sans rien exécuter. Garde bien cette distinction,
+
+00:03:34.020 --> 00:03:35.685
+elle reviendra dans tout le cours.
+
+00:03:36.685 --> 00:03:38.940
+Quels sont les objectifs du test ?
+
+00:03:38.940 --> 00:03:42.860
+Il y en a plusieurs, et leur importance dépend du contexte.
+
+00:03:42.860 --> 00:03:47.060
+Le premier est évident : trouver des défauts avant les utilisateurs.
+
+00:03:47.060 --> 00:03:49.759
+C'est surtout l'objectif des tests de composants.
+
+00:03:50.359 --> 00:03:54.900
+Le deuxième est de vérifier que le produit respecte ce qui était demandé,
+
+00:03:54.900 --> 00:03:57.607
+y compris un contrat, une loi ou une norme.
+
+00:03:58.207 --> 00:04:01.080
+Le troisième est de réduire le risque.
+
+00:04:01.080 --> 00:04:05.011
+Une panne sur un paiement coûte plus cher qu'une faute d'orthographe dans l'aide.
+
+00:04:05.611 --> 00:04:08.660
+Le dernier est souvent oublié : informer.
+
+00:04:08.660 --> 00:04:11.240
+Le testeur ne décide pas seul de livrer.
+
+00:04:11.240 --> 00:04:14.444
+Il donne aux responsables des faits clairs pour qu'ils décident.
+
+00:04:15.444 --> 00:04:18.720
+Le test répond à deux questions différentes.
+
+00:04:18.720 --> 00:04:21.060
+La première est la vérification.
+
+00:04:21.060 --> 00:04:24.220
+Le système respecte-t-il les exigences écrites ?
+
+00:04:24.220 --> 00:04:26.612
+On compare le produit à sa spécification.
+
+00:04:27.212 --> 00:04:29.380
+La seconde est la validation.
+
+00:04:29.380 --> 00:04:32.600
+Le système répond-il au besoin réel des utilisateurs,
+
+00:04:32.600 --> 00:04:34.530
+dans leur environnement de travail ?
+
+00:04:34.530 --> 00:04:38.440
+Prends un formulaire qui demande un numéro de fax obligatoire,
+
+00:04:38.440 --> 00:04:40.500
+comme prévu dans la spécification.
+
+00:04:40.500 --> 00:04:44.460
+La vérification réussit. Mais si plus aucun client n'a de fax,
+
+00:04:44.460 --> 00:04:45.538
+la validation échoue.
+
+00:04:46.538 --> 00:04:49.060
+Autre confusion fréquente à l'examen :
+
+00:04:49.060 --> 00:04:53.460
+le test et le débogage. Le test montre qu'il y a un problème.
+
+00:04:53.460 --> 00:04:56.320
+Un test dynamique provoque une défaillance.
+
+00:04:56.320 --> 00:04:59.011
+Un test statique trouve directement le défaut.
+
+00:04:59.611 --> 00:05:01.920
+Le débogage commence ensuite.
+
+00:05:01.920 --> 00:05:04.720
+On reproduit le problème, on cherche sa cause,
+
+00:05:04.720 --> 00:05:07.946
+puis on la supprime. C'est une activité de développement.
+
+00:05:08.546 --> 00:05:13.625
+Enfin, le test revient. Un test de confirmation vérifie que la correction marche.
+
+00:05:13.625 --> 00:05:16.380
+Retiens donc l'ordre : tester, déboguer,
+
+00:05:16.380 --> 00:05:17.590
+puis tester de nouveau.
+
+00:05:18.590 --> 00:05:21.800
+Voici le schéma le plus important de ce module.
+
+00:05:21.800 --> 00:05:24.000
+Quatre mots que le langage courant mélange,
+
+00:05:24.000 --> 00:05:25.790
+et que l'examen sépare.
+
+00:05:26.390 --> 00:05:28.800
+L'erreur est humaine. Quelqu'un se trompe,
+
+00:05:28.800 --> 00:05:32.300
+par fatigue, par manque de temps ou parce qu'il a mal compris.
+
+00:05:32.300 --> 00:05:34.000
+L'erreur produit un défaut.
+
+00:05:34.000 --> 00:05:36.820
+Le défaut se trouve dans un produit : du code,
+
+00:05:36.820 --> 00:05:41.314
+mais aussi une exigence, un script de test ou un fichier de configuration.
+
+00:05:41.914 --> 00:05:45.760
+Si le code défectueux est exécuté dans les bonnes conditions,
+
+00:05:45.760 --> 00:05:49.080
+une défaillance apparaît. C'est ce que l'on observe :
+
+00:05:49.080 --> 00:05:51.714
+un mauvais montant, un écran blanc, un arrêt.
+
+00:05:52.314 --> 00:05:55.180
+La cause racine explique pourquoi l'erreur a eu lieu.
+
+00:05:55.180 --> 00:05:58.740
+La traiter évite que des problèmes semblables reviennent.
+
+00:05:58.740 --> 00:06:02.440
+Attention, une défaillance peut aussi venir de l'environnement.
+
+00:06:02.440 --> 00:06:06.660
+Un champ magnétique ou un rayonnement peut perturber un composant électronique,
+
+00:06:06.660 --> 00:06:08.619
+sans aucun défaut dans le code.
+
+00:06:09.619 --> 00:06:14.500
+Prenons un cas d'école. Une boutique promet une remise à partir de mille dirhams.
+
+00:06:14.500 --> 00:06:16.340
+L'analyste lit trop vite et comprend :
+
+00:06:16.340 --> 00:06:19.060
+plus de mille dirhams. C'est l'erreur,
+
+00:06:19.060 --> 00:06:20.125
+elle est dans sa tête.
+
+00:06:20.726 --> 00:06:23.780
+Le code contient alors une comparaison stricte,
+
+00:06:23.780 --> 00:06:26.160
+plus grand que mille. C'est le défaut.
+
+00:06:26.160 --> 00:06:28.336
+Il est là même si personne ne s'en sert.
+
+00:06:28.936 --> 00:06:33.640
+Un client commande pour mille dirhams exactement et ne reçoit pas sa remise.
+
+00:06:33.640 --> 00:06:36.500
+C'est la défaillance. Avec mille un dirhams,
+
+00:06:36.500 --> 00:06:37.608
+on n'aurait rien vu.
+
+00:06:38.208 --> 00:06:42.880
+Et la cause racine ? Les exigences ne donnaient aucun exemple chiffré.
+
+00:06:42.880 --> 00:06:45.480
+Si l'équipe ajoute des exemples partout,
+
+00:06:45.480 --> 00:06:47.681
+elle évitera d'autres défauts du même genre.
+
+00:06:48.681 --> 00:06:50.460
+Première question d'entraînement.
+
+00:06:50.460 --> 00:06:54.000
+Une application affiche un solde négatif au lieu de zéro.
+
+00:06:54.000 --> 00:06:57.080
+Que voit l'utilisateur : une erreur, un défaut,
+
+00:06:57.080 --> 00:06:59.053
+une défaillance ou une cause racine ?
+
+00:06:59.653 --> 00:07:03.640
+Réfléchis quelques secondes, et demande-toi où se trouve chaque chose.
+
+00:07:10.240 --> 00:07:12.920
+La bonne réponse est la C, une défaillance,
+
+00:07:12.920 --> 00:07:15.340
+car c'est un comportement observé.
+
+00:07:15.340 --> 00:07:17.100
+L'erreur est chez une personne.
+
+00:07:17.100 --> 00:07:20.880
+Le défaut est dans le code, l'utilisateur ne le voit pas.
+
+00:07:20.880 --> 00:07:23.716
+La cause racine est dans la situation de départ.
+
+00:07:24.716 --> 00:07:29.440
+L'ISTQB résume l'expérience du métier en sept principes.
+
+00:07:29.440 --> 00:07:33.260
+Il faut les comprendre assez bien pour les reconnaître dans une histoire.
+
+00:07:33.260 --> 00:07:34.566
+Voici les quatre premiers.
+
+00:07:35.166 --> 00:07:37.720
+Un. Trouver des défauts prouve qu'il y en a.
+
+00:07:37.720 --> 00:07:39.680
+Ne rien trouver ne prouve rien.
+
+00:07:39.680 --> 00:07:43.302
+Dis donc que le risque a baissé, jamais que le logiciel est parfait.
+
+00:07:43.902 --> 00:07:45.757
+Deux. On ne peut pas tout tester.
+
+00:07:45.757 --> 00:07:49.480
+Dix champs avec dix valeurs chacun donnent dix milliards de combinaisons.
+
+00:07:49.480 --> 00:07:52.906
+Il faut choisir, avec des techniques et avec les risques.
+
+00:07:53.505 --> 00:07:58.260
+Trois. Un défaut retiré dans une exigence ne crée pas de défaut dans la conception,
+
+00:07:58.260 --> 00:08:01.548
+puis dans le code. Plus on teste tôt, moins on paie.
+
+00:08:02.148 --> 00:08:06.140
+Quatre. Un petit nombre de modules contient souvent la plupart des défauts.
+
+00:08:06.140 --> 00:08:09.994
+On observe où ils se concentrent, et on y met plus d'effort.
+
+00:08:10.994 --> 00:08:14.257
+Et voici les trois derniers, les plus souvent mal compris.
+
+00:08:14.257 --> 00:08:18.820
+Cinq. Les mêmes tests, répétés, trouvent de moins en moins de nouveaux défauts.
+
+00:08:18.820 --> 00:08:21.000
+Il faut renouveler les tests et les données.
+
+00:08:21.000 --> 00:08:24.280
+Attention : rejouer une suite de régression reste utile,
+
+00:08:24.280 --> 00:08:26.312
+car elle vérifie que rien n'a cassé.
+
+00:08:26.912 --> 00:08:31.060
+Six. On ne teste pas un jeu mobile comme un stimulateur cardiaque.
+
+00:08:31.060 --> 00:08:34.846
+Le risque, la loi, le délai et le métier changent l'approche.
+
+00:08:35.446 --> 00:08:39.800
+Sept. Un produit sans défaut connu, conforme à sa spécification,
+
+00:08:39.800 --> 00:08:42.540
+peut quand même échouer si personne n'en a besoin.
+
+00:08:42.540 --> 00:08:45.283
+Il faut aussi valider avec les utilisateurs.
+
+00:08:46.283 --> 00:08:50.980
+À toi de jouer. Je te donne quatre phrases entendues dans des équipes imaginaires.
+
+00:08:50.980 --> 00:08:53.664
+Pour chacune, trouve le principe concerné.
+
+00:08:54.264 --> 00:08:57.611
+Un : tous les tests passent, donc il n'y a plus de défaut.
+
+00:08:57.611 --> 00:09:01.298
+Deux : deux modules sur trente causent la plupart des incidents.
+
+00:09:01.298 --> 00:09:04.248
+Trois : la même suite n'a rien trouvé depuis un an.
+
+00:09:04.248 --> 00:09:07.822
+Quatre : on a livré la spécification, et personne ne s'en sert.
+
+00:09:08.422 --> 00:09:11.520
+Mets la vidéo en pause, écris tes quatre réponses,
+
+00:09:11.520 --> 00:09:13.070
+puis reviens pour la correction.
+
+00:09:18.070 --> 00:09:20.980
+La phrase un contredit le premier principe.
+
+00:09:20.980 --> 00:09:23.260
+Des tests qui passent donnent confiance,
+
+00:09:23.260 --> 00:09:25.120
+ils ne prouvent pas la perfection.
+
+00:09:25.120 --> 00:09:27.980
+La phrase deux illustre le regroupement des défauts.
+
+00:09:27.980 --> 00:09:30.420
+On concentre l'effort sur ces deux modules,
+
+00:09:30.420 --> 00:09:31.947
+sans abandonner les autres.
+
+00:09:32.547 --> 00:09:35.020
+La phrase trois parle de tests usés.
+
+00:09:35.020 --> 00:09:37.660
+On ajoute de nouvelles données et de nouveaux scénarios.
+
+00:09:37.660 --> 00:09:40.520
+La phrase quatre est le piège classique.
+
+00:09:40.520 --> 00:09:44.480
+On pense au premier principe, mais le problème n'est pas un défaut caché :
+
+00:09:44.480 --> 00:09:46.860
+c'est un produit conforme et inutile.
+
+00:09:46.860 --> 00:09:48.263
+C'est donc le septième.
+
+00:09:49.263 --> 00:09:52.340
+Résumons. L'examen compte quarante questions,
+
+00:09:52.340 --> 00:09:54.200
+il en faut vingt-six justes en une heure,
+
+00:09:54.200 --> 00:09:55.538
+et tu réponds à tout.
+
+00:09:56.138 --> 00:09:59.900
+Vérifier, c'est comparer le produit aux exigences écrites.
+
+00:09:59.900 --> 00:10:04.526
+Valider, c'est le comparer au besoin réel des personnes qui vont s'en servir.
+
+00:10:05.126 --> 00:10:07.100
+Une personne fait une erreur.
+
+00:10:07.100 --> 00:10:09.320
+L'erreur laisse un défaut dans le produit.
+
+00:10:09.320 --> 00:10:13.420
+Le défaut, une fois exécuté, peut provoquer une défaillance.
+
+00:10:13.420 --> 00:10:15.807
+Le test montre, le débogage corrige.
+
+00:10:16.407 --> 00:10:21.140
+Enfin, relis les sept principes et trouve un exemple personnel pour chacun.
+
+00:10:21.140 --> 00:10:24.920
+Dans le prochain module, nous verrons comment s'organise le travail :
+
+00:10:24.920 --> 00:10:27.460
+les activités de test, ce qu'elles produisent,
+
+00:10:27.460 --> 00:10:29.729
+et qui fait quoi. À tout de suite.

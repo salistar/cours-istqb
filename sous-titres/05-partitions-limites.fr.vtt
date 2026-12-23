@@ -1,0 +1,586 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.340
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.340 --> 00:00:08.220
+Nous entrons dans le chapitre quatre, celui qui rapporte onze points.
+
+00:00:08.220 --> 00:00:09.737
+Dans ce module, deux techniques seulement,
+
+00:00:09.737 --> 00:00:12.600
+mais tu les utiliseras chaque semaine :
+
+00:00:12.600 --> 00:00:15.120
+les partitions d'équivalence et les valeurs limites.
+
+00:00:15.120 --> 00:00:15.997
+Prends ta feuille.
+
+00:00:16.997 --> 00:00:21.320
+D'abord, situons-nous. Le programme classe les techniques en trois familles,
+
+00:00:21.320 --> 00:00:22.940
+selon la source des tests.
+
+00:00:22.940 --> 00:00:25.860
+En boîte noire, on part de la spécification.
+
+00:00:25.860 --> 00:00:27.060
+On ne regarde pas le code.
+
+00:00:27.060 --> 00:00:30.500
+Si le code est réécrit avec le même comportement,
+
+00:00:30.500 --> 00:00:32.095
+les tests restent valables.
+
+00:00:32.695 --> 00:00:35.980
+En boîte blanche, on part de la structure interne.
+
+00:00:35.980 --> 00:00:37.940
+On verra cela dans le module sept.
+
+00:00:37.940 --> 00:00:42.580
+Avec l'expérience, on part de ce que le testeur sait déjà des erreurs habituelles.
+
+00:00:42.580 --> 00:00:46.660
+Ce sera le module huit. Aucune famille ne remplace les autres.
+
+00:00:46.660 --> 00:00:48.837
+Aujourd'hui, nous restons en boîte noire.
+
+00:00:49.837 --> 00:00:52.260
+Imagine une billetterie de musée.
+
+00:00:52.260 --> 00:00:55.220
+Vas-tu tester l'âge de dix-huit ans, puis dix-neuf,
+
+00:00:55.220 --> 00:00:57.220
+puis vingt, jusqu'à soixante-quatre ?
+
+00:00:57.220 --> 00:00:59.998
+Non. Tu sens bien que ces valeurs se ressemblent.
+
+00:01:00.598 --> 00:01:05.100
+Une partition d'équivalence regroupe les valeurs traitées de la même façon.
+
+00:01:05.100 --> 00:01:07.680
+Si une valeur du groupe révèle un défaut,
+
+00:01:07.680 --> 00:01:09.800
+les autres devraient le révéler aussi.
+
+00:01:09.800 --> 00:01:12.197
+Une seule valeur par groupe suffit donc.
+
+00:01:12.797 --> 00:01:16.520
+Les partitions ne se recouvrent pas, et aucune n'est vide.
+
+00:01:16.520 --> 00:01:19.740
+Elles existent pour les entrées, mais aussi pour les résultats,
+
+00:01:19.740 --> 00:01:21.725
+les durées ou les configurations.
+
+00:01:22.725 --> 00:01:26.060
+Appliquons cela. L'âge est un nombre entier d'années.
+
+00:01:26.060 --> 00:01:28.380
+On lit la règle et on trace les groupes.
+
+00:01:28.380 --> 00:01:30.720
+Un âge négatif n'a pas de sens.
+
+00:01:30.720 --> 00:01:34.274
+C'est une partition invalide : le système doit la refuser.
+
+00:01:34.874 --> 00:01:37.360
+De zéro à onze ans, c'est gratuit.
+
+00:01:37.360 --> 00:01:39.900
+De douze à dix-sept ans, c'est demi-tarif.
+
+00:01:39.900 --> 00:01:42.840
+De dix-huit à soixante-quatre ans, plein tarif.
+
+00:01:42.840 --> 00:01:45.659
+À partir de soixante-cinq ans, tarif senior.
+
+00:01:46.259 --> 00:01:49.720
+Cinq partitions, donc cinq tests au minimum.
+
+00:01:49.720 --> 00:01:52.700
+J'ai choisi une valeur bien au milieu de chaque groupe.
+
+00:01:52.700 --> 00:01:55.896
+Garde ce détail en tête, il va nous jouer un tour.
+
+00:01:56.896 --> 00:01:59.360
+Première question de calcul typique.
+
+00:01:59.360 --> 00:02:02.640
+Elle paraît facile, et elle contient un piège.
+
+00:02:02.640 --> 00:02:05.602
+La couverture est le nombre de partitions exercées,
+
+00:02:05.602 --> 00:02:08.611
+divisé par le nombre de partitions identifiées.
+
+00:02:09.211 --> 00:02:11.549
+L'équipe annonce fièrement quatre tests :
+
+00:02:11.549 --> 00:02:14.499
+sept ans, neuf ans, quarante ans et soixante-dix ans.
+
+00:02:15.099 --> 00:02:17.380
+Mais sept et neuf tombent dans le même groupe,
+
+00:02:17.380 --> 00:02:20.704
+le gratuit. Le second n'ajoute rien à la couverture.
+
+00:02:21.304 --> 00:02:25.200
+On a donc touché le gratuit, le plein tarif et le senior.
+
+00:02:25.200 --> 00:02:27.820
+Trois partitions sur cinq, soit soixante pour cent.
+
+00:02:27.820 --> 00:02:30.565
+On compte des partitions, jamais des tests.
+
+00:02:31.565 --> 00:02:33.560
+Et avec plusieurs paramètres ?
+
+00:02:33.560 --> 00:02:35.860
+Le programme demande une couverture simple,
+
+00:02:35.860 --> 00:02:41.524
+appelée Each Choice. Chaque partition de chaque paramètre doit apparaître au moins une fois.
+
+00:02:42.124 --> 00:02:46.800
+Ici, nous avons deux types de billet, quatre tarifs et trois moyens de paiement.
+
+00:02:46.800 --> 00:02:48.740
+Combien de tests au minimum ?
+
+00:02:48.740 --> 00:02:51.301
+Autant que la liste la plus longue, donc quatre.
+
+00:02:51.901 --> 00:02:55.180
+Le premier test prend une valeur dans chaque liste.
+
+00:02:55.180 --> 00:02:57.520
+Le deuxième prend trois valeurs nouvelles.
+
+00:02:57.520 --> 00:03:00.500
+Ensuite, les listes courtes sont épuisées.
+
+00:03:00.500 --> 00:03:03.486
+On répète leurs valeurs pour finir la liste des tarifs.
+
+00:03:04.086 --> 00:03:06.320
+Si l'on voulait toutes les combinaisons,
+
+00:03:06.320 --> 00:03:09.340
+il faudrait multiplier : deux fois quatre fois trois,
+
+00:03:09.340 --> 00:03:13.152
+soit vingt-quatre tests. Ce n'est pas ce que demande Each Choice.
+
+00:03:14.152 --> 00:03:16.705
+Un conseil pour les partitions invalides.
+
+00:03:16.705 --> 00:03:19.320
+N'en mets qu'une seule dans chaque test.
+
+00:03:19.320 --> 00:03:24.850
+Suppose que tu testes un âge négatif et un moyen de paiement inconnu dans le même formulaire.
+
+00:03:25.450 --> 00:03:28.780
+Le système voit l'âge, affiche un refus et s'arrête.
+
+00:03:28.780 --> 00:03:30.057
+Ton test passe au vert.
+
+00:03:30.657 --> 00:03:33.000
+Mais tu n'as rien appris sur le paiement.
+
+00:03:33.000 --> 00:03:35.563
+Peut-être que le contrôle n'existe même pas.
+
+00:03:36.163 --> 00:03:39.080
+C'est ce que l'on appelle le masquage de défaut.
+
+00:03:39.080 --> 00:03:41.060
+Deux tests séparés coûtent un peu plus,
+
+00:03:41.060 --> 00:03:43.655
+et ils disent la vérité sur chaque contrôle.
+
+00:03:44.655 --> 00:03:46.100
+Passons à la seconde technique.
+
+00:03:46.100 --> 00:03:49.200
+Les développeurs se trompent souvent au bord :
+
+00:03:49.200 --> 00:03:52.600
+un strictement plus grand au lieu d'un plus grand ou égal,
+
+00:03:52.600 --> 00:03:55.635
+une limite décalée d'une unité, une limite oubliée.
+
+00:03:56.235 --> 00:03:59.560
+L'analyse des valeurs limites teste donc les bords.
+
+00:03:59.560 --> 00:04:02.400
+Elle ne marche que si les valeurs ont un ordre.
+
+00:04:02.400 --> 00:04:04.300
+Des âges ou des montants, oui.
+
+00:04:04.300 --> 00:04:05.683
+Des couleurs ou des pays, non.
+
+00:04:06.283 --> 00:04:09.280
+Prenons une quantité commandée, entre un et dix.
+
+00:04:09.280 --> 00:04:11.540
+Il y a trois partitions : zéro et moins,
+
+00:04:11.540 --> 00:04:14.659
+un à dix, onze et plus. Les limites sont zéro,
+
+00:04:14.659 --> 00:04:18.571
+un, dix et onze, car les partitions invalides ont aussi un bord.
+
+00:04:19.571 --> 00:04:24.160
+Il existe deux versions, et l'énoncé te dira toujours laquelle utiliser.
+
+00:04:24.160 --> 00:04:28.360
+Avec deux valeurs, on prend chaque limite et sa voisine la plus proche dans la partition
+
+00:04:28.360 --> 00:04:31.360
+d'à côté. Pour un, la voisine est zéro.
+
+00:04:31.360 --> 00:04:33.480
+Pour dix, la voisine est onze.
+
+00:04:33.480 --> 00:04:34.977
+Cela donne quatre valeurs.
+
+00:04:35.577 --> 00:04:39.513
+Avec trois valeurs, on prend chaque limite et ses deux voisines.
+
+00:04:39.513 --> 00:04:41.391
+Zéro donne moins un, zéro, un.
+
+00:04:41.391 --> 00:04:43.874
+Un donne zéro, un, deux. Dix donne neuf,
+
+00:04:43.874 --> 00:04:46.236
+dix, onze. Onze donne dix, onze, douze.
+
+00:04:46.836 --> 00:04:49.580
+On enlève les doublons, et il reste huit valeurs :
+
+00:04:49.580 --> 00:04:53.140
+moins un, zéro, un, deux, neuf, dix, onze et douze.
+
+00:04:53.140 --> 00:04:54.839
+Beaucoup oublient moins un et douze.
+
+00:04:54.839 --> 00:04:58.384
+Elles comptent, parce que zéro et onze sont aussi des limites.
+
+00:04:59.384 --> 00:05:01.680
+À quoi sert cette troisième valeur ?
+
+00:05:01.680 --> 00:05:04.680
+Voici un défaut qui échappe à la version à deux valeurs.
+
+00:05:04.680 --> 00:05:06.320
+La règle dit : au plus dix.
+
+00:05:06.320 --> 00:05:09.609
+Le développeur écrit par erreur : égal à dix.
+
+00:05:10.209 --> 00:05:13.000
+Tu testes dix. Le système accepte.
+
+00:05:13.000 --> 00:05:15.620
+C'est le résultat attendu, le test passe.
+
+00:05:15.620 --> 00:05:18.220
+Tu testes onze. Le système refuse.
+
+00:05:18.220 --> 00:05:20.089
+C'est encore le résultat attendu.
+
+00:05:20.689 --> 00:05:25.340
+Tu testes neuf. Le système refuse, alors qu'il devrait accepter.
+
+00:05:25.340 --> 00:05:27.540
+Le défaut est enfin visible.
+
+00:05:27.540 --> 00:05:30.280
+La version à trois valeurs est donc plus forte,
+
+00:05:30.280 --> 00:05:32.240
+mais elle demande plus de tests.
+
+00:05:32.240 --> 00:05:34.496
+On la garde pour les règles les plus risquées.
+
+00:05:35.496 --> 00:05:39.680
+Calculons une couverture, toujours avec la quantité de un à dix.
+
+00:05:39.680 --> 00:05:42.716
+L'équipe a joué trois tests : un, cinq et dix.
+
+00:05:43.316 --> 00:05:46.720
+Avec la version à deux valeurs, les éléments sont zéro,
+
+00:05:46.720 --> 00:05:48.944
+un, dix et onze. Un et dix y sont.
+
+00:05:48.944 --> 00:05:51.541
+Deux sur quatre, soit cinquante pour cent.
+
+00:05:52.141 --> 00:05:55.580
+Avec la version à trois valeurs, il y a huit éléments.
+
+00:05:55.580 --> 00:05:57.704
+Les mêmes tests en touchent toujours deux.
+
+00:05:57.704 --> 00:06:00.032
+Deux sur huit, soit vingt-cinq pour cent.
+
+00:06:00.632 --> 00:06:04.640
+La valeur cinq est utile comme représentante de sa partition,
+
+00:06:04.640 --> 00:06:06.580
+mais elle n'ajoute rien ici.
+
+00:06:06.580 --> 00:06:09.800
+La méthode ne change jamais : je liste les éléments,
+
+00:06:09.800 --> 00:06:12.136
+je coche ceux qui sont touchés, je divise.
+
+00:06:13.136 --> 00:06:15.220
+Quel est le voisin d'une valeur ?
+
+00:06:15.220 --> 00:06:17.760
+Cela dépend de la plus petite différence possible,
+
+00:06:17.760 --> 00:06:19.205
+que l'on appelle le pas.
+
+00:06:19.805 --> 00:06:24.498
+Pour un prix avec deux décimales, la voisine de cinq dirhams n'est pas quatre.
+
+00:06:24.498 --> 00:06:27.765
+C'est quatre dirhams et quatre-vingt-dix-neuf centimes.
+
+00:06:28.365 --> 00:06:30.740
+Pour une date, c'est la veille ou le lendemain.
+
+00:06:30.740 --> 00:06:33.650
+Pense alors aux fins de mois et au vingt-neuf février.
+
+00:06:34.250 --> 00:06:37.600
+Pour une longueur, zéro est le minimum absolu.
+
+00:06:37.600 --> 00:06:40.440
+Un texte de moins un caractère n'existe pas,
+
+00:06:40.440 --> 00:06:42.438
+donc cette valeur sort du calcul.
+
+00:06:43.038 --> 00:06:46.760
+À l'examen, souligne l'unité dans l'énoncé avant de commencer.
+
+00:06:46.760 --> 00:06:48.195
+Beaucoup de points se perdent là.
+
+00:06:49.195 --> 00:06:52.240
+Prenons un cas plus réaliste, avec des décimales.
+
+00:06:52.240 --> 00:06:55.420
+Des frais d'envoi dépendent du montant de la commande.
+
+00:06:55.420 --> 00:06:59.760
+Jusqu'à cent quatre-vingt-dix-neuf dirhams et quatre-vingt-dix-neuf centimes,
+
+00:06:59.760 --> 00:07:01.111
+on paie trente dirhams.
+
+00:07:01.711 --> 00:07:04.340
+À partir de deux cents, on paie quinze.
+
+00:07:04.340 --> 00:07:06.760
+À partir de cinq cents, c'est gratuit.
+
+00:07:06.760 --> 00:07:09.960
+La version à deux valeurs donne les cinq bords affichés.
+
+00:07:09.960 --> 00:07:12.120
+Il n'y a pas de limite haute après cinq cents,
+
+00:07:12.120 --> 00:07:16.023
+et l'énoncé précise qu'un centime est le minimum possible.
+
+00:07:16.623 --> 00:07:20.560
+Imagine maintenant que le code dise strictement plus grand que deux cents.
+
+00:07:20.560 --> 00:07:24.520
+Quelle valeur le montre ? Seulement deux cents exactement.
+
+00:07:24.520 --> 00:07:27.500
+À cent quatre-vingt-dix-neuf ou à trois cents dirhams,
+
+00:07:27.500 --> 00:07:28.861
+le résultat reste bon.
+
+00:07:29.861 --> 00:07:32.800
+Passons à la pratique. Dans le premier TP,
+
+00:07:32.800 --> 00:07:36.120
+un petit programme Python calcule le tarif du musée.
+
+00:07:36.120 --> 00:07:38.052
+J'y ai caché un défaut exprès.
+
+00:07:38.652 --> 00:07:42.252
+Je lance les tests par partitions, avec les valeurs du milieu :
+
+00:07:42.252 --> 00:07:45.234
+moins trois, sept, quinze, quarante et soixante-dix.
+
+00:07:45.234 --> 00:07:46.840
+Deux points, puis OK. Tout passe.
+
+00:07:46.840 --> 00:07:49.560
+À ce stade, beaucoup d'équipes livreraient.
+
+00:07:49.560 --> 00:07:51.240
+Pourtant, le défaut est là.
+
+00:07:51.240 --> 00:07:54.797
+Le premier principe se vérifie : ne rien trouver ne prouve rien.
+
+00:07:55.797 --> 00:07:58.000
+J'ajoute maintenant les valeurs limites,
+
+00:07:58.000 --> 00:08:01.500
+et je relance. La lettre F annonce un échec.
+
+00:08:01.500 --> 00:08:04.750
+La ligne qui commence par FAIL donne même la donnée fautive :
+
+00:08:04.750 --> 00:08:05.899
+l'âge de douze ans.
+
+00:08:06.499 --> 00:08:10.300
+Le programme répond gratuit, alors que l'on attendait demi.
+
+00:08:10.300 --> 00:08:13.840
+Dans le code, la comparaison dit inférieur ou égal à douze,
+
+00:08:13.840 --> 00:08:16.180
+au lieu de strictement inférieur.
+
+00:08:16.780 --> 00:08:18.778
+Voilà le défaut typique du bord.
+
+00:08:18.778 --> 00:08:21.660
+Onze ans et treize ans donnent un bon résultat.
+
+00:08:21.660 --> 00:08:25.377
+Seul l'âge de douze ans, exactement sur la limite, le montre.
+
+00:08:26.377 --> 00:08:31.160
+À toi de calculer. Une chambre froide doit rester entre deux et huit degrés inclus,
+
+00:08:31.160 --> 00:08:34.700
+en degrés entiers. En dessous, une alarme froide sonne.
+
+00:08:34.700 --> 00:08:36.741
+Au-dessus, une alarme chaude sonne.
+
+00:08:37.341 --> 00:08:40.600
+Donne les valeurs à tester en version à deux valeurs,
+
+00:08:40.600 --> 00:08:46.060
+puis à trois valeurs. Ensuite, calcule la couverture à deux valeurs obtenue par les tests
+
+00:08:46.060 --> 00:08:47.452
+un, deux, cinq et neuf.
+
+00:08:48.052 --> 00:08:51.460
+Mets la vidéo en pause. Écris d'abord les partitions,
+
+00:08:51.460 --> 00:08:53.231
+puis leurs bords, puis les voisines.
+
+00:08:58.231 --> 00:09:01.000
+Il y a trois partitions. Leurs bords sont un,
+
+00:09:01.000 --> 00:09:05.937
+deux, huit et neuf. La version à deux valeurs donne exactement ces quatre valeurs.
+
+00:09:06.537 --> 00:09:09.904
+À trois valeurs, on ajoute les voisines de chaque bord.
+
+00:09:09.904 --> 00:09:12.069
+Zéro et trois autour de un et deux.
+
+00:09:12.069 --> 00:09:13.940
+Sept et dix autour de huit et neuf.
+
+00:09:13.940 --> 00:09:15.496
+Total : huit valeurs.
+
+00:09:16.096 --> 00:09:19.960
+Les tests un, deux et neuf touchent trois éléments sur quatre.
+
+00:09:19.960 --> 00:09:22.649
+La couverture est de soixante-quinze pour cent.
+
+00:09:22.649 --> 00:09:24.892
+Cinq ne compte pas, et il manque huit.
+
+00:09:25.892 --> 00:09:29.720
+Résumons. Une partition regroupe des valeurs traitées de la même façon,
+
+00:09:29.720 --> 00:09:31.828
+et une seule valeur la couvre.
+
+00:09:32.428 --> 00:09:35.300
+Avec plusieurs paramètres et Each Choice,
+
+00:09:35.300 --> 00:09:37.788
+le minimum est la taille de la plus longue liste.
+
+00:09:38.388 --> 00:09:41.420
+Les valeurs limites demandent des données ordonnées.
+
+00:09:41.420 --> 00:09:45.010
+À deux valeurs, la limite et sa voisine de l'autre partition.
+
+00:09:45.610 --> 00:09:48.360
+À trois valeurs, la limite et ses deux voisines,
+
+00:09:48.360 --> 00:09:52.300
+sans doublon. Et on n'oublie pas les bords des partitions invalides.
+
+00:09:52.300 --> 00:09:56.560
+Dans le prochain module, le résultat ne dépendra plus d'une seule valeur,
+
+00:09:56.560 --> 00:09:58.995
+mais d'une combinaison, puis d'une histoire :
+
+00:09:58.995 --> 00:10:01.301
+tables de décision et transitions d'état.
